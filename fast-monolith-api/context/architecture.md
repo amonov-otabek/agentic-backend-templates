@@ -84,6 +84,7 @@ app/
     ├── schemas/              ← api (envelope models), pagination
     └── types/                 ← shared typing aliases / protocols
 
+tests/                         ← mirrors app/ (see Test structure)
 Dockerfile                     ← multi-stage: development / builder / production
 docker/
 ├── compose/                   ← docker-compose.{dev,images,staging,production}.yml
@@ -104,11 +105,47 @@ schemas/           ← Pydantic v2 request/response models
 subscribers/       ← Kafka event consumers (optional)
 queue/             ← queue workers (optional)
 jobs/ webhooks/ utils/   ← optional, as needed
-tests/
 ```
 
-Every file a Builder creates must fit this tree. New top-level folders require
+Every file a Builder creates must fit this tree; test files follow
+**Test structure** below. New top-level folders require
 developer approval first.
+
+## Test structure (HARD)
+
+Applies to every project built from this template. QA rejects a task whose test files break any rule below.
+
+```
+app/main.py                                → tests/test_main.py
+app/configs/settings.py                    → tests/configs/test_settings.py
+app/modules/auth/service/auth_service.py   → tests/modules/auth/service/test_auth_service.py
+app/shared/outbox/outbox_sweeper.py        → tests/shared/outbox/test_outbox_sweeper.py
+```
+
+```
+tests/
+├── __init__.py
+├── conftest.py                ← shared fixtures (client, db session, factories)
+├── helpers.py                 ← plain helper functions (no fixtures, no asserts)
+├── test_main.py               ← lifecycle only: create_app, lifespan startup/shutdown
+├── test_app.py                ← HTTP only: root API, response envelope, global errors
+├── configs/                   ← test_settings.py, test_database.py, test_redis.py, test_kafka.py, …
+├── database/                  ← test_seed.py, test_migrations.py
+├── events/  queues/           ← mirror app/events, app/queues
+├── modules/<name>/            ← mirrors the module: service/, repository/, router/, schemas/, …
+├── shared/                    ← mirrors app/shared: dependencies/, providers/, outbox/, i18n/, …
+└── e2e/                       ← test_app_e2e.py, test_<module>_e2e.py, test_migrate_e2e.py
+```
+
+1. **One location only.** Every test file lives under `tests/` — never next to a source file, never inside a module/feature folder, never in a second test folder.
+2. **Mirror the source tree.** `tests/` mirrors the `app/` package one-to-one. Same folder names, same file names, with the pytest `test_` prefix (`service.py` → `test_service.py`). `*_spec.py` is not used — pytest would not discover it.
+3. **One spec per source file**, at its mirrored path. Moving or renaming a source file moves or renames its spec in the same task.
+4. **No catch-all spec.** Logic shared across the app is tested at the mirrored path of the file that owns it — never in a "global" / "misc" / "utils" spec file.
+5. **Shared test code** lives in `tests/conftest.py` (fixtures: client, session, factories) and `tests/helpers.py` (plain helper functions). Every test folder has an `__init__.py` so mirrored file names never collide. Specs never import from other specs.
+6. **End-to-end tests** live only in `tests/e2e/`, named `test_<area>_e2e.py`. Unit/integration specs never go there, and e2e specs never go anywhere else.
+7. **Two named root specs, nothing else at the root.** `test_main.py` covers lifecycle only (`create_app()`, lifespan startup/shutdown). `test_app.py` covers HTTP-level behavior only (root API, response envelope, global exception handlers).
+8. **Runner config follows the folder.** `pyproject.toml` sets `testpaths = ["tests"]`; the unit run excludes `tests/e2e`; coverage measures `app/`. If the config disagrees, fix it in the same task.
+9. **Legacy layout is drift, not precedent.** If existing code or a feature spec places tests elsewhere (e.g. a module's own `tests/` folder), new and modified tests still go to the mirrored path; moving the old ones is its own task — surface the drift to the developer, never silently mass-move files.
 
 ## Boundary rules (HARD)
 

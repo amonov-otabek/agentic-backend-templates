@@ -77,6 +77,7 @@ apps/
 ├── events/                   ← event service, topics, publishers/, subscribers/
 ├── outbox/                   ← outbox model, outbox_repository, outbox_sweeper task
 └── <domain>/                 ← one app per domain module (see App shape)
+tests/                         ← mirrors config/ + apps/ (see Test structure)
 manage.py
 Dockerfile                    ← multi-stage: development / builder / production
 docker/
@@ -98,11 +99,46 @@ models.py          ← Django models (schema source of truth)
 tasks.py           ← Celery tasks (optional)
 subscribers.py     ← Kafka event consumers (optional)
 migrations/        ← Django migrations, forward-only
-tests/             ← pytest tests
 ```
 
-Every file a Builder creates must fit this tree. New top-level packages require
+Every file a Builder creates must fit this tree; test files follow
+**Test structure** below. New top-level packages require
 developer approval first.
+
+## Test structure (HARD)
+
+Applies to every project built from this template. QA rejects a task whose test files break any rule below.
+
+```
+config/urls.py                      → tests/config/test_urls.py
+apps/identity/services.py           → tests/apps/identity/test_services.py
+apps/core/exceptions.py             → tests/apps/core/test_exceptions.py
+apps/outbox/outbox_repository.py    → tests/apps/outbox/test_outbox_repository.py
+```
+
+```
+tests/
+├── __init__.py
+├── conftest.py                ← shared fixtures (api client, users, factories)
+├── helpers.py                 ← plain helper functions (no fixtures, no asserts)
+├── test_app.py                ← HTTP only: root URLs, envelope, global exception handler
+├── config/                    ← test_urls.py, test_celery.py, settings/
+├── apps/
+│   ├── core/                  ← test_renderers.py, test_exceptions.py, test_permissions.py, …
+│   ├── events/  outbox/       ← mirror apps/events, apps/outbox
+│   └── <domain>/              ← test_services.py, test_repositories.py, test_views.py, test_serializers.py, …
+└── e2e/                       ← test_app_e2e.py, test_<domain>_e2e.py
+```
+
+1. **One location only.** Every test file lives under `tests/` — never next to a source file, never inside a module/feature folder, never in a second test folder.
+2. **Mirror the source tree.** `tests/` mirrors the project root one-to-one (`config/` and `apps/`). Same folder names, same file names, with the pytest `test_` prefix (`services.py` → `test_services.py`). `*_spec.py` is not used — pytest would not discover it.
+3. **One spec per source file**, at its mirrored path. Moving or renaming a source file moves or renames its spec in the same task.
+4. **No catch-all spec.** Logic shared across the app is tested at the mirrored path of the file that owns it — never in a "global" / "misc" / "utils" spec file.
+5. **Shared test code** lives in `tests/conftest.py` (fixtures: api client, users, factories) and `tests/helpers.py` (plain helper functions). Every test folder has an `__init__.py` so mirrored file names (`test_services.py` in many apps) never collide. Specs never import from other specs.
+6. **End-to-end tests** live only in `tests/e2e/`, named `test_<area>_e2e.py`. Unit/integration specs never go there, and e2e specs never go anywhere else.
+7. **One named root spec, nothing else at the root.** `test_app.py` covers HTTP-level behavior only (URL root, envelope renderer, `custom_exception_handler`, health).
+8. **Runner config follows the folder.** `pytest.ini` / `pyproject.toml` sets `testpaths = tests` and `DJANGO_SETTINGS_MODULE = config.settings.test`; coverage measures `apps/` and `config/`. If the config disagrees, fix it in the same task.
+9. **Legacy layout is drift, not precedent.** If existing code or a feature spec places tests elsewhere (e.g. a module's own `tests/` folder), new and modified tests still go to the mirrored path; moving the old ones is its own task — surface the drift to the developer, never silently mass-move files.
 
 ## Boundary rules (HARD)
 
