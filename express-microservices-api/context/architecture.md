@@ -152,11 +152,27 @@ service require developer approval first.
 
 ## Test structure (HARD)
 
-Applies to every project built from this template. QA rejects a task whose test files break any rule below.
+Every project built from this template uses this exact test layout. QA rejects a task whose test files break any rule below.
+
+```
+services/<name>-service/test/
+├── main.spec.ts               ← lifecycle: bootstrap, startup, shutdown
+├── app.spec.ts                ← HTTP: routes, envelope, global errors
+├── setup.ts                   ← self-contained test env for THIS service
+├── helpers.ts                 ← this service's fixtures, factories, mocks
+├── configs/  database/        ← mirror src/configs, src/database
+├── events/  queues/           ← mirror src/events, src/queues
+├── modules/<name>-module/     ← mirrors the module
+├── shared/                    ← mirrors src/shared
+├── contract/                  ← event/DTO schema tests vs shared-contracts
+└── e2e/                       ← only in gateway/test/e2e — flows through the gateway
+```
+
+Source → spec mapping:
 
 ```
 services/identity-service/src/server.ts
-  → services/identity-service/test/server.spec.ts
+  → services/identity-service/test/main.spec.ts
 services/identity-service/src/modules/auth-module/services/auth.service.ts
   → services/identity-service/test/modules/auth-module/services/auth.service.spec.ts
 gateway/src/auth/jwt.ts                  → gateway/test/auth/jwt.spec.ts
@@ -164,30 +180,16 @@ packages/shared-contracts/src/events/user-created.ts
   → packages/shared-contracts/test/events/user-created.spec.ts
 ```
 
-```
-services/<name>-service/test/
-├── server.spec.ts             ← lifecycle only: bootstrap, startup, graceful shutdown
-├── app.spec.ts                ← HTTP only: routes, response envelope, global errors
-├── helpers.ts                 ← this service's fixtures, factories, mocks
-├── configs/  database/        ← mirror src/configs, src/database
-├── events/   queues/          ← mirror src/events, src/queues
-├── modules/<name>-module/     ← mirrors the module: services/, repositories/, controllers/, …
-├── shared/                    ← mirrors src/shared
-└── contract/                  ← event/DTO schema tests vs shared-contracts
-gateway/test/
-├── …                          ← same shape, mirrors gateway/src
-└── e2e/                       ← end-to-end flows through the gateway
-```
-
-1. **One location only.** Every test file lives under `<app>/test/` — never next to a source file, never inside a module/feature folder, never in a second test folder.
-2. **Mirror the source tree.** Each deployable (`gateway/`, every `services/<name>-service/`, `packages/shared-contracts/`) has its own `test/` that mirrors its own `src/` one-to-one — no repo-root test folder, no cross-service spec. Same folder names, same file names, plus the `.spec.ts` suffix (`*.test.ts` is not used).
-3. **One spec per source file**, at its mirrored path. Moving or renaming a source file moves or renames its spec in the same task.
-4. **No catch-all spec.** Logic shared across the app is tested at the mirrored path of the file that owns it — never in a "global" / "misc" / "utils" spec file.
-5. **Shared test code** lives in `<app>/test/helpers.ts` of that app (fixtures, factories, mocks, env defaults). Specs never import from other specs.
-6. **End-to-end tests** live only in `gateway/test/e2e/` (flows through the gateway), named `<flow>.e2e-spec.ts`. Contract tests (event/DTO schemas vs shared-contracts) live only in `<app>/test/contract/`. Unit/integration specs never go there, and e2e specs never go anywhere else.
-7. **Two named root specs per app, nothing else at its root.** `server.spec.ts` covers lifecycle only (bootstrap, startup, graceful shutdown); `app.spec.ts` covers HTTP-level behavior only (root routes, response envelope, global error handling).
-8. **Runner config follows the folder.** Each app's Vitest config includes only its own `test/**/*.spec.ts` (excluding `e2e/` and `contract/` where those have their own command); coverage measures that app's `src/`. If a config disagrees, fix it in the same task.
-9. **Legacy layout is drift, not precedent.** If existing code or a feature spec places tests elsewhere (e.g. a module's own `tests/` folder), new and modified tests still go to the mirrored path; moving the old ones is its own task — surface the drift to the developer, never silently mass-move files.
+1. **One location only.** Every test file lives under the `test/` folder of its own deployable (`gateway/test/`, `services/<name>-service/test/`, `packages/shared-contracts/test/`) — no repo-root test folder, no spec that imports another service — never next to a source file, never inside a module/feature folder, never in a second test folder.
+2. **Fixed root files — nothing else at the root.** `main.spec.ts` covers lifecycle only: bootstrap, startup, graceful shutdown. One per deployable (`packages/shared-contracts` has none — it has no lifecycle). `app.spec.ts` covers HTTP-level behavior only: root API, health, response envelope, global error handling, not-found. One per deployable that serves HTTP. `setup.ts` makes the suite self-contained: test env defaults (`NODE_ENV=test`, 32-char secrets, test DB/Redis URLs), global mocks for external providers, and global before/after hooks — no developer `.env` file is ever required to run tests. Each service's `setup.ts` points at its own `<name>_db` and mocks its peers. `helpers.ts` holds shared fixtures, factories, request builders and mocks — no assertions. Besides these four, the root holds only mirrored folders and `e2e/`.
+3. **Mirror the source tree.** Every other spec sits at the path of the file it tests: same folder names, same file name, plus the `.spec.ts` suffix (`*.test.ts` is not used).
+4. **One spec per source file.** Moving or renaming a source file moves or renames its spec in the same task.
+5. **No catch-all spec.** Logic shared across the app is tested at the mirrored path of the file that owns it — never in a "global" / "misc" / "utils" spec.
+6. **Specs import only source code and the helpers file** — never another spec, never a fixture defined inside another spec.
+7. **End-to-end tests** live only in `gateway/test/e2e/`, named `<flow>.e2e-spec.ts`. Contract tests live only in `<app>/test/contract/`. Unit/integration specs never go there; the e2e folder may hold one `helpers` file of its own (route/bridge mocks, launch fixtures).
+8. **Runner config follows the folder.** Each app's `vitest.config.ts`: include `test/**/*.spec.ts` (excluding `e2e/`), `setupFiles: ['test/setup.ts']`; coverage measures that app's `src/`. If the config disagrees with this section, fix the config in the same task.
+9. **Same tree in every template.** The root file names (`main`, `app`, `setup`, `helpers`, `e2e/`) are identical across all stacks, so a developer moving between a TS and a Python API finds the same layout. A change to this rule is applied to every template at once.
+10. **Legacy layout is drift, not precedent.** If existing code or a feature spec places tests elsewhere (e.g. a module's own `tests/` folder or `*.test.ts` files), new and modified tests still follow this section; moving the old ones is its own task — surface the drift to the developer, never silently mass-move files.
 
 ## Boundary rules (HARD)
 

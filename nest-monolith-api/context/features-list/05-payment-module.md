@@ -63,7 +63,7 @@ Published directly via `eventService.publish()` → `producer.send()` → Kafka 
 - [x] Invoices: create / list / detail / mark-paid / PDF render via PDFKit.
 - [x] No raw card data is stored; all secrets come from env only.
 - [x] Mutating routes are RBAC-gated (`PAYMENTS_MANAGE`); the webhook is `@Public()`.
-- [ ] BUILD-OUT: tests. The payment module currently has **no tests** (`tests/` is empty) — add them. Lint, typecheck, and native build pass.
+- [ ] BUILD-OUT: tests. The payment module currently has **no tests** (`tests/` is empty) — add them at `test/modules/payment-module/**` (`*.spec.ts`, mirroring `src/modules/payment-module/`). Lint, typecheck, and native build pass.
 
 ## Tasks
 

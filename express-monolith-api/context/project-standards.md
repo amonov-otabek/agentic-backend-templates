@@ -89,6 +89,10 @@ reference. Backend-only project — UI rules do not apply. Treat as locked.
 
 ## Testing
 
+- **Where tests live (HARD):** every test file goes in `test/` (`main`, `app`, `setup`, `helpers`, `e2e/`), at the path that
+  mirrors its source file — see `context/architecture.md` → **Test structure**. Never beside a
+  source file, never inside a module/feature folder. `setup` keeps the suite
+  self-contained: tests run on a clean checkout with no developer `.env`.
 - Vitest for unit/integration; new behavior ships with a happy-path test plus at least
   one edge/error case. Supertest for HTTP, Playwright for e2e.
 - Pre-existing tests stay green; a task that breaks them is not done.

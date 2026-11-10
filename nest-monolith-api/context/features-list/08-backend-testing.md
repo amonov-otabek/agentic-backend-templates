@@ -19,6 +19,10 @@ script); there is **no coverage threshold** (`jest.config.js` has no
 only — **no build step and no DB/broker service containers**, and it runs
 `pnpm test` (not `pnpm test:cov`).
 
+## Test layout (HARD)
+
+All tests in this feature follow `context/architecture.md` → **Test structure**: `test/` — `main.spec.ts`, `app.spec.ts`, `setup.ts`, `helpers.ts`, folders mirroring `src/` (`*.spec.ts`), `e2e/` (`*.e2e-spec.ts`). Any path elsewhere in this spec that sits outside that layout (`src/**/tests/`, `src/test/`, a root `tests/` or `e2e/`, `*.test.*`, `conftest.py`) describes the current/legacy suite — it is migrated by this feature, never extended.
+
 ## Test stack (wired in FEAT-01)
 
 - **Jest** + `ts-jest`, `*.spec.ts` under `src/**`, `maxWorkers: 1`,
@@ -57,10 +61,11 @@ only — **no build step and no DB/broker service containers**, and it runs
 
 ## Acceptance criteria
 
+- [ ] Test layout matches `context/architecture.md` → Test structure: every existing test is moved to its mirrored path and renamed to the stack suffix; nothing test-related remains under the source root; runner config (globs, setup file, e2e dir, coverage root) points at the test folder; the collected-test count is not lower after the move.
 - [ ] `pnpm test` is fully green (0 failing) across all suites.
 - [ ] Every public `/api/v1` route has integration coverage: happy path + ≥ 1 error path, asserting the envelope and `error.code`.
-- [ ] BUILD-OUT: the currently untested **payment** module gets a spec covering create / refund / webhook (`payment-module/tests/` is empty today).
-- [ ] BUILD-OUT: add an e2e layer (none exists) and make critical e2e flows pass (auth lifecycle, payment settle, message delivery).
+- [ ] BUILD-OUT: the currently untested **payment** module gets specs covering create / refund / webhook at `test/modules/payment-module/**` (the legacy `payment-module/tests/` is empty today).
+- [ ] BUILD-OUT: add an e2e layer in `test/e2e/` (`*.e2e-spec.ts`; none exists) and make critical e2e flows pass (auth lifecycle, payment settle, message delivery).
 - [ ] BUILD-OUT: add a coverage gate (`jest.config.js` has none) and run `pnpm test:cov` to meet per-module floors; commit the report.
 - [ ] BUILD-OUT: extend CI (`ci-checking.yml`) — it currently runs lint + typecheck + `pnpm test` with no build step and no service containers — to add a build step and an ephemeral test DB / brokers.
 - [ ] Lint, typecheck, native build, and tests pass.

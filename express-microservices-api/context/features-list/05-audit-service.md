@@ -147,7 +147,7 @@ role on every route.
 
 ### TASK-05-6 — tests
 - Depends on: TASK-05-4, TASK-05-5
-- Files: `services/audit-service/src/modules/audit-module/tests/*.test.ts`
+- Files: `services/audit-service/test/modules/audit-module/**/*.spec.ts` (mirrors `src/modules/audit-module/`)
 - Acceptance:
   - [ ] Integration tests cover admin-gated viewer + filters, alert list + resolve, subscriber ingestion + dedupe, and the append-only guarantee (no UPDATE/DELETE path on `audit_logs`); assert on `error.code` not message text.
   - [ ] Lint, typecheck, native build, and tests pass.

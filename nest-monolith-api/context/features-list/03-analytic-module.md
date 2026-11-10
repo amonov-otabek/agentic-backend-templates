@@ -5,7 +5,7 @@
 - Depends on: FEAT-02 (identity)
 - Template state: IMPLEMENTED — entities, repositories, services, read routes, and a
   Kafka subscriber (wired in `main.ts`, idempotent via `processed_events`) all exist,
-  with a real test (`tests/analytic.spec.ts`). KNOWN GAP: the daily rollup cron never
+  with a real test (`tests/analytic.spec.ts` — legacy location; moves to `test/modules/analytic-module/` per FEAT-08). KNOWN GAP: the daily rollup cron never
   runs (see below) — build that out.
 
 ## Goal

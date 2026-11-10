@@ -17,10 +17,14 @@ green, repeatable, CI-gated test suite: per-service unit + integration tests aga
 real infra, consumer-driven **contract tests** against the shared-contracts event/API
 schemas, and **end-to-end tests through the gateway** for critical cross-service flows.
 
+## Test layout (HARD)
+
+All tests in this feature follow `context/architecture.md` → **Test structure**: each deployable's own `test/` (`gateway/test/`, `services/<name>-service/test/`, `packages/shared-contracts/test/`) — `main.spec.ts`, `app.spec.ts`, `setup.ts`, `helpers.ts`, folders mirroring that app's `src/` (`*.spec.ts`), `contract/`; e2e only in `gateway/test/e2e/`. Any path elsewhere in this spec that sits outside that layout (`src/**/tests/`, `src/test/`, a root `tests/` or `e2e/`, `*.test.*`, `conftest.py`) describes the current/legacy suite — it is migrated by this feature, never extended.
+
 ## Test layers
 
 1. **Per-service unit + integration** — each service has its own Vitest suite under
-   `services/<name>-service/src/**/*.test.ts`, run via `pnpm --filter @app/<name>-service test`
+   `services/<name>-service/test/**/*.spec.ts` (mirroring that service's `src/`), run via `pnpm --filter @app/<name>-service test`
    and across the fleet with `pnpm -r test`. Integration tests run against the real
    local Docker brokers (Postgres, Redis, Kafka, RabbitMQ); each service uses its
    **own test database** (`<name>_db`) and Supertest drives that service's `buildApp()`
@@ -34,8 +38,8 @@ schemas, and **end-to-end tests through the gateway** for critical cross-service
      analytic / notification consumers.
    - cross-service DTOs (e.g. `UserSummary`) are asserted against their shared-contracts
      type, and the response envelope / `ErrorCode` set is asserted identical across
-     services. Run via `pnpm -r test -- contract`.
-3. **End-to-end through the gateway** — a Vitest/Supertest (or Playwright) suite hits
+     services. Contract specs live in `<app>/test/contract/`. Run via `pnpm -r test -- contract`.
+3. **End-to-end through the gateway** — a Vitest/Supertest (or Playwright) suite in `gateway/test/e2e/` hits
    the public `/api/v1/*` surface on the gateway and asserts a full cross-service flow,
    e.g. **sign-up → `UserSignedUp` event → welcome message (message-service) + signup
    metric (analytic-service) + welcome notification (notification-service)**. Verifies
@@ -44,7 +48,7 @@ schemas, and **end-to-end tests through the gateway** for critical cross-service
 
 ## Test env conventions
 
-- `tests/setup.ts` (per service) sets safe test env defaults: **32-char secrets**
+- `test/setup.ts` (per service) sets safe test env defaults: **32-char secrets**
   (JWT access/refresh, session token), a **per-service DB pool** (`DB_POOL_MAX`) sized
   for fire-and-forget writes, `OAUTH_CALLBACK_SECRET` / `TELEGRAM_WEBHOOK_SECRET` where
   the service needs them, and points each service at its own `<name>_db`.
@@ -81,8 +85,9 @@ against shared-contracts schemas.
 
 ## Acceptance criteria
 
+- [ ] Test layout matches `context/architecture.md` → Test structure: every existing test is moved to its mirrored path and renamed to the stack suffix; nothing test-related remains under the source root; runner config (globs, setup file, e2e dir, coverage root) points at the test folder; the collected-test count is not lower after the move.
 - [ ] `pnpm -r test` is fully green (0 failing) across every workspace package.
-- [ ] Each service has its own Vitest suite + test DB (`<name>_db`); integration runs against real infra; `fileParallelism: false`; 32-char secret env defaults and a per-service DB pool set in `tests/setup.ts`.
+- [ ] Each service has its own Vitest suite + test DB (`<name>_db`); integration runs against real infra; `fileParallelism: false`; 32-char secret env defaults and a per-service DB pool set in `test/setup.ts`.
 - [ ] Each public route has a happy path + ≥1 error path; assertions check `error.code` (shared-contracts), not message text.
 - [ ] Contract tests pass at every boundary: emitted-event and consumer payloads both validate against the shared-contracts schema; cross-service DTOs + envelope + `ErrorCode` set are asserted against shared-contracts.
 - [ ] Workers, subscribers, and the outbox sweeper stay off under `NODE_ENV=test`; subscriber dedupe (`processed_events`) is tested explicitly.
@@ -92,7 +97,7 @@ against shared-contracts schemas.
 
 ## Tasks
 
-<!-- Left for /parse-features to decompose: per-service vitest.config + tests/setup
+<!-- Left for /parse-features to decompose: per-service vitest.config + test/setup
      (own test DB, 32-char secrets, per-service pool, workers/subscribers off),
      green the per-service unit/integration suites, add consumer-driven contract
      tests against shared-contracts event/DTO/ErrorCode schemas at each boundary,

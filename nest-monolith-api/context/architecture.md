@@ -117,7 +117,23 @@ developer approval first.
 
 ## Test structure (HARD)
 
-Applies to every project built from this template. QA rejects a task whose test files break any rule below.
+Every project built from this template uses this exact test layout. QA rejects a task whose test files break any rule below.
+
+```
+test/
+├── main.spec.ts               ← lifecycle: NestFactory bootstrap, startup, shutdown
+├── app.spec.ts                ← HTTP: root API, envelope, filters, guards
+├── setup.ts                   ← self-contained test env (jest setupFiles)
+├── helpers.ts                 ← fixtures, factories, TestingModule builders
+├── configs/                   ← env.spec.ts, database.spec.ts, redis.spec.ts, kafka.spec.ts, …
+├── database/                  ← migrate.spec.ts, seed.spec.ts
+├── events/  queues/           ← mirror src/events, src/queues
+├── modules/<name>-module/     ← mirrors the module: controllers/, services/, repositories/, validators/, …
+├── shared/                    ← mirrors src/shared: guards/, filters/, pipes/, providers/, outbox/, …
+└── e2e/                       ← app.e2e-spec.ts, <module>.e2e-spec.ts, migrate.e2e-spec.ts
+```
+
+Source → spec mapping:
 
 ```
 src/main.ts                                        → test/main.spec.ts
@@ -126,28 +142,16 @@ src/modules/auth-module/services/auth.service.ts   → test/modules/auth-module/
 src/shared/guards/jwt-auth.guard.ts                → test/shared/guards/jwt-auth.guard.spec.ts
 ```
 
-```
-test/
-├── main.spec.ts               ← lifecycle only: bootstrap, startup, graceful shutdown
-├── app.spec.ts                ← HTTP only: root API, response envelope, global errors
-├── helpers.ts                 ← shared fixtures, factories, mocks (no assertions)
-├── configs/                   ← env.spec.ts, database.spec.ts, redis.spec.ts, kafka.spec.ts, …
-├── database/                  ← migrate.spec.ts, seed.spec.ts
-├── events/  queues/           ← mirror src/events, src/queues
-├── modules/<name>-module/     ← mirrors the module: services/, repositories/, controllers/, validators/, …
-├── shared/                    ← mirrors src/shared: guards/, filters/, pipes/, utils/, outbox/, i18n/, …
-└── e2e/                       ← app.e2e-spec.ts, <module>.e2e-spec.ts, migrate.e2e-spec.ts
-```
-
-1. **One location only.** Every test file lives under `test/` — never next to a source file, never inside a module/feature folder, never in a second test folder.
-2. **Mirror the source tree.** `test/` mirrors `src/` one-to-one. Same folder names, same file names, plus the `.spec.ts` suffix (`*.test.ts` is not used).
-3. **One spec per source file**, at its mirrored path. Moving or renaming a source file moves or renames its spec in the same task.
-4. **No catch-all spec.** Logic shared across the app is tested at the mirrored path of the file that owns it — never in a "global" / "misc" / "utils" spec file.
-5. **Shared test code** lives in `test/helpers.ts` (fixtures, factories, mocks, env defaults; split into `test/helpers/` when it grows). Specs never import from other specs.
-6. **End-to-end tests** live only in `test/e2e/`, named `<area>.e2e-spec.ts`. Unit/integration specs never go there, and e2e specs never go anywhere else.
-7. **Two named root specs, nothing else at the root.** `main.spec.ts` covers lifecycle only (bootstrap, startup, graceful shutdown). `app.spec.ts` covers HTTP-level behavior only (root API, response envelope, global error handling). Everything else sits at its mirrored path.
-8. **Runner config follows the folder.** The unit runner includes only `test/**/*.spec.ts` (excluding `test/e2e/`); the e2e runner points at `test/e2e/`; coverage measures `src/`. If the config disagrees, fix it in the same task.
-9. **Legacy layout is drift, not precedent.** If existing code or a feature spec places tests elsewhere (e.g. a module's own `tests/` folder), new and modified tests still go to the mirrored path; moving the old ones is its own task — surface the drift to the developer, never silently mass-move files.
+1. **One location only.** Every test file lives under `test/` at the project root — never next to a source file, never inside a module/feature folder, never in a second test folder.
+2. **Fixed root files — nothing else at the root.** `main.spec.ts` covers lifecycle only: bootstrap, startup, graceful shutdown. `app.spec.ts` covers HTTP-level behavior only: root API, health, response envelope, global error handling, not-found. Build the app from `AppModule` via `@nestjs/testing`. `setup.ts` makes the suite self-contained: test env defaults (`NODE_ENV=test`, 32-char secrets, test DB/Redis URLs), global mocks for external providers, and global before/after hooks (Jest `setupFiles`) — no developer `.env` file is ever required to run tests. `helpers.ts` holds shared fixtures, factories, request builders and mocks — no assertions. Besides these four, the root holds only mirrored folders and `e2e/`.
+3. **Mirror the source tree.** Every other spec sits at the path of the file it tests: same folder names, same file name, plus the `.spec.ts` suffix (`*.test.ts` is not used).
+4. **One spec per source file.** Moving or renaming a source file moves or renames its spec in the same task.
+5. **No catch-all spec.** Logic shared across the app is tested at the mirrored path of the file that owns it — never in a "global" / "misc" / "utils" spec.
+6. **Specs import only source code and the helpers file** — never another spec, never a fixture defined inside another spec.
+7. **End-to-end tests** live only in `test/e2e/`, named `<area>.e2e-spec.ts`. Unit/integration specs never go there; the e2e folder may hold one `helpers` file of its own (route/bridge mocks, launch fixtures).
+8. **Runner config follows the folder.** Jest: `roots: ['<rootDir>/test']`, `testRegex: '.*\.spec\.ts$'` (excluding `test/e2e/`), `setupFiles: ['<rootDir>/test/setup.ts']`, path aliases mapped in `moduleNameMapper`; a separate e2e config matches `test/e2e/**/*.e2e-spec.ts`. Coverage measures `src/`. If the config disagrees with this section, fix the config in the same task.
+9. **Same tree in every template.** The root file names (`main`, `app`, `setup`, `helpers`, `e2e/`) are identical across all stacks, so a developer moving between a TS and a Python API finds the same layout. A change to this rule is applied to every template at once.
+10. **Legacy layout is drift, not precedent.** If existing code or a feature spec places tests elsewhere (e.g. a module's own `tests/` folder or `*.test.ts` files), new and modified tests still follow this section; moving the old ones is its own task — surface the drift to the developer, never silently mass-move files.
 
 ## Boundary rules (HARD)
 

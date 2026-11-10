@@ -18,6 +18,10 @@ unit + integration tests against real infra and Playwright e2e for critical flow
 (CI today gates lint + typecheck + tests; a build step and a coverage floor are
 not yet enforced — see Scope.)
 
+## Test layout (HARD)
+
+All tests in this feature follow `context/architecture.md` → **Test structure**: `test/` — `main.spec.ts`, `app.spec.ts`, `setup.ts`, `helpers.ts`, folders mirroring `src/` (`*.spec.ts`), `e2e/` (`*.e2e-spec.ts`). Any path elsewhere in this spec that sits outside that layout (`src/**/tests/`, `src/test/`, a root `tests/` or `e2e/`, `*.test.*`, `conftest.py`) describes the current/legacy suite — it is migrated by this feature, never extended.
+
 ## Test stack
 
 - **Vitest** — config glob `include: ['tests/**/*.test.ts', 'src/**/*.test.ts']`,
@@ -59,9 +63,10 @@ subscriber dedupe via `processed_events`).
 
 ## Acceptance criteria
 
+- [ ] Test layout matches `context/architecture.md` → Test structure: every existing test is moved to its mirrored path and renamed to the stack suffix; nothing test-related remains under the source root; runner config (globs, setup file, e2e dir, coverage root) points at the test folder; the collected-test count is not lower after the move.
 - [ ] `pnpm test` is fully green (0 failing) across all suites.
 - [ ] Each public route has a happy path + ≥1 error path; assertions check `error.code`, not message text.
-- [ ] Integration suites run against real infra; `fileParallelism: false`; 32-char secret env defaults set in `tests/setup.ts`.
+- [ ] Integration suites run against real infra; `fileParallelism: false`; 32-char secret env defaults set in `test/setup.ts`.
 - [ ] Worker/subscriber side effects stay off under `NODE_ENV=test`.
 - [ ] Playwright e2e covers the critical flow(s) and passes (`pnpm e2e`).
 - [ ] CI (`ci-checking.yml`) gates `pnpm lint` + `pnpm exec tsc --noEmit` + `pnpm test` (no build step / coverage floor enforced today).

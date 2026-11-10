@@ -154,7 +154,7 @@ role on dashboard/report/query endpoints.
 
 ### TASK-04-7 — tests
 - Depends on: TASK-04-4, TASK-04-5, TASK-04-6
-- Files: `services/analytic-service/src/modules/analytic-module/tests/*.test.ts`
+- Files: `services/analytic-service/test/modules/analytic-module/**/*.spec.ts` (mirrors `src/modules/analytic-module/`)
 - Acceptance:
   - [ ] Integration tests cover ingest, admin-gated queries/dashboard/reports, subscriber ingestion + dedupe, and rollup correctness; assert on `error.code` not message text.
   - [ ] Lint, typecheck, native build, and tests pass.

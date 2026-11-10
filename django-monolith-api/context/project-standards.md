@@ -104,6 +104,10 @@ Treat as locked.
 
 ## Testing
 
+- **Where tests live (HARD):** every test file goes in `test/` (`main_spec.py`, `app_spec.py`, `setup.py`, `helpers.py`, `e2e/`), at the path that
+  mirrors its source file — see `context/architecture.md` → **Test structure**. Never beside a
+  source file, never inside a module/feature folder. `setup` keeps the suite
+  self-contained: tests run on a clean checkout with no developer `.env`.
 - `pytest` + `pytest-django` for unit/integration; `factory_boy` for fixtures. New
   behavior ships with a happy-path test plus at least one edge/error case. Target
   **80%+ coverage** (`pytest --cov`).

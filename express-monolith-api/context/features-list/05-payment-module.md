@@ -8,7 +8,7 @@
 > `payment.service` is fully implemented (create/list/detail/refund, invoices,
 > on-demand PDF), the Stripe webhook handler verifies signatures against the raw
 > body, invoice PDFs render via PDFKit (`shared/utils/invoice-pdf`), `payment.subscriber`
-> is a working Kafka consumer, and integration tests ship (`tests/payment.test.ts`).
+> is a working Kafka consumer, and integration tests ship (`tests/payment.test.ts` — legacy location; moves to `test/modules/payment-module/` per FEAT-08).
 > Stripe is the reference gateway; add others per project via their own provider
 > + webhook.
 

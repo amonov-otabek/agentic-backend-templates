@@ -14,13 +14,17 @@ integration tests for every module against real local infra, a coverage floor of
 **80%+**, shared fixtures and test settings, and a CI gate that runs lint,
 typecheck, migrations, and tests on merge.
 
+## Test layout (HARD)
+
+All tests in this feature follow `context/architecture.md` → **Test structure**: `test/` — `main_spec.py`, `app_spec.py`, `setup.py` (pytest plugin), `helpers.py`, folders mirroring the source (`*_spec.py`), `e2e/` (`*_e2e_spec.py`); pytest config sets `python_files = ["*_spec.py"]`. Any path elsewhere in this spec that sits outside that layout (`src/**/tests/`, `src/test/`, a root `tests/` or `e2e/`, `*.test.*`, `conftest.py`) describes the current/legacy suite — it is migrated by this feature, never extended.
+
 ## Test stack (wired in FEAT-01)
 
 - **pytest + pytest-asyncio**; httpx `ASGITransport` against `create_app()` (no live server needed).
 - Real-infra integration against local Docker brokers; a dedicated test database + test Redis DB index.
-- `conftest.py` fixtures: an async app client, a DB session/transaction-rollback fixture, an authenticated-user fixture, and broker fixtures.
+- `test/setup.py` (loaded as a pytest plugin, no `conftest.py`) fixtures: an async app client, a DB session/transaction-rollback fixture, an authenticated-user fixture, and broker fixtures.
 - Test settings override secrets with ≥32-char test values and point at the test DB/Redis; the env is set before the app imports.
-- Commands: `uv run pytest` · `uv run pytest --cov=app --cov-report=term-missing`.
+- Commands: `uv run pytest` · `uv run pytest --cov=app --cov-report=term-missing`. Discovery: `testpaths = ["test"]`, `python_files = ["*_spec.py"]`, `pythonpath = ["."]`, `addopts = "-p test.setup"`.
 
 ## Scope
 
@@ -36,6 +40,7 @@ typecheck, migrations, and tests on merge.
 
 ## Acceptance Criteria
 
+- [ ] Test layout matches `context/architecture.md` → Test structure: every existing test is moved to its mirrored path and renamed to the stack suffix; nothing test-related remains under the source root; runner config (globs, setup file, e2e dir, coverage root) points at the test folder; the collected-test count is not lower after the move.
 - [ ] `uv run pytest` is fully green (0 failing) across all module suites.
 - [ ] Shared fixtures exist (async client, DB session/rollback, auth user, brokers) and test settings override secrets + DB/Redis targets before app import.
 - [ ] Each module has unit + integration coverage; each public route has a happy path + ≥1 error path; error assertions use `error.code`.

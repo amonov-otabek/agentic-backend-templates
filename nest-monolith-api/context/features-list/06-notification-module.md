@@ -5,7 +5,7 @@
 - Depends on: FEAT-02 (identity)
 - Template state: IMPLEMENTED — all 7 endpoints work, the `notification.subscriber`
   (Kafka) is wired at boot in `main.ts`, and there is a real test
-  (`tests/notification.spec.ts`). Delivery is **synchronous** (DB persist + WebSocket
+  (`tests/notification.spec.ts` — legacy location; moves to `test/modules/notification-module/` per FEAT-08). Delivery is **synchronous** (DB persist + WebSocket
   push via `realtimeProvider.pushToUser` + an inline `messageService.queueMessage` for
   email/SMS). KNOWN GAP: `queue/notification.queue.ts` is an empty `export {}` and the
   `QueueName.NOTIFICATION` (`notification.jobs`) RabbitMQ queue is dead/unused.

@@ -57,8 +57,8 @@ docker/                     ← compose/, environments/, images/
 ### Module shape (every `modules/<name>/`)
 
 `__init__.py` · `module.py` (APIRouter aggregator) · `router/` · `service/` ·
-`repository/` · `models/` · `schemas/` · `subscribers/` (opt) · `queue/` (opt) ·
-`tests/`.
+`repository/` · `models/` · `schemas/` · `subscribers/` (opt) · `queue/` (opt). Tests do not live in the module — they go
+in root `test/modules/<name>/` (see `context/architecture.md` → Test structure).
 
 ## Scope
 

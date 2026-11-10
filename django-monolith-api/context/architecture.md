@@ -77,7 +77,7 @@ apps/
 ├── events/                   ← event service, topics, publishers/, subscribers/
 ├── outbox/                   ← outbox model, outbox_repository, outbox_sweeper task
 └── <domain>/                 ← one app per domain module (see App shape)
-tests/                         ← mirrors config/ + apps/ (see Test structure)
+test/                          ← mirrors config/ + apps/ (see Test structure)
 manage.py
 Dockerfile                    ← multi-stage: development / builder / production
 docker/
@@ -107,38 +107,42 @@ developer approval first.
 
 ## Test structure (HARD)
 
-Applies to every project built from this template. QA rejects a task whose test files break any rule below.
+Every project built from this template uses this exact test layout. QA rejects a task whose test files break any rule below.
 
 ```
-config/urls.py                      → tests/config/test_urls.py
-apps/identity/services.py           → tests/apps/identity/test_services.py
-apps/core/exceptions.py             → tests/apps/core/test_exceptions.py
-apps/outbox/outbox_repository.py    → tests/apps/outbox/test_outbox_repository.py
+test/
+├── __init__.py                ← every test folder has one (no module-name clashes)
+├── main_spec.py               ← lifecycle: settings load, ASGI/WSGI app boot
+├── app_spec.py                ← HTTP: root URLs, envelope renderer, exception handler
+├── setup.py                   ← self-contained env + global fixtures (pytest plugin)
+├── helpers.py                 ← factories, builders, mocks (no assertions)
+├── config/                    ← mirrors config/: urls_spec.py, celery_spec.py, settings/
+├── apps/core/                 ← renderers_spec.py, exceptions_spec.py, permissions_spec.py, …
+├── apps/events/  apps/outbox/ ← mirror apps/events, apps/outbox
+├── apps/<domain>/             ← services_spec.py, repositories_spec.py, views_spec.py, …
+└── e2e/                       ← app_e2e_spec.py, <domain>_e2e_spec.py
 ```
 
+Source → spec mapping:
+
 ```
-tests/
-├── __init__.py
-├── conftest.py                ← shared fixtures (api client, users, factories)
-├── helpers.py                 ← plain helper functions (no fixtures, no asserts)
-├── test_app.py                ← HTTP only: root URLs, envelope, global exception handler
-├── config/                    ← test_urls.py, test_celery.py, settings/
-├── apps/
-│   ├── core/                  ← test_renderers.py, test_exceptions.py, test_permissions.py, …
-│   ├── events/  outbox/       ← mirror apps/events, apps/outbox
-│   └── <domain>/              ← test_services.py, test_repositories.py, test_views.py, test_serializers.py, …
-└── e2e/                       ← test_app_e2e.py, test_<domain>_e2e.py
+config/asgi.py                      → test/main_spec.py (lifecycle)
+config/urls.py                      → test/config/urls_spec.py
+apps/identity/services.py           → test/apps/identity/services_spec.py
+apps/core/exceptions.py             → test/apps/core/exceptions_spec.py
 ```
 
-1. **One location only.** Every test file lives under `tests/` — never next to a source file, never inside a module/feature folder, never in a second test folder.
-2. **Mirror the source tree.** `tests/` mirrors the project root one-to-one (`config/` and `apps/`). Same folder names, same file names, with the pytest `test_` prefix (`services.py` → `test_services.py`). `*_spec.py` is not used — pytest would not discover it.
-3. **One spec per source file**, at its mirrored path. Moving or renaming a source file moves or renames its spec in the same task.
-4. **No catch-all spec.** Logic shared across the app is tested at the mirrored path of the file that owns it — never in a "global" / "misc" / "utils" spec file.
-5. **Shared test code** lives in `tests/conftest.py` (fixtures: api client, users, factories) and `tests/helpers.py` (plain helper functions). Every test folder has an `__init__.py` so mirrored file names (`test_services.py` in many apps) never collide. Specs never import from other specs.
-6. **End-to-end tests** live only in `tests/e2e/`, named `test_<area>_e2e.py`. Unit/integration specs never go there, and e2e specs never go anywhere else.
-7. **One named root spec, nothing else at the root.** `test_app.py` covers HTTP-level behavior only (URL root, envelope renderer, `custom_exception_handler`, health).
-8. **Runner config follows the folder.** `pytest.ini` / `pyproject.toml` sets `testpaths = tests` and `DJANGO_SETTINGS_MODULE = config.settings.test`; coverage measures `apps/` and `config/`. If the config disagrees, fix it in the same task.
-9. **Legacy layout is drift, not precedent.** If existing code or a feature spec places tests elsewhere (e.g. a module's own `tests/` folder), new and modified tests still go to the mirrored path; moving the old ones is its own task — surface the drift to the developer, never silently mass-move files.
+1. **One location only.** Every test file lives under `test/` at the project root — never next to a source file, never inside a module/feature folder, never in a second test folder.
+2. **Fixed root files — nothing else at the root.** `main_spec.py` covers lifecycle only: settings load, ASGI/WSGI application boot. `app_spec.py` covers HTTP-level behavior only: root API, health, response envelope, global exception handlers, not-found. `setup.py` makes the suite self-contained: test env defaults (32-char secrets, test DB/Redis URLs) and `DJANGO_SETTINGS_MODULE=config.settings.test`, set before Django loads, global fixtures and provider mocks. It is loaded as a pytest plugin (`-p test.setup`), so no `conftest.py` and no developer `.env` file are needed. `helpers.py` holds factory_boy factories, builders and mocks — no assertions, no fixtures. Besides these four (and `__init__.py`), the root holds only mirrored folders and `e2e/`.
+3. **Mirror the source tree.** Every other spec sits at the path of the file it tests: same folder names, same file name, plus the `_spec.py` suffix (`auth_service.py` → `auth_service_spec.py`; `test_*.py` is not used).
+4. **One spec per source file.** Moving or renaming a source file moves or renames its spec in the same task.
+5. **No catch-all spec.** Logic shared across the app is tested at the mirrored path of the file that owns it — never in a "global" / "misc" / "utils" spec.
+6. **Specs import only source code and the helpers file** — never another spec, never a fixture defined inside another spec.
+7. **End-to-end tests** live only in `test/e2e/`, named `<area>_e2e_spec.py`. Unit/integration specs never go there; the e2e folder may hold one `helpers` file of its own (route/bridge mocks, launch fixtures).
+8. **pytest discovery is configured, not assumed.** `pyproject.toml` `[tool.pytest.ini_options]` must contain `testpaths = ["test"]`, `python_files = ["*_spec.py"]`, `pythonpath = ["."]` and `addopts = "-p test.setup"`. Without `python_files`, pytest silently collects **zero** specs — a green run with 0 tests is a QA rejection, not a pass. Inside a spec, test functions still start with `test_` and classes with `Test` (pytest defaults).
+9. **Runner config follows the folder.** Unit run: `pytest --ignore=test/e2e`; e2e: `pytest test/e2e`. Coverage measures `apps/` and `config/`. If the config disagrees with this section, fix the config in the same task.
+10. **Same tree in every template.** The root file names (`main`, `app`, `setup`, `helpers`, `e2e/`) are identical across all stacks, so a developer moving between a TS and a Python API finds the same layout. A change to this rule is applied to every template at once.
+11. **Legacy layout is drift, not precedent.** If existing code or a feature spec places tests elsewhere (e.g. a module's own `tests/` folder or `*.test.ts` files), new and modified tests still follow this section; moving the old ones is its own task — surface the drift to the developer, never silently mass-move files.
 
 ## Boundary rules (HARD)
 

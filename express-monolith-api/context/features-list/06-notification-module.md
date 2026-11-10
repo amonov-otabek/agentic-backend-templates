@@ -8,7 +8,7 @@
 > `notification.controller` + `notification.service` are real, in-app + real-time
 > WebSocket push works (Socket.IO via `shared/providers/realtime.provider.ts`),
 > `notification.subscriber` is a working Kafka consumer, and integration tests
-> ship (`tests/notification.test.ts`). Note: `queue/notification.queue.ts` is a
+> ship (`tests/notification.test.ts` — legacy location; moves to `test/modules/notification-module/` per FEAT-08). Note: `queue/notification.queue.ts` is a
 > stub (`export {}`) — async email/SMS delivery goes through the **message
 > module's** RabbitMQ queues, not a notification.jobs worker.
 

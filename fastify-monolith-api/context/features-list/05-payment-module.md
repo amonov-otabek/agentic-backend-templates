@@ -3,7 +3,7 @@
 - Feature ID: FEAT-05
 - Status: draft
 - Depends on: FEAT-02 (identity)
-- Template state: IMPLEMENTED + tested (`src/modules/payment-module/` — routes mounted, Stripe + manual providers, subscriber live, `tests/payment.test.ts`)
+- Template state: IMPLEMENTED + tested (`src/modules/payment-module/` — routes mounted, Stripe + manual providers, subscriber live, `tests/payment.test.ts` — legacy location; moves to `test/modules/payment-module/` per FEAT-08)
 
 ## Goal
 

@@ -8,7 +8,7 @@
 > The analytics / dashboard / report controllers and their services
 > (`event`, `metric`, `rollup`, `report`) are real, `analytic.subscriber` is a
 > working Kafka consumer, the daily rollup runs as a cron job, and integration
-> tests ship (`tests/analytic.test.ts`). This spec documents the surface so a
+> tests ship (`tests/analytic.test.ts` — legacy location; moves to `test/modules/analytic-module/` per FEAT-08). This spec documents the surface so a
 > derived project can extend it with project-specific dashboards/funnels.
 
 ## Goal

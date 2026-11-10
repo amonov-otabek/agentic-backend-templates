@@ -62,7 +62,8 @@ scripts/                      ← deploy.sh · health.sh
 router, included by `config/urls.py`) · `views.py` (thin) · `serializers.py`
 · `services.py` · `repositories.py` (all ORM access) · `models.py` ·
 `tasks.py` (Celery, optional) · `subscribers.py` (Kafka, optional) ·
-`migrations/` · `tests/`.
+`migrations/`. Tests do not live in the app — they go in root
+`test/apps/<domain>/` (see `context/architecture.md` → Test structure).
 
 ## Scope
 

@@ -89,8 +89,10 @@ validators/        ← Zod schemas
 subscribers/       ← Kafka event consumers (optional)
 queue/             ← queue workers (optional)
 jobs/ webhooks/ utils/   ← optional, as needed
-tests/
 ```
+
+Tests do not live in the module — they go in root `test/modules/<name>-module/`
+(see `context/architecture.md` → Test structure).
 
 ## Modules registered at boot
 
