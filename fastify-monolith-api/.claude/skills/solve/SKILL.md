@@ -59,5 +59,7 @@ identical attempt.
 Set `## Next` in `context/progress-tracker.md`: `Run /review NN to confirm` after fixes, or
 `Answer the decision on BUG-NN-x` if any is `needs-decision`.
 
+Run `python3 .claude/skills/build/scripts/kit_check.py` and fix any error this run caused.
+
 Report per bug: solved / needs-decision (with the question) / not reproduced / stuck (with
 the diagnosis). Then stop.

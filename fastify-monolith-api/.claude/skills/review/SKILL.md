@@ -110,5 +110,7 @@ In `context/progress-tracker.md` (re-read before writing): the FEAT-NN row with 
 `Run /solve NN` when bugs are open, otherwise `Build the [ ] capabilities of FEAT-NN`, or
 `FEAT-NN is done` when everything is `[x]` with no open bug.
 
-Report: the gates line, `x/total available`, the not-built list, the bug list with
+Run `python3 .claude/skills/build/scripts/kit_check.py --feature NN` and fix any error this review caused.
+
+Report: the gates line, `x/total available`, the kit-check result, the not-built list, the bug list with
 severities, and warnings. Then stop. Do not build, do not fix.

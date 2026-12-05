@@ -9,7 +9,7 @@ summary; this file is the law. When they disagree, this file wins.
 project-root/
 ├── CLAUDE.md                       ← bootstrap + reading order
 ├── AGENTS.md                       ← this contract
-├── .claude/skills/                 ← review, solve (synced copies; edit in agentic-features)
+├── .claude/skills/                 ← setup, build, review, solve (synced copies; edit in agentic-features)
 └── context/
     ├── project-overview.md         ← what we're building (developer-owned)
     ├── architecture.md             ← stack + folder structure + boundaries (HARD CONTRACT)
@@ -30,12 +30,14 @@ folder structure.
 
 | Stage | Trigger | Reads | Writes |
 | --- | --- | --- | --- |
-| **Build** | developer asks: "build FEAT-NN" or one capability | feature file + context files | code + tests; ticks each capability once it passes the gates |
+| **Setup** | `/setup` (once per project) | the template's context files | project-overview, architecture, database conventions, feature files, tracker |
+| **Build** | developer asks: "build FEAT-NN" or one capability (the `build` skill) | feature file + context files | code + tests; ticks each capability once it passes the gates |
 | **Review** | `/review NN` | feature file + the code | ticks `[x]` every capability that works, `[ ]` what is missing or broken; new bugs in `bugs.md`; sets `Status`; adds the `## Check log` |
 | **Solve** | `/solve BUG-NN-x` · `/solve NN` · `/solve all` | `bugs.md` + the code | the fix + a regression test; bug `Status` → `solved`; re-ticks the capability |
 
 Every stage ends by updating the feature `Status`, `context/progress-tracker.md` and its
-`## Next` line, then stops.
+`## Next` line, running the free consistency check `python3 .claude/skills/build/scripts/kit_check.py` (zero errors),
+then stops.
 
 ### Feature status (derived, never guessed)
 

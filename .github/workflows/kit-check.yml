@@ -1,0 +1,31 @@
+name: Kit check
+
+# Free consistency check of every template's tracking files (features, bugs, tracker,
+# test placement). Same script agents run at the end of every stage.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  kit-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: kit_check in every template
+        run: |
+          status=0
+          for t in */; do
+            [ -f "$t/.claude/skills/build/scripts/kit_check.py" ] || continue
+            echo "::group::$t"
+            (cd "$t" && python3 .claude/skills/build/scripts/kit_check.py) || status=1
+            echo "::endgroup::"
+          done
+          exit $status
