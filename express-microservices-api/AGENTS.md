@@ -9,7 +9,7 @@ summary; this file is the law. When they disagree, this file wins.
 project-root/
 ├── CLAUDE.md                       ← bootstrap + reading order
 ├── AGENTS.md                       ← this contract
-├── .claude/skills/                 ← review, solve + helper skills (from agentic-features)
+├── .claude/skills/                 ← review, solve (from agentic-features)
 └── context/
     ├── project-overview.md         ← what we're building (developer-owned)
     ├── architecture.md             ← stack + folder structure + boundaries (HARD CONTRACT)
@@ -99,7 +99,9 @@ changed since you read it, re-read and re-apply.
    beside source files or inside module/feature folders. 0 collected tests = fail
 5. Capabilities: each `[x]` is proven by code + a test or command
 6. Standards: placement per `context/architecture.md`; tokens-only UI; validated,
-   enveloped, auth-guarded APIs; no unlinked TODO/FIXME
+   enveloped, auth-guarded APIs; no unlinked TODO/FIXME;
+   duplicated operational mechanics (the same external call, SDK usage or data transformation
+   in two places) fail: extract one shared service and call it from both
 7. Schema: migrations, models and queries match `context/database.md`
 
 ## 6. Decisions belong to the developer
@@ -115,6 +117,10 @@ Read `context/project-overview.md` → `context/architecture.md` →
 `*-rules.md` / `*-context.md` files for the kind of work. Never implement from the prompt
 alone. If a context file is wrong, stop, state the mismatch and the proposed doc change, and
 continue only after approval. Code never drifts from docs silently.
+
+- Third-party libraries: before using an API, check the installed version's types or source
+  (`node_modules/`, `site-packages/`, pub cache). Never guess function names, options or
+  framework behaviour from memory.
 
 ## 8. Interaction style
 

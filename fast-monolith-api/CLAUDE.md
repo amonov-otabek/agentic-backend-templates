@@ -23,9 +23,7 @@ backend work; `context/project-standards.md` for all code.
 | `/review NN` | checks every capability of FEAT-NN (ticks `[x]` only what really works) and writes each bug into `context/bugs.md` |
 | `/solve BUG-NN-x` · `NN` · `all` | fixes open bugs one by one, asks the developer on decisions, marks them `solved` |
 
-The skills live in `.claude/skills/` (copied from `agentic-features`): `review`, `solve`, and the
-helpers `qa`, `code-structure`, `code-structure-cleanup`, `source-code-context`,
-`grep-loop-review-workflow`.
+The skills live in `.claude/skills/` (copied from `agentic-features`): `review` and `solve`.
 
 ## Hard rules
 
