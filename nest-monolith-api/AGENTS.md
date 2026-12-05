@@ -9,7 +9,7 @@ summary; this file is the law. When they disagree, this file wins.
 project-root/
 ├── CLAUDE.md                       ← bootstrap + reading order
 ├── AGENTS.md                       ← this contract
-├── .claude/skills/                 ← review, solve (from agentic-features)
+├── .claude/skills/                 ← review, solve (synced copies; edit in agentic-features)
 └── context/
     ├── project-overview.md         ← what we're building (developer-owned)
     ├── architecture.md             ← stack + folder structure + boundaries (HARD CONTRACT)
