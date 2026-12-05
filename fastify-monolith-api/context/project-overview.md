@@ -56,7 +56,7 @@ Kafka, and RabbitMQ for cache, events, and background work.
 
 ## In scope (this milestone)
 
-- Feature areas become `context/features-list/` specs. The first is **01-setup-backend**
+- Feature areas become `context/features/` specs. The first is **01-setup-backend**
   (project + Docker + infra connections + env scaffold). Domain modules follow.
 
 ## Out of scope

@@ -7,7 +7,7 @@ There is no design system, no tokens, no theme, and no component registry to fil
 This file and `context/ui-rules.md` exist only to satisfy the shared context layout;
 they carry no rules here and require no edits.
 
-- No Builder task should produce UI components, styles, or visual values from this repo.
+- No build should produce UI components, styles, or visual values from this repo.
 - UI work belongs to the separate frontend projects, which own their own
   `context/ui-context.md` and `context/ui-rules.md`.
 - The live backend contract is `context/api-context.md` (envelope, auth, pagination,

@@ -137,7 +137,7 @@ service's topic map first, then consumed.
 
 ## Endpoint registry (living document)
 
-Updated by Builders with every endpoint they add or change; checked before adding new ones
+Updated by the build with every endpoint they add or change; checked before adding new ones
 (reuse > duplicate); audited by /review. One row per **public** `/api/v1` endpoint (the
 gateway path). The "Service" column names the upstream that handles it. (Ops/health
 endpoints — `/health`, `/health/live`, `/health/ready`, the gateway aggregate — are infra,

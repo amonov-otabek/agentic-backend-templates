@@ -1,7 +1,7 @@
 # Architecture Context
 
 HARD CONTRACT: file placement, stack choices, and boundary rules here are
-non-negotiable for Builders — QA rejects violations. Derived from the
+non-negotiable for agents — QA rejects violations. Derived from the
 `express-monolith-api` reference, re-shaped as a **microservices** topology
 (6 domain services + 1 API gateway, DB-per-service, events-first). Keep it locked.
 
@@ -68,7 +68,7 @@ Run from the repo root unless noted. `--filter` selects one workspace package
 | Full dev stack (gateway + 6 services + infra) | `docker compose -f docker/compose/docker-compose.dev.yml up` |
 | Infra only (no apps) | `docker compose -f docker/compose/docker-compose.images.yml up` |
 
-QA and Builders run exactly these — keep them accurate.
+Build, `/review`, `/solve` and QA run exactly these — keep them accurate.
 
 ## Repo structure
 
@@ -146,7 +146,7 @@ src/
 Dockerfile                     ← multi-stage: development / builder / production
 ```
 
-Every file a Builder creates must fit this tree; test files follow
+Every file an agent creates must fit this tree; test files follow
 **Test structure** below. New top-level folders or a new
 service require developer approval first.
 

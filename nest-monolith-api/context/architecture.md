@@ -1,7 +1,7 @@
 # Architecture Context
 
 HARD CONTRACT: file placement, stack choices, and boundary rules here are
-non-negotiable for Builders — QA rejects violations. Derived from the
+non-negotiable for agents — QA rejects violations. Derived from the
 `nest-monolith-api` reference template; keep it locked.
 
 ## Stack
@@ -50,7 +50,7 @@ CRITICAL — run the built output, never `tsx`/`ts-node` in prod: NestJS DI reli
 emitted decorator metadata. Build with `tsc -p tsconfig.json`, then run
 `node dist/src/main.js`. (`tsx` does not emit decorator metadata and DI breaks.)
 
-QA and Builders run exactly these — keep them accurate.
+Build, `/review`, `/solve` and QA run exactly these — keep them accurate.
 
 ## Folder structure
 
@@ -111,7 +111,7 @@ queue/             ← RabbitMQ workers (optional)
 webhooks/ utils/   ← optional, as needed
 ```
 
-Every file a Builder creates must fit this tree; test files follow
+Every file an agent creates must fit this tree; test files follow
 **Test structure** below. New top-level folders require
 developer approval first.
 

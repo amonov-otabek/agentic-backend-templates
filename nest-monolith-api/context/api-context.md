@@ -83,7 +83,7 @@ Errors are produced by `AppError` and serialized by the global `AppExceptionFilt
 
 ## Endpoint registry (living document)
 
-Updated by Builders with every endpoint they add or change; checked before adding
+Updated by the build with every endpoint they add or change; checked before adding
 new ones (reuse > duplicate); audited by /review. One row per `/api/v1` endpoint.
 (Ops/health endpoints — `/health`, `/health/live`, `/health/ready` — are infra, not
 API endpoints, and are exempt from the registry.)

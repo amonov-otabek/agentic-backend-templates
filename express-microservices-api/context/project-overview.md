@@ -83,7 +83,7 @@ The services:
 
 ## In scope (this milestone)
 
-- Feature areas become `context/features-list/` specs. The first is **01-setup-backend**
+- Feature areas become `context/features/` specs. The first is **01-setup-backend**
   (pnpm workspace + gateway + shared-contracts + per-service skeletons + Docker + infra
   connections + env scaffold). Domain services follow, each built like a monolith module
   but as its own deployable.

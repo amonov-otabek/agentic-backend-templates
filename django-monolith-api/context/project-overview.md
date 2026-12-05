@@ -59,7 +59,7 @@ expressed in Django idioms.
 
 ## In scope (this milestone)
 
-- Feature areas become `context/features-list/` specs. The first is **01-setup-backend**
+- Feature areas become `context/features/` specs. The first is **01-setup-backend**
   (Django project + Docker + infra connections + settings scaffold). Domain apps follow.
 
 ## Out of scope

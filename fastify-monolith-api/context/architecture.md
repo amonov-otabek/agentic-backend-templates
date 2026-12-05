@@ -1,7 +1,7 @@
 # Architecture Context
 
 HARD CONTRACT: file placement, stack choices, and boundary rules here are
-non-negotiable for Builders — QA rejects violations. Derived from the
+non-negotiable for agents — QA rejects violations. Derived from the
 `fastify-monolith-api` reference template; keep it locked.
 
 ## Stack
@@ -48,7 +48,7 @@ CI runs `pnpm install --frozen-lockfile`). Do not mix package managers.
 | Full dev stack (app + infra) | `docker compose -f docker/compose/docker-compose.dev.yml up` |
 | Infra only (no app) | `docker compose -f docker/compose/docker-compose.images.yml up` |
 
-QA and Builders run exactly these — keep them accurate.
+Build, `/review`, `/solve` and QA run exactly these — keep them accurate.
 
 ## Folder structure
 
@@ -105,7 +105,7 @@ queue/             ← queue workers (optional)
 jobs/ webhooks/ utils/   ← optional, as needed
 ```
 
-Every file a Builder creates must fit this tree; test files follow
+Every file an agent creates must fit this tree; test files follow
 **Test structure** below. New top-level folders require
 developer approval first.
 

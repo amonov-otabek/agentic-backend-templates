@@ -2,7 +2,7 @@
 
 Human-readable constraints for everything user-facing. The machine-readable design
 system (tokens, theme values, component registry) lives in `context/ui-context.md` — this
-file says how to use it. Builders read both before any UI task; QA enforces both.
+file says how to use it. Agents read both before any UI work; QA enforces both.
 
 ## The golden rules
 

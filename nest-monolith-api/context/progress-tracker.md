@@ -1,61 +1,45 @@
 # Progress Tracker
 
-Engine-maintained. Single source of truth for build state across three layers:
-features → tasks → bugs. Every skill that changes state updates this file before
-finishing. Sessions resume from this file, not from chat history.
+Single source of truth for build state. Every stage that changes state updates this file
+before finishing. Sessions resume from this file, not from chat history.
 
 ---
 
 ## Next
 
-> The single next command to run. Every skill that changes state updates this
-> line as its last action — sessions resume from here.
+> The single next action. Every stage updates this line as its last step.
 
-- Fill `context/project-overview.md` and `context/architecture.md`, then write
-  `context/features-list/01-<name>.md` and run `/parse-features 01`.
+- Run `/review 01` to record what already works, then build or `/solve` from its report.
 
 ---
 
-## Layer 1 — Features
+## Features
 
-| Feature | Title | Status | Depends on | Tasks file | Updated |
-| ------- | ----- | ------ | ---------- | ---------- | ------- |
-| _(none yet — first row added by /parse-features)_ |
+Statuses: `todo` · `in-progress` · `done` (derived from the capability checkboxes and open bugs).
 
-Feature statuses:
-`spec-draft` → `tasks-ready` (/parse-features) → `building` (/start-build) →
-`built` (orchestrate, all tasks done) → `review-clean` or `review-found-issues`
-(/review) → `complete` (developer sign-off).
-
-## Layer 2 — Tasks
-
-One row per feature with a generated task file. Counts mirror the Progress table
-inside each `context/tasks-list/NN-*-tasks.md`.
-
-| Feature | total | done | in-review | in-progress | needs-fix | blocked | pending |
-| ------- | ----- | ---- | --------- | ----------- | --------- | ------- | ------- |
-| _(none yet)_ |
-
-## Layer 3 — Bugs
-
-One row per review report in `context/bugs-list/`. `Ignored` counts issues the developer
-marked `Status: ignored` directly in the bug file (intentional behavior).
-
-| Feature | Report | Open | Diagnosed | Fixed | Ignored | Last review |
-| ------- | ------ | ---- | --------- | ----- | ------- | ----------- |
-| _(none yet)_ |
+| Feature | Title | Status | Capabilities ([x]/total) | Open bugs | Updated |
+| ------- | ----- | ------ | ------------------------ | --------- | ------- |
+| FEAT-01 | Backend Setup & Scaffold | todo | 0/13 | 0 | 2026-12-05 |
+| FEAT-02 | Identity Module | todo | 0/14 | 0 | 2026-12-05 |
+| FEAT-03 | Analytic Module | in-progress | 1/6 | 0 | 2026-12-05 |
+| FEAT-04 | Audit Module | todo | 0/6 | 0 | 2026-12-05 |
+| FEAT-05 | Payment Module | in-progress | 6/8 | 0 | 2026-12-05 |
+| FEAT-06 | Notification Module | todo | 0/6 | 0 | 2026-12-05 |
+| FEAT-07 | Message Module | todo | 0/6 | 0 | 2026-12-05 |
+| FEAT-08 | Backend Testing | todo | 0/8 | 0 | 2026-12-05 |
 
 ---
 
 ## Session notes
 
-Append-only, newest first. One dated line per significant event
-(build started/resumed/finished, review run, recovery action, scope change).
+Append-only, newest first. One dated line per significant event (build, review, solve,
+scope change), with the gates that ran.
 
-- _(none yet)_
+- 2026-12-05: kit migrated to the build → /review → /solve workflow (`features/`, `bugs.md`).
+  Capability counts are as written in the specs, not yet verified by `/review`.
+
+---
 
 ## Open questions
 
-Unresolved ambiguities any agent has surfaced. Cleared by the developer.
-
-- _(none)_
+Questions waiting for the developer, with the options and the recommendation.
