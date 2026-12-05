@@ -2,8 +2,8 @@
 
 Human-readable constraints for everything server-side. The machine-readable API
 surface (envelope shape, auth model, endpoint registry) lives in `context/api-context.md`
-— this file says how to build it. Agents read both before any backend work; QA
-enforces both.
+— this file says how to build it. Agents read both before any backend work; the
+gates enforce both.
 
 ## The golden rules
 

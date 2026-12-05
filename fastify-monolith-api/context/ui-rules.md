@@ -2,13 +2,13 @@
 
 Human-readable constraints for everything user-facing. The machine-readable design
 system (tokens, theme values, component registry) lives in `context/ui-context.md` — this
-file says how to use it. Agents read both before any UI work; QA enforces both.
+file says how to use it. Agents read both before any UI work; the gates enforce both.
 
 ## The golden rules
 
 1. **Tokens only.** Zero hardcoded hex colors, pixel font sizes, or magic spacing
-   values. Every visual value comes from a token in `context/ui-context.md`. This is a QA
-   rejection, not a style nit.
+   values. Every visual value comes from a token in `context/ui-context.md`. This fails the gates —
+   not a style nit.
 2. **No static data as props.** Nav items, footer links, and other build-time
    lists live INSIDE the component as explicit JSX — pages pass only dynamic data.
    No `.map()` over static literal arrays.

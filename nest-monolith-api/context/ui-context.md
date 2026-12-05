@@ -13,5 +13,5 @@ they carry no rules here and require no edits.
 - The live backend contract is `context/api-context.md` (envelope, auth, pagination,
   validation, events) plus `context/architecture.md`.
 
-If a task appears to need UI, it has been mis-scoped — stop and confirm with the
+If a feature appears to need UI, it has been mis-scoped — stop and confirm with the
 developer.

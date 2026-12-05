@@ -5,8 +5,8 @@ reference. Backend-only project — UI rules do not apply. Treat as locked.
 
 ## Engineering mindset
 
-1. **Think first** — read the task block and relevant context before writing code.
-2. **Scope is sacred** — build what the task says; nothing more, nothing less.
+1. **Think first** — read the feature file and relevant context before writing code.
+2. **Scope is sacred** — build what the capability says; nothing more, nothing less.
 3. **Every change is verifiable** — if it can't be tested or observed, it isn't done.
 4. **Clean over clever** — boring, readable code wins.
 5. **One thing at a time** — never mix refactoring with feature work.
@@ -95,12 +95,12 @@ reference. Backend-only project — UI rules do not apply. Treat as locked.
   self-contained: tests run on a clean checkout with no developer `.env`.
 - Vitest for unit/integration; new behavior ships with a happy-path test plus at least
   one edge/error case. Supertest for HTTP, Playwright for e2e.
-- Pre-existing tests stay green; a task that breaks them is not done.
+- Pre-existing tests stay green; a change that breaks them is not done.
 
 ## Comments, TODOs, dependencies
 
-- Comments explain *why*, where the code can't. No TODO/FIXME/HACK without a linked task.
-- Prefer existing dependencies; a new one requires developer approval (note it in QA notes).
+- Comments explain *why*, where the code can't. No TODO/FIXME/HACK without a linked bug or feature.
+- Prefer existing dependencies; a new one requires developer approval (note it in the build report).
 - Before using any third-party library, load its installed skill if present or verify
   against the installed version's docs — APIs drift, training data goes stale.
 - pnpm is the package manager (see `context/architecture.md`); do not introduce a second lockfile.

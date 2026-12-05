@@ -6,8 +6,8 @@ do not apply. Treat as locked.
 
 ## Engineering mindset
 
-1. **Think first** — read the task block and relevant context before writing code.
-2. **Scope is sacred** — build what the task says; nothing more, nothing less.
+1. **Think first** — read the feature file and relevant context before writing code.
+2. **Scope is sacred** — build what the capability says; nothing more, nothing less.
 3. **Every change is verifiable** — if it can't be tested or observed, it isn't done.
 4. **Clean over clever** — boring, readable code wins.
 5. **One thing at a time** — never mix refactoring with feature work.
@@ -156,12 +156,12 @@ do not apply. Treat as locked.
   schema, and cross-service DTOs are asserted against their shared-contracts type.
 - Test one service in isolation (its own DB + mocked peers/events); do not spin up the whole
   fleet for a unit test.
-- Pre-existing tests stay green across **all** workspace packages; a task that breaks them is not done.
+- Pre-existing tests stay green across **all** workspace packages; a change that breaks them is not done.
 
 ## Comments, TODOs, dependencies
 
-- Comments explain *why*, where the code can't. No TODO/FIXME/HACK without a linked task.
-- Prefer existing dependencies; a new one requires developer approval (note it in QA notes).
+- Comments explain *why*, where the code can't. No TODO/FIXME/HACK without a linked bug or feature.
+- Prefer existing dependencies; a new one requires developer approval (note it in the build report).
   Integration deps (stripe, twilio, etc.) live **only in the service that needs them**, not
   at the root.
 - Before using any third-party library, load its installed skill if present or verify against

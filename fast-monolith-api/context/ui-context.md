@@ -7,8 +7,8 @@ components, no design tokens. The donor template's design-system rules
 (`context/ui-rules.md`) and this file do not apply and must not drive any work.
 
 - No theme, tokens, typography, spacing, or component registry exist here.
-- Agents never create UI components; QA never audits visual values.
-- If a task appears to require UI, it is out of scope — flag it for the developer.
+- Agents never create UI components; the gates never audit visual values.
+- If a feature appears to require UI, it is out of scope — flag it for the developer.
 
 The only human-facing surface is the auto-generated OpenAPI docs (`/docs`, `/redoc`),
 which FastAPI produces from the route `response_model`s — nothing to design here.
