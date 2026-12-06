@@ -1,0 +1,71 @@
+---
+name: setup
+description: Set up a new project from a template — interview the developer and fill context/project-overview.md, confirm context/architecture.md, fill context/design.md §1 Design direction (UI) or context/database.md conventions (backend), and turn the in-scope list into feature files. Use only when the developer runs /setup or asks to set up / initialise the project. Never writes application code.
+argument-hint: "[overview | architecture | design | database | features]"
+disable-model-invocation: true
+allowed-tools: Bash(python3 .claude/skills/build/scripts/kit_check.py *)
+---
+
+# Setup
+
+You turn a copied template into this developer's project by asking, not guessing. You
+only edit files under `context/`. Arguments: `$ARGUMENTS` — run one part only, or all
+parts in order when empty.
+
+## Rules
+
+- Ask in small rounds (at most 4 questions at a time; use the question tool when
+  available). Offer 2–4 concrete options with a recommendation; "Other" is always allowed.
+- Show what you will write before writing a file that already has real content. Never
+  delete content the developer wrote; template demo content may be replaced once confirmed.
+- Unknown answers stay `TBD` — never invent a business rule, price, limit or brand.
+
+## 0. Detect
+
+Read `CLAUDE.md`, `context/project-overview.md`, `context/architecture.md`,
+`context/features/`, and `context/design.md` or `context/database.md`. Tell the developer
+in 3 lines: the stack, whether the overview is a placeholder or the template's demo
+product, and how many feature files exist. Ask: **keep the demo product and adapt it, or
+replace it with yours?**
+
+## 1. Overview → `context/project-overview.md`
+
+Ask: what it is and for whom (2–3 sentences); the 2 goals; surfaces/platforms; the core
+user flow (3–6 steps); roles; key business rules (money, limits, time zones, compliance);
+in scope for this milestone; out of scope. Write each section; keep it short.
+
+## 2. Architecture → `context/architecture.md`
+
+Templates ship the stack already filled. Confirm only: app/package name, API base URL and
+environments, the commands (dev, lint, typecheck, build, tests) still match, and anything
+the developer adds (auth provider, payments, storage). Change only what they confirm.
+
+## 3a. Design direction (UI templates) → `context/design.md` §1
+
+Ask for the product feel (3 adjectives) and 1–3 reference products. Then propose **three
+directions** that fit those answers, each as one line per §1 field (fonts, colour + accent
+rule, density, radius, shadow, icons, motion, imagery, gradients). Avoid everything in §2
+Banned patterns. The developer picks or mixes; write the chosen lines into §1 so no `TBD`
+is left. Remind them to set the matching tokens in `ui-context.md`.
+
+## 3b. Database conventions (backend templates) → `context/database.md`
+
+Confirm: database engine, naming (snake_case tables, plural or singular), id type (UUID /
+bigint), timestamps and soft delete, money type and currency, tenancy. Write the answers.
+
+## 4. Features → `context/features/`
+
+1. Map the in-scope list to features. For each existing template feature, ask: keep,
+   adapt, or archive. Archive = move to `context/features/_archive/` (never delete).
+2. New features: copy `context/features/_template.md` to `NN-<module>.md` (next free
+   number), fill the header, Goal and 4–10 testable Capabilities, all `[ ]`, Status `todo`.
+   Show the capability lists for confirmation before writing.
+3. Rebuild the Features table in `context/progress-tracker.md` (one row per active feature,
+   `todo`, `0/<total>`, `0` open bugs, today's date) and set `## Next` to
+   `build FEAT-01` (or the first feature with no unmet dependency).
+
+## 5. Check and report
+
+Run `python3 .claude/skills/build/scripts/kit_check.py` → zero errors; list remaining
+`TBD` warnings as open questions in the tracker. Report: files changed, features kept /
+archived / added, open questions, and the next command. Stop.
