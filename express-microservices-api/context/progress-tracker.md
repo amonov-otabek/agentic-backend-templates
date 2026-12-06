@@ -38,6 +38,8 @@ scope change), with the gates that ran.
 
 - 2026-12-05: kit migrated to the build → /review → /solve workflow (`features/`, `bugs.md`).
   Capability counts are as written in the specs, not yet verified by `/review`.
+- 2026-12-06: template ships docs only — every capability reset to `[ ]`; "Template state"
+  notes renamed to "Reference implementation (not shipped)".
 
 ---
 

@@ -5,7 +5,8 @@
 - Depends on: FEAT-02 (identity)
 - App: `express-monolith-api`
 
-> Template state: **implemented + tested** (`src/modules/notification-module/`).
+> Reference implementation (not shipped — this template contains docs only, so every
+> capability starts unbuilt): **implemented + tested** (`src/modules/notification-module/`).
 > `notification.controller` + `notification.service` are real, in-app + real-time
 > WebSocket push works (Socket.IO via `shared/providers/realtime.provider.ts`),
 > `notification.subscriber` is a working Kafka consumer, and integration tests

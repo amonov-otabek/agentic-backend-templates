@@ -1,10 +1,11 @@
 # Feature 05 — Payment Module
 
 - Feature ID: FEAT-05
-- Status: in-progress
+- Status: todo
 - Depends on: FEAT-02 (identity)
 - App: `nest-monolith-api`
-- Template state: IMPLEMENTED — all 9 payment + invoice routes work, the Stripe
+- Reference implementation (not shipped — this template contains docs only, so every
+  capability starts unbuilt): IMPLEMENTED — all 9 payment + invoice routes work, the Stripe
   webhook verifies signatures against the raw body, payments publish
   `PaymentConfirmed` / `PaymentRefunded`, and the payment subscriber is wired at boot
   in `main.ts`. KNOWN GAPS: there are **no tests** (`tests/` is empty), there is **no
@@ -23,12 +24,12 @@ signed webhooks against the raw request body, and issue PDF invoices.
 `[x]` = available in this app (checked by `/review`). `[ ]` = not available yet.
 
 - [ ] BUILD-OUT: a `PaymentGatewayPort` interface exists with Stripe as the reference adapter; new gateways can implement the same port without changing the service. (Not present today — Stripe is called directly.)
-- [x] `POST /payments` creates a payment intent through the Stripe provider. (BUILD-OUT: add a per-charge idempotency key so duplicate submissions do not double-charge — the current idempotency util only dedupes events, not charges.)
-- [x] `POST /payments/webhook` verifies the Stripe signature against the **raw** request body (or matches the manual `x-webhook-secret`) and is idempotent; valid events settle payments and emit `PaymentConfirmed`.
-- [x] `POST /payments/:id/refund` refunds and emits `PaymentRefunded`; refunded amount tracked.
-- [x] Invoices: create / list / detail / mark-paid / PDF render via PDFKit.
-- [x] No raw card data is stored; all secrets come from env only.
-- [x] Mutating routes are RBAC-gated (`PAYMENTS_MANAGE`); the webhook is `@Public()`.
+- [ ] `POST /payments` creates a payment intent through the Stripe provider. (BUILD-OUT: add a per-charge idempotency key so duplicate submissions do not double-charge — the current idempotency util only dedupes events, not charges.)
+- [ ] `POST /payments/webhook` verifies the Stripe signature against the **raw** request body (or matches the manual `x-webhook-secret`) and is idempotent; valid events settle payments and emit `PaymentConfirmed`.
+- [ ] `POST /payments/:id/refund` refunds and emits `PaymentRefunded`; refunded amount tracked.
+- [ ] Invoices: create / list / detail / mark-paid / PDF render via PDFKit.
+- [ ] No raw card data is stored; all secrets come from env only.
+- [ ] Mutating routes are RBAC-gated (`PAYMENTS_MANAGE`); the webhook is `@Public()`.
 - [ ] BUILD-OUT: tests. The payment module currently has **no tests** (`tests/` is empty) — add them at `test/modules/payment-module/**` (`*.spec.ts`, mirroring `src/modules/payment-module/`). Lint, typecheck, and native build pass.
 
 ## Contract

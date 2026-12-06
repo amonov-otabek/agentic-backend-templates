@@ -5,7 +5,8 @@
 - Depends on: FEAT-02 (identity)
 - App: `express-monolith-api`
 
-> Template state: **implemented + tested** (`src/modules/analytic-module/`).
+> Reference implementation (not shipped — this template contains docs only, so every
+> capability starts unbuilt): **implemented + tested** (`src/modules/analytic-module/`).
 > The analytics / dashboard / report controllers and their services
 > (`event`, `metric`, `rollup`, `report`) are real, `analytic.subscriber` is a
 > working Kafka consumer, the daily rollup runs as a cron job, and integration

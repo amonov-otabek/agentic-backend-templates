@@ -4,7 +4,8 @@
 - Status: todo
 - Depends on: FEAT-02 (identity)
 - App: `fastify-monolith-api`
-- Template state: IMPLEMENTED + tested (`src/modules/notification-module/` — routes mounted, subscriber live, `tests/notification.test.ts` — legacy location; moves to `test/modules/notification-module/` per FEAT-08)
+- Reference implementation (not shipped — this template contains docs only, so every
+  capability starts unbuilt): IMPLEMENTED + tested (`src/modules/notification-module/` — routes mounted, subscriber live, `tests/notification.test.ts` — legacy location; moves to `test/modules/notification-module/` per FEAT-08)
 
 ## Goal
 

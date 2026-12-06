@@ -1,10 +1,11 @@
 # Feature 03 — Analytic Module
 
 - Feature ID: FEAT-03
-- Status: in-progress
+- Status: todo
 - Depends on: FEAT-02 (identity)
 - App: `nest-monolith-api`
-- Template state: IMPLEMENTED — entities, repositories, services, read routes, and a
+- Reference implementation (not shipped — this template contains docs only, so every
+  capability starts unbuilt): IMPLEMENTED — entities, repositories, services, read routes, and a
   Kafka subscriber (wired in `main.ts`, idempotent via `processed_events`) all exist,
   with a real test (`tests/analytic.spec.ts` — legacy location; moves to `test/modules/analytic-module/` per FEAT-08). KNOWN GAP: the daily rollup cron never
   runs (see below) — build that out.
@@ -19,7 +20,7 @@ via a scheduled job, and serve the admin dashboard and DAU/MAU reports.
 `[x]` = available in this app (checked by `/review`). `[ ]` = not available yet.
 
 - [ ] `POST /analytics/events` ingests and persists to `analytics_events`; read routes (`/events`, `/metrics`, `/dashboard`, `/reports/dau`, `/reports/mau`) return correctly-shaped envelopes.
-- [x] The ingestion subscriber consumes `user.events` and is idempotent (duplicate Kafka deliveries dropped via `processed_events`) — implemented and wired in `main.ts`.
+- [ ] The ingestion subscriber consumes `user.events` and is idempotent (duplicate Kafka deliveries dropped via `processed_events`).
 - [ ] BUILD-OUT: wire the rollup cron — `registerAnalyticJobs()` is defined but never called, so `analytics_metrics` is never populated by the schedule. Call it at boot (before `cronProvider.start()`) and confirm the rollup is safe to re-run.
 - [ ] DAU/MAU + dashboard return correct numbers for the data that exists.
 - [ ] Read routes are RBAC-gated (`ANALYTICS_READ`); ingestion requires auth (`@CurrentUser`), NOT `@Public()`.

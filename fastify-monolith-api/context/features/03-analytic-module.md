@@ -4,7 +4,8 @@
 - Status: todo
 - Depends on: FEAT-02 (identity)
 - App: `fastify-monolith-api`
-- Template state: IMPLEMENTED + tested (`src/modules/analytic-module/` — routes mounted in `server.ts`, rollup job registered, subscriber live, `tests/analytic.test.ts` — legacy location; moves to `test/modules/analytic-module/` per FEAT-08)
+- Reference implementation (not shipped — this template contains docs only, so every
+  capability starts unbuilt): IMPLEMENTED + tested (`src/modules/analytic-module/` — routes mounted in `server.ts`, rollup job registered, subscriber live, `tests/analytic.test.ts` — legacy location; moves to `test/modules/analytic-module/` per FEAT-08)
 
 ## Goal
 

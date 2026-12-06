@@ -5,7 +5,8 @@
 - Depends on: FEAT-02..07 (the modules under test) + FEAT-01 (infra)
 - App: `express-monolith-api`
 
-> Template state: Vitest unit/integration suites and a Playwright e2e spec ship
+> Reference implementation (not shipped — this template contains docs only, so every
+> capability starts unbuilt): Vitest unit/integration suites and a Playwright e2e spec ship
 > with the template. Module/shared tests live under `src/modules/<name>/tests/*.test.ts`
 > and `src/shared/tests/*.test.ts`; `vitest.config.ts` and `playwright.config.ts`
 > are both at the repo root; `tests/` holds only `setup.ts` and

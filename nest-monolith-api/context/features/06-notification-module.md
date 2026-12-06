@@ -4,7 +4,8 @@
 - Status: todo
 - Depends on: FEAT-02 (identity)
 - App: `nest-monolith-api`
-- Template state: IMPLEMENTED — all 7 endpoints work, the `notification.subscriber`
+- Reference implementation (not shipped — this template contains docs only, so every
+  capability starts unbuilt): IMPLEMENTED — all 7 endpoints work, the `notification.subscriber`
   (Kafka) is wired at boot in `main.ts`, and there is a real test
   (`tests/notification.spec.ts` — legacy location; moves to `test/modules/notification-module/` per FEAT-08). Delivery is **synchronous** (DB persist + WebSocket
   push via `realtimeProvider.pushToUser` + an inline `messageService.queueMessage` for

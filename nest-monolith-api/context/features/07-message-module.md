@@ -4,7 +4,8 @@
 - Status: todo
 - Depends on: FEAT-02 (identity)
 - App: `nest-monolith-api`
-- Template state: IMPLEMENTED — async email/SMS delivery via RabbitMQ workers +
+- Reference implementation (not shipped — this template contains docs only, so every
+  capability starts unbuilt): IMPLEMENTED — async email/SMS delivery via RabbitMQ workers +
   a Kafka `UserSignedUp` → welcome-email subscriber. Worker + subscriber start
   at boot (disabled under `NODE_ENV=test`).
 

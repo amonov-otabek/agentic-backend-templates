@@ -5,7 +5,8 @@
 - Depends on: FEAT-01, FEAT-02, FEAT-03
 - App: `express-microservices-api`
 
-> Template state: kit-only spec. `services/message-service/` is a standalone Express
+> Reference implementation (not shipped — this template contains docs only, so every
+> capability starts unbuilt): kit-only spec. `services/message-service/` is a standalone Express
 > app with its **own** Postgres database (`message_db`), its own outbox
 > (`domain_events`) and idempotency (`processed_events`) tables, and its own RabbitMQ
 > work queues + worker + providers. The gateway routes `/api/v1/messages/*` here. The

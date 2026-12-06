@@ -5,7 +5,8 @@
 - Depends on: FEAT-01, FEAT-02, FEAT-03, FEAT-04, FEAT-05, FEAT-06, FEAT-07, FEAT-08
 - App: `express-microservices-api`
 
-> Template state: kit-only spec. Each service ships its own Vitest suite running
+> Reference implementation (not shipped — this template contains docs only, so every
+> capability starts unbuilt): kit-only spec. Each service ships its own Vitest suite running
 > against real local infra with its own test database; the `packages/shared-contracts`
 > schemas back consumer-driven contract tests across services; and a gateway-level
 > end-to-end suite exercises a cross-service flow through the public surface. No new

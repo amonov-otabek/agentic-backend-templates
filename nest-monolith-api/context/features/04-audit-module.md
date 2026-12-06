@@ -4,7 +4,8 @@
 - Status: todo
 - Depends on: FEAT-02 (identity)
 - App: `nest-monolith-api`
-- Template state: IMPLEMENTED (HTTP side) — free-form audit logging persists to
+- Reference implementation (not shipped — this template contains docs only, so every
+  capability starts unbuilt): IMPLEMENTED (HTTP side) — free-form audit logging persists to
   `audit_logs`; admin viewer + alerts endpoints work, with a real test
   (`tests/audit.spec.ts` — legacy location; moves to `test/modules/audit-module/` per FEAT-08). KNOWN GAP: `subscribers/audit.subscriber.ts` is an empty
   placeholder (`export {}`) and is NOT started in `main.ts` — no domain events are

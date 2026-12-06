@@ -5,7 +5,8 @@
 - Depends on: FEAT-02 (identity)
 - App: `express-monolith-api`
 
-> Template state: **implemented** (`src/modules/audit-module/`). Free-form audit
+> Reference implementation (not shipped — this template contains docs only, so every
+> capability starts unbuilt): **implemented** (`src/modules/audit-module/`). Free-form audit
 > logging and the admin viewer ship working. Note: `subscribers/audit.subscriber.ts`
 > is an empty placeholder — wiring it to domain events is the remaining work.
 

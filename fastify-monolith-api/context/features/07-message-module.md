@@ -4,7 +4,8 @@
 - Status: todo
 - Depends on: FEAT-02 (identity)
 - App: `fastify-monolith-api`
-- Template state: IMPLEMENTED (`src/modules/message-module/`)
+- Reference implementation (not shipped — this template contains docs only, so every
+  capability starts unbuilt): IMPLEMENTED (`src/modules/message-module/`)
 
 ## Goal
 

@@ -5,7 +5,8 @@
 - Depends on: FEAT-01 (setup)
 - App: `express-monolith-api`
 
-> Template state: **implemented + tested** (`src/modules/identity-module/`).
+> Reference implementation (not shipped — this template contains docs only, so every
+> capability starts unbuilt): **implemented + tested** (`src/modules/identity-module/`).
 > Auth, profile, sessions, devices, 2FA, OAuth, security, admin, and password
 > flows ship working. This spec documents the surface so a derived project can
 > retarget roles/branding and extend it. All auth is owned exclusively by the

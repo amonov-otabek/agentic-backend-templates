@@ -21,9 +21,9 @@ Statuses: `todo` · `in-progress` · `done` (derived from the capability checkbo
 | ------- | ----- | ------ | ------------------------ | --------- | ------- |
 | FEAT-01 | Backend Setup & Scaffold | todo | 0/13 | 0 | 2026-12-05 |
 | FEAT-02 | Identity Module | todo | 0/14 | 0 | 2026-12-05 |
-| FEAT-03 | Analytic Module | in-progress | 1/6 | 0 | 2026-12-05 |
+| FEAT-03 | Analytic Module | todo | 0/6 | 0 | 2026-12-06 |
 | FEAT-04 | Audit Module | todo | 0/6 | 0 | 2026-12-05 |
-| FEAT-05 | Payment Module | in-progress | 6/8 | 0 | 2026-12-05 |
+| FEAT-05 | Payment Module | todo | 0/8 | 0 | 2026-12-06 |
 | FEAT-06 | Notification Module | todo | 0/6 | 0 | 2026-12-05 |
 | FEAT-07 | Message Module | todo | 0/6 | 0 | 2026-12-05 |
 | FEAT-08 | Backend Testing | todo | 0/8 | 0 | 2026-12-05 |
@@ -37,6 +37,8 @@ scope change), with the gates that ran.
 
 - 2026-12-05: kit migrated to the build → /review → /solve workflow (`features/`, `bugs.md`).
   Capability counts are as written in the specs, not yet verified by `/review`.
+- 2026-12-06: template ships docs only — every capability reset to `[ ]`; "Template state"
+  notes renamed to "Reference implementation (not shipped)".
 
 ---
 
