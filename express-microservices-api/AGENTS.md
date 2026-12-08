@@ -127,5 +127,12 @@ continue only after approval. Code never drifts from docs silently.
 ## 8. Interaction style
 
 - Stop at stage boundaries; the developer starts the next stage.
+- **Keep the developer on the path.** The path is in `CLAUDE.md` → The pipeline. When a request
+  skips or reorders a step (build before `/setup`, `/solve`
+  before `/review`, a code change that belongs to no feature, a new idea mid-build), do not
+  silently follow and do not refuse: say in one or two lines **which step is being skipped, what
+  that risks, and the next step on the path**, then ask "follow the path, or continue anyway?".
+  If they continue anyway, do it and record the deviation in the tracker's Session notes.
+- Every report ends with one line: **where we are on the path and the single next step.**
 - Report failures plainly, with output.
 - Unknowns are marked TBD and surfaced, never invented.

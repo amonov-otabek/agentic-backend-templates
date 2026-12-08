@@ -67,6 +67,18 @@ the endpoint, render the screen):
 - Never untick a developer's `[x]` without saying why in the Check log.
 - A capability with an `open` bug stays `[ ]`; name the bug.
 
+**2b. Browser pass (UI features with a locked `## Screens & flows`).** Code that looks right can
+still behave wrong, so walk it once: start the app with the dev command from `architecture.md`
+(in the background, if it is not already running; stop it when done), and with Playwright open
+each screen in the Screens table and perform each numbered flow as its role (mock or seed the
+API as the project's e2e setup does). Check: the screen exists at its route, each click does
+what the flow says, each modal opens and its actions work, the listed states render. Take one
+screenshot per screen (1× scale) and compare it with its artboard for structure and
+hierarchy — not pixel equality. Every mismatch is a bug with the flow number
+(`important`; `critical` when a flow cannot be completed). If the app cannot start or there
+is no Playwright, say so in the report as "Browser pass: not run — <reason>" — never claim it.
+Skip with `/review NN --no-browser`. Run it once per review, not per capability.
+
 **3. Standards.** `AGENTS.md` §5 gates 6–7: placement and test structure per
 `architecture.md`; file naming; input validation; the response envelope; auth on
 protected routes and ownership checks; error codes from the shared constants; schema per
@@ -115,5 +127,5 @@ In `context/progress-tracker.md` (re-read before writing): the FEAT-NN row with 
 
 Run `python3 .claude/skills/build/scripts/kit_check.py --feature NN` and fix any error this review caused.
 
-Report: the gates line, `x/total available`, the kit-check result, the not-built list, the bug list with
+Report: the gates line, the browser pass result (flows walked / failed / not run), `x/total available`, the kit-check result, the not-built list, the bug list with
 severities, and warnings. Then stop. Do not build, do not fix.

@@ -42,7 +42,9 @@ the developer adds (auth provider, payments, storage). Change only what they con
 
 ## 3a. Design direction (UI templates) → `context/design.md` §1
 
-Ask for the product feel (3 adjectives) and 1–3 reference products. Then propose **three
+Prefer showing over asking: if the `prototype` skill is present, run `/prototype design` — it
+draws three directions and the Components page on the project's canvas, and writes §1 from the
+developer's choice. Without it: ask for the product feel (3 adjectives) and 1–3 reference products. Then propose **three
 directions** that fit those answers, each as one line per §1 field (fonts, colour + accent
 rule, density, radius, shadow, icons, motion, imagery, gradients). Avoid everything in §2
 Banned patterns. The developer picks or mixes; write the chosen lines into §1 so no `TBD`
@@ -70,7 +72,7 @@ say which). Write the answers; leave `TBD` only where the developer says "decide
    Show the capability lists for confirmation before writing.
 3. Rebuild the Features table in `context/progress-tracker.md` (one row per active feature,
    `todo`, `0/<total>`, `0` open bugs, today's date) and set `## Next` to
-   `build FEAT-01` (or the first feature with no unmet dependency).
+   `/prototype 01` for a UI project (then lock, then build), otherwise `build FEAT-01` (or the first feature with no unmet dependency).
 
 ## 5. Check and report
 
