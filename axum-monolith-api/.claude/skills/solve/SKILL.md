@@ -42,7 +42,7 @@ to `open`, and fix it. A plain one-way fix inside the feature's own code needs n
 as the regression test, at its mirrored path in `test/`.
 
 **e. Verify.** Run the gates (`AGENTS.md` §5) on changed files and related tests. For a
-bug found by `design-check`, gate 8 means the design lint only — do not re-run the skill. Failing
+bug found by `design-check`, the design gate means the design lint only — do not re-run the skill. Failing
 after one corrective attempt: stop, report the diagnosis, leave the bug `open`. No third
 identical attempt.
 

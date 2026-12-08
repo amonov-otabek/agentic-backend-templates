@@ -1,6 +1,6 @@
 ---
 name: setup
-description: Set up a new project from a template — interview the developer and fill context/project-overview.md, confirm context/architecture.md, fill context/design.md §1 Design direction (UI) or context/database.md conventions (backend), and turn the in-scope list into feature files. Use only when the developer runs /setup or asks to set up / initialise the project. Never writes application code.
+description: Set up a new project from a template — interview the developer and fill context/project-overview.md, confirm context/architecture.md, fill context/design.md §1 Design direction (UI), context/database.md conventions (backend) and context/ai-rules.md decisions (AI), and turn the in-scope list into feature files. Use only when the developer runs /setup or asks to set up / initialise the project. Never writes application code.
 argument-hint: "[overview | architecture | design | database | features]"
 disable-model-invocation: true
 allowed-tools: Bash(python3 .claude/skills/build/scripts/kit_check.py *)
@@ -23,7 +23,7 @@ parts in order when empty.
 ## 0. Detect
 
 Read `CLAUDE.md`, `context/project-overview.md`, `context/architecture.md`,
-`context/features/`, and `context/design.md` or `context/database.md`. Tell the developer
+`context/features/`, and `context/design.md`, `context/database.md` and `context/ai-rules.md` where they exist. Tell the developer
 in 3 lines: the stack, whether the overview is a placeholder or the template's demo
 product, and how many feature files exist. Ask: **keep the demo product and adapt it, or
 replace it with yours?**
@@ -52,6 +52,14 @@ is left. Remind them to set the matching tokens in `ui-context.md`.
 
 Confirm: database engine, naming (snake_case tables, plural or singular), id type (UUID /
 bigint), timestamps and soft delete, money type and currency, tenancy. Write the answers.
+
+## 3c. AI rules (templates with `context/ai-rules.md`)
+
+Every `TBD` in that file is a decision — ask, never guess: the main model and whether a
+cheaper second model is used for sub-steps; the effort level per route; the eval thresholds
+and tolerance (propose starting values and say they are starting values); daily budget per
+workspace; data-retention needs (zero data retention or HIPAA rules out some hosted features —
+say which). Write the answers; leave `TBD` only where the developer says "decide later".
 
 ## 4. Features → `context/features/`
 

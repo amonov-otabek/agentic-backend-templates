@@ -9,7 +9,7 @@ before finishing. Sessions resume from this file, not from chat history.
 
 > The single next action. Every stage updates this line as its last step.
 
-- Run `/review 01` to record what already works, then build or `/solve` from its report.
+- Run `/setup`, then `build FEAT-01`.
 
 ---
 

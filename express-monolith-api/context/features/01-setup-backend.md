@@ -8,10 +8,9 @@
 > Source of truth for the project scaffold. Build it with "build FEAT-01"; `/review 01` records what works.
 > No feature module may start until this feature builds and boots green.
 >
-> Template note: this Express + TypeScript modular-monolith foundation already
-> exists in this template (`src/server.ts`, `src/configs/*`, `src/database/*`,
-> brokers wired, health endpoints live). This spec documents that foundation so
-> a derived project can stand it up and prove it boots clean.
+> Reference implementation (not shipped — this template contains docs only): the foundation
+> this spec describes (`src/server.ts`, `src/configs/*`, `src/database/*`,
+> brokers wired, health endpoints live) is what the build creates.
 
 ## Goal
 
@@ -56,7 +55,7 @@ a single domain module:
 - `processed_events` — consumer idempotency dedupe table.
 
 Domain tables (`users`, `payments`, `notifications`, …) are owned by their
-modules (FEAT-02..07). The full numbered migration set ships with the template.
+modules (FEAT-02..07). The build creates the numbered migration set.
 
 ### Events emitted / consumed
 

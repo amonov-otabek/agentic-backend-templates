@@ -45,10 +45,13 @@ numbering and avoid duplicates).
 **1. Gates.** Run them and quote failures. Commands come from `architecture.md` § Commands.
 Scope: changed files and the tests related to this feature; one heavy check at a time.
 Install dependencies first if they are missing. A failing gate is a `critical` bug.
-UI features: run the design lint (gate 8) on the feature's UI files —
+UI features: run the design-lint gate on the feature's UI files —
 `python3 .claude/skills/design-check/scripts/design_lint.py <paths>`. Each error is an
 `important` bug. `/review` never runs the `design-check` skill itself (cost); suggest
 `/design-check NN` in the report when the screens look generic.
+AI features (`context/ai-rules.md` exists): run the eval smoke suite (the evals gate) and quote
+the scores against the baseline; a regression beyond the tolerance is an `important` bug. Never
+run the full suite without the developer's go-ahead — it costs money.
 
 **2. Capabilities — every line, `[ ]` and `[x]`.** Look for evidence following
 `Implementation home` and `architecture.md`, and exercise it (run the specific test, call
