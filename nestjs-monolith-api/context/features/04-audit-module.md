@@ -4,12 +4,8 @@
 - Status: todo
 - Depends on: FEAT-02 (identity)
 - App: `nestjs-monolith-api`
-- Reference implementation (not shipped — this template contains docs only, so every
-  capability starts unbuilt): IMPLEMENTED (HTTP side) — free-form audit logging persists to
-  `audit_logs`; admin viewer + alerts endpoints work, with a real test
-  (`tests/audit.spec.ts` — legacy location; moves to `test/modules/audit-module/` per FEAT-08). KNOWN GAP: `subscribers/audit.subscriber.ts` is an empty
-  placeholder (`export {}`) and is NOT started in `main.ts` — no domain events are
-  recorded automatically. Wire it to consume sensitive events.
+
+> Build it with "build FEAT-04"; `/review 04` records what works.
 
 ## Goal
 
@@ -23,7 +19,7 @@ triage. Compliance backbone.
 `[x]` = available in this app (checked by `/review`). `[ ]` = not available yet.
 
 - [ ] Audit log is append-only — rows are only INSERTed, never UPDATEd or DELETEd.
-- [ ] UNMET / BUILD-OUT: `audit.subscriber` records sensitive events (role assigned, password changed, admin actions) into `audit_logs`, idempotently. Currently the subscriber is an empty `export {}` and is not started in `main.ts`, so this is not implemented.
+- [ ] `audit.subscriber` records sensitive events (role assigned, password changed, admin actions) into `audit_logs`, idempotently.
 - [ ] `GET /audit` viewer supports actor/action/entity/date filters with pagination.
 - [ ] `GET /audit/alerts` lists alerts; `PATCH /audit/alerts/:id/resolve` marks resolved with `resolved_at`.
 - [ ] All audit/alert routes are RBAC-gated (`AUDIT_READ` / `AUDIT_MANAGE`).
@@ -51,8 +47,8 @@ sensitive domain events via `audit.subscriber`; idempotent via `processed_events
 - `GET /audit/alerts` — list security alerts (`AUDIT_READ`).
 - `PATCH /audit/alerts/:id/resolve` — resolve an alert (`AUDIT_MANAGE`).
 - Append-only audit-log subscriber (`audit.subscriber`) reacting to sensitive
-  domain events (`RoleAssigned`, `PasswordChanged`, admin actions). NOT YET BUILT —
-  the file is an empty `export {}` and is not started at boot.
+  domain events (`RoleAssigned`, `PasswordChanged`, admin actions). Started at boot in `main.ts`;
+  deduped via `processed_events`.
 
 ## Implementation home
 

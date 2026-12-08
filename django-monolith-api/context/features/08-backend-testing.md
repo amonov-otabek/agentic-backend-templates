@@ -5,9 +5,7 @@
 - Depends on: FEAT-02..FEAT-07 (the modules under test) + FEAT-01 (infra)
 - App: `django-monolith-api`
 
-> TO BUILD — empty project. This spec describes the planned test suite that
-> makes features 01–07 a fully green, repeatable, CI-gated suite. No new
-> product features.
+> Build it with "build FEAT-08"; `/review 08` records what works.
 
 ## Goal
 
@@ -20,7 +18,7 @@ gate on lint + typecheck + tests.
 
 `[x]` = available in this app (checked by `/review`). `[ ]` = not available yet.
 
-- [ ] Test layout matches `context/architecture.md` → Test structure: every existing test is moved to its mirrored path and renamed to the stack suffix; nothing test-related remains under the source root; runner config (globs, setup file, e2e dir, coverage root) points at the test folder; the collected-test count is not lower after the move.
+- [ ] Test layout matches `context/architecture.md` → Test structure: every spec sits at its mirrored path with the stack suffix; nothing test-related lives under the source root; runner config (globs, setup file, e2e dir, coverage root) points at the test folder.
 - [ ] `pytest` is fully green (0 failing) across all app test suites.
 - [ ] Each app has unit tests (services/repositories/serializers/permissions) and integration tests covering each public route's happy path + ≥1 error path.
 - [ ] Tests assert on the response envelope and on `error.code` (i18n-stable), not on localized message text.
@@ -45,7 +43,7 @@ provisions and migrates an isolated test database.
 
 ### Test layout (HARD)
 
-All tests in this feature follow `context/architecture.md` → **Test structure**: `test/` — `main_spec.py`, `app_spec.py`, `setup.py` (pytest plugin), `helpers.py`, folders mirroring the source (`*_spec.py`), `e2e/` (`*_e2e_spec.py`); pytest config sets `python_files = ["*_spec.py"]`. Any path elsewhere in this spec that sits outside that layout (`src/**/tests/`, `src/test/`, a root `tests/` or `e2e/`, `*.test.*`, `conftest.py`) describes the current/legacy suite — it is migrated by this feature, never extended.
+All tests in this feature follow `context/architecture.md` → **Test structure**: `test/` — `main_spec.py`, `app_spec.py`, `setup.py` (pytest plugin), `helpers.py`, folders mirroring the source (`*_spec.py`), `e2e/` (`*_e2e_spec.py`); pytest config sets `python_files = ["*_spec.py"]`.
 
 ### Test stack (wired in FEAT-01)
 

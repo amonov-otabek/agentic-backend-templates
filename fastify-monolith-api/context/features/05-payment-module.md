@@ -4,8 +4,8 @@
 - Status: todo
 - Depends on: FEAT-02 (identity)
 - App: `fastify-monolith-api`
-- Reference implementation (not shipped — this template contains docs only, so every
-  capability starts unbuilt): IMPLEMENTED + tested (`src/modules/payment-module/` — routes mounted, Stripe + manual providers, subscriber live, `tests/payment.test.ts` — legacy location; moves to `test/modules/payment-module/` per FEAT-08)
+
+> Build it with "build FEAT-05"; `/review 05` records what works.
 
 ## Goal
 

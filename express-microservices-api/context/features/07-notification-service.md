@@ -5,6 +5,8 @@
 - Depends on: FEAT-01, FEAT-02, FEAT-03
 - App: `express-microservices-api`
 
+> Build it with "build FEAT-07"; `/review 07` records what works.
+
 ## Goal
 
 Stand up `notification-service` as a fully standalone Express + TS microservice that owns

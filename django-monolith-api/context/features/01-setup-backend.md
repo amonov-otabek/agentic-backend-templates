@@ -5,9 +5,7 @@
 - Depends on: none (this is the foundation — every other feature depends on it)
 - App: `django-monolith-api`
 
-> TO BUILD — this project is empty (no code yet). This spec describes the
-> planned Django 5 + DRF modular-monolith foundation to stand up first.
-> No feature module may start until this feature is complete.
+> Build it with "build FEAT-01"; `/review 01` records what works.
 
 ## Goal
 

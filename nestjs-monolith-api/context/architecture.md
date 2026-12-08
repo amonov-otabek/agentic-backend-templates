@@ -207,10 +207,9 @@ Locked decisions agents must not re-litigate.
 - **Raw SQL over ORM mapping** — TypeORM is used only as a connection/`DataSource`;
   repositories run raw parameterized queries. Migrations are raw `.sql`.
 - **Events publish directly to Kafka** — publishers call `eventService.publish()` →
-  `producer.send()` (`events/event.service.ts`). A transactional outbox
-  (`shared/outbox/*` + `domain_events` migration 023) is scaffolded but NOT wired,
-  so there is currently no atomic commit-and-publish guarantee — treat event publish
-  as best-effort after the DB write.
+  `producer.send()` (`events/event.service.ts`). There is no transactional outbox in this
+  design, so there is no atomic commit-and-publish guarantee — treat event publish
+  as best-effort after the DB write. Adding an outbox is a developer decision.
 - **Build = `tsc`, run = `node dist/src/main.js`** — never run TypeScript directly in prod;
   decorator metadata must be emitted for DI.
 - **Modular monolith** — one deployable, domain modules isolated by folder + event

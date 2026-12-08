@@ -5,8 +5,7 @@
 - Depends on: FEAT-02 (identity)
 - App: `fastapi-monolith-api`
 
-> TO BUILD on the FastAPI foundation. Owns outbound transactional email + SMS
-> for non-auth flows, delivered asynchronously via a queue.
+> Build it with "build FEAT-07"; `/review 07` records what works.
 
 ## Goal
 

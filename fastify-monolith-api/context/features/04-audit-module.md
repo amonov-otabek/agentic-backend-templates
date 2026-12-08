@@ -4,8 +4,8 @@
 - Status: todo
 - Depends on: FEAT-02 (identity)
 - App: `fastify-monolith-api`
-- Reference implementation (not shipped — this template contains docs only, so every
-  capability starts unbuilt): IMPLEMENTED (`src/modules/audit-module/`)
+
+> Build it with "build FEAT-04"; `/review 04` records what works.
 
 ## Goal
 
@@ -62,9 +62,8 @@ All routes mount under `/api/v1` and require the `admin` role.
   `password.service`, `admin.service`, `verification.service`, `twofa.routes`) call
   `auditService.log(...)` directly — fire-and-forget (`void auditService.log(...)`),
   so a DB hiccup never blocks the request. Each call inserts one append-only row.
-- `audit.subscriber.ts` is an **empty placeholder** (`export {}`). There is no Kafka
-  subscriber consuming events into `audit_logs`, and no `processed_events` dedupe path
-  for audit. Do not describe audit as event-driven.
+- Audit is **not event-driven** in this design: no Kafka subscriber writes `audit_logs`
+  and there is no `processed_events` path for audit. Adding one is a developer decision.
 - `auditService.log` accepts `{ userId?, action, entity?, entityId?, ipAddress?, userAgent?, metadata? }`; `ip_address`/`user_agent` and any caller metadata are merged into the `metadata` jsonb column.
 
 ## Implementation home

@@ -5,8 +5,7 @@
 - Depends on: FEAT-02 (identity)
 - App: `django-monolith-api`
 
-> TO BUILD — empty project. This spec describes the planned `apps/notification`
-> Django app.
+> Build it with "build FEAT-06"; `/review 06` records what works.
 
 ## Goal
 

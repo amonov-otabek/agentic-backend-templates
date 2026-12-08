@@ -5,6 +5,8 @@
 - Depends on: FEAT-02..07 (the modules under test)
 - App: `fastify-monolith-api`
 
+> Build it with "build FEAT-08"; `/review 08` records what works.
+
 ## Goal
 
 Make the backend a **fully green, repeatable, CI-gated** test suite: unit +
@@ -15,7 +17,7 @@ coverage floors, and a CI gate. No new product features.
 
 `[x]` = available in this app (checked by `/review`). `[ ]` = not available yet.
 
-- [ ] Test layout matches `context/architecture.md` → Test structure: every existing test is moved to its mirrored path and renamed to the stack suffix; nothing test-related remains under the source root; runner config (globs, setup file, e2e dir, coverage root) points at the test folder; the collected-test count is not lower after the move.
+- [ ] Test layout matches `context/architecture.md` → Test structure: every spec sits at its mirrored path with the stack suffix; nothing test-related lives under the source root; runner config (globs, setup file, e2e dir, coverage root) points at the test folder.
 - [ ] `pnpm test` is fully green across all module suites (real infra, `fileParallelism: false`).
 - [ ] Every public `/api/v1` route has at least a happy path + one error path via `app.inject()`; tests assert on `error.code`.
 - [ ] Auth-protected routes are tested for 401 without a token and 403 for insufficient role.
@@ -41,11 +43,11 @@ None new (asserts on the events emitted/consumed by FEAT-02..07).
 
 ### Test layout (HARD)
 
-All tests in this feature follow `context/architecture.md` → **Test structure**: `test/` — `main.spec.ts`, `app.spec.ts`, `setup.ts`, `helpers.ts`, folders mirroring `src/` (`*.spec.ts`), `e2e/` (`*.e2e-spec.ts`). Any path elsewhere in this spec that sits outside that layout (`src/**/tests/`, `src/test/`, a root `tests/` or `e2e/`, `*.test.*`, `conftest.py`) describes the current/legacy suite — it is migrated by this feature, never extended.
+All tests in this feature follow `context/architecture.md` → **Test structure**: `test/` — `main.spec.ts`, `app.spec.ts`, `setup.ts`, `helpers.ts`, folders mirroring `src/` (`*.spec.ts`), `e2e/` (`*.e2e-spec.ts`).
 
 ### Test stack (wired in FEAT-01)
 
-- **Vitest** — `*.spec.ts` under `test/`, mirroring `src/` (modules, `shared/`, configs, database); legacy module `tests/*.test.ts` are migrated.
+- **Vitest** — `*.spec.ts` under `test/`, mirroring `src/` (modules, `shared/`, configs, database).
 - Integration tests use Fastify's `app.inject()` against `buildApp()` (no network sockets), hitting **real local infra** (Postgres / Redis / Kafka / RabbitMQ via Docker Compose).
 - `test/setup.ts` sets safe test env (32-char secrets, generous `DB_POOL_MAX`, `OAUTH_CALLBACK_SECRET`); `NODE_ENV=test` disables the message worker/subscriber boot.
 - `fileParallelism: false` — suites run serially to share infra safely.

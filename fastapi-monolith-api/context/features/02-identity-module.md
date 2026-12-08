@@ -5,10 +5,7 @@
 - Depends on: FEAT-01 (setup)
 - App: `fastapi-monolith-api`
 
-> This module is TO BUILD on the FastAPI foundation. It owns ALL authentication
-> and identity — no other module performs auth checks. Routers stay thin, services
-> hold logic, repositories own DB access (async SQLAlchemy), Pydantic schemas
-> validate I/O, and DI flows through `Depends`.
+> Build it with "build FEAT-02"; `/review 02` records what works.
 
 ## Goal
 

@@ -5,11 +5,7 @@
 - Depends on: FEAT-02 (identity)
 - App: `express-monolith-api`
 
-> Reference implementation (not shipped — this template contains docs only, so every
-> capability starts unbuilt): **implemented** (`src/modules/message-module/`). Async
-> email / SMS / Telegram delivery via RabbitMQ + worker + providers ships
-> working, including the `UserSignedUp` → welcome-email subscriber. The worker +
-> subscriber start at boot (disabled under `NODE_ENV=test`).
+> Build it with "build FEAT-07"; `/review 07` records what works.
 
 ## Goal
 

@@ -5,10 +5,7 @@
 - Depends on: FEAT-02 (identity)
 - App: `express-monolith-api`
 
-> Reference implementation (not shipped — this template contains docs only, so every
-> capability starts unbuilt): **implemented** (`src/modules/audit-module/`). Free-form audit
-> logging and the admin viewer ship working. Note: `subscribers/audit.subscriber.ts`
-> is an empty placeholder — wiring it to domain events is the remaining work.
+> Build it with "build FEAT-04"; `/review 04` records what works.
 
 ## Goal
 
@@ -54,8 +51,8 @@ timestamps, and give `admin` a filterable viewer plus an alert workflow.
 
 - Append-only audit-log writes (free-form logging persists to `audit_logs`).
 - `subscribers/audit.subscriber` — subscribes to sensitive domain events
-  (e.g. `RoleAssigned`, account lifecycle) and appends audit rows. Currently an
-  empty placeholder; build it out.
+  (e.g. `RoleAssigned`, account lifecycle) and appends audit rows, deduped via
+  `processed_events`.
 - Out of scope: project-specific alert rules and retention policies — added per project.
 
 ## Implementation home

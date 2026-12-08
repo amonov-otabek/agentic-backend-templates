@@ -5,11 +5,7 @@
 - Depends on: FEAT-01 (setup + shared-contracts), FEAT-02 (api-gateway), FEAT-03 (identity-service). Runtime: also consumes payment events once FEAT-06 (payment-service) exists — dormant until then.
 - App: `express-microservices-api`
 
-> Standalone Express service `services/audit-service/` with its **own** Postgres
-> database (`audit_db`), its own transactional outbox (`domain_events`) and
-> idempotency table (`processed_events`). Reachable by clients **only through the
-> gateway** at `/api/v1/audit/*`. It reacts to sensitive identity and payment domain
-> events via Kafka; it never queries another service's database.
+> Build it with "build FEAT-05"; `/review 05` records what works.
 
 ## Goal
 
@@ -55,8 +51,8 @@ with DB-per-service isolation.
     `UserLoggedIn`, `UserLoggedOut`, `LoginRateLimited`.
   - From `payment.events` (publisher: payment-service): `PaymentConfirmed`,
     `PaymentRefunded`.
-- Published: none. (No outbox publishers in this service yet; the `domain_events` +
-  outbox sweeper plumbing still ships so future audit events can be emitted.)
+- Published: none. (No outbox publishers in this service; build the `domain_events` +
+  outbox sweeper plumbing anyway so future audit events can be emitted.)
 
 ### Database tables (this service owns — `audit_db` only)
 

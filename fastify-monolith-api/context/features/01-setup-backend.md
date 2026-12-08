@@ -5,8 +5,7 @@
 - Depends on: none (this is the foundation — every other feature depends on it)
 - App: `fastify-monolith-api`
 
-> Source of truth for the project scaffold. Build it with "build FEAT-01"; `/review 01` records what works.
-> No feature module may start until this feature is complete.
+> Build it with "build FEAT-01"; `/review 01` records what works.
 
 ## Goal
 
@@ -39,17 +38,17 @@ first thing built — not identity.
 
 ### Modules registered at boot
 
-Six domain modules ship in the template; setup registers all six in `server.ts`
+The app has six domain modules; setup registers all six in `server.ts`
 under `{ prefix: '/api/v1' }`.
 
-| Module | State after this feature | Owned by |
+| Module | After this feature | Built by |
 | --- | --- | --- |
-| identity | present — built out in FEAT-02 | FEAT-02 |
-| message | present — implemented | FEAT-07 |
-| audit | present — implemented | FEAT-04 |
-| analytic | present — **scaffold to build out** | FEAT-03 |
-| notification | present — **scaffold to build out** | FEAT-06 |
-| payment | present — **scaffold to build out** | FEAT-05 |
+| identity | registered (empty router) | FEAT-02 |
+| message | registered (empty router) | FEAT-07 |
+| audit | registered (empty router) | FEAT-04 |
+| analytic | registered (empty router) | FEAT-03 |
+| notification | registered (empty router) | FEAT-06 |
+| payment | registered (empty router) | FEAT-05 |
 
 ### Environment variables (canonical keys, validated by `configs/env.ts`)
 
@@ -125,7 +124,7 @@ CLOUDINARY_API_SECRET=<secret → .env.local>
 
 Setup runs the full migration set (forward-only `.sql`, tracked in a `migrations`
 table; `uuid_generate_v4()` PKs, `TIMESTAMPTZ` timestamps, soft deletes via
-`deleted_at`). The template ships migrations `001`–`023`, which create the identity
+`deleted_at`). The reference numbering is migrations `001`–`023`, which create the identity
 tables (roles, permissions, role_permissions, users, avatars, sessions, devices,
 verification_tokens, oauth_accounts, two_factor_auth, security_settings), the
 per-module tables (messages, notifications, audit_logs, security_alerts,
@@ -230,7 +229,7 @@ Tests do not live in the module — they go in root `test/modules/<name>-module/
 
 ### Docker & local dev
 
-Two dev modes ship: **full stack in Docker** (`docker/compose/docker-compose.dev.yml`
+Two dev modes: **full stack in Docker** (`docker/compose/docker-compose.dev.yml`
 runs app + Postgres + Redis + Kafka + RabbitMQ) and **infra-only**
 (`docker/compose/docker-compose.images.yml` runs just infra while the app runs on the
 host via `pnpm dev`). All containers join one shared named Docker network. The

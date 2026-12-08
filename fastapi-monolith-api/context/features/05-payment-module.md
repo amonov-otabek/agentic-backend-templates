@@ -5,8 +5,7 @@
 - Depends on: FEAT-02 (identity)
 - App: `fastapi-monolith-api`
 
-> TO BUILD on the FastAPI foundation. Owns payment-gateway integration,
-> invoices, refunds, and webhook settlement behind a gateway abstraction.
+> Build it with "build FEAT-05"; `/review 05` records what works.
 
 ## Goal
 

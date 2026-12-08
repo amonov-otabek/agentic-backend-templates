@@ -5,12 +5,7 @@
 - Depends on: FEAT-01, FEAT-02, FEAT-03, FEAT-04, FEAT-05, FEAT-06, FEAT-07, FEAT-08
 - App: `express-microservices-api`
 
-> Reference implementation (not shipped — this template contains docs only, so every
-> capability starts unbuilt): kit-only spec. Each service ships its own Vitest suite running
-> against real local infra with its own test database; the `packages/shared-contracts`
-> schemas back consumer-driven contract tests across services; and a gateway-level
-> end-to-end suite exercises a cross-service flow through the public surface. No new
-> product features — this keeps the whole fleet green, gated, and contract-safe.
+> Build it with "build FEAT-09"; `/review 09` records what works.
 
 ## Goal
 
@@ -23,7 +18,7 @@ schemas, and **end-to-end tests through the gateway** for critical cross-service
 
 `[x]` = available in this app (checked by `/review`). `[ ]` = not available yet.
 
-- [ ] Test layout matches `context/architecture.md` → Test structure: every existing test is moved to its mirrored path and renamed to the stack suffix; nothing test-related remains under the source root; runner config (globs, setup file, e2e dir, coverage root) points at the test folder; the collected-test count is not lower after the move.
+- [ ] Test layout matches `context/architecture.md` → Test structure: every spec sits at its mirrored path with the stack suffix; nothing test-related lives under the source root; runner config (globs, setup file, e2e dir, coverage root) points at the test folder.
 - [ ] `pnpm -r test` is fully green (0 failing) across every workspace package.
 - [ ] Each service has its own Vitest suite + test DB (`<name>_db`); integration runs against real infra; `fileParallelism: false`; 32-char secret env defaults and a per-service DB pool set in `test/setup.ts`.
 - [ ] Each public route has a happy path + ≥1 error path; assertions check `error.code` (shared-contracts), not message text.
@@ -50,7 +45,7 @@ against shared-contracts schemas.
 
 ### Test layout (HARD)
 
-All tests in this feature follow `context/architecture.md` → **Test structure**: each deployable's own `test/` (`gateway/test/`, `services/<name>-service/test/`, `packages/shared-contracts/test/`) — `main.spec.ts`, `app.spec.ts`, `setup.ts`, `helpers.ts`, folders mirroring that app's `src/` (`*.spec.ts`), `contract/`; e2e only in `gateway/test/e2e/`. Any path elsewhere in this spec that sits outside that layout (`src/**/tests/`, `src/test/`, a root `tests/` or `e2e/`, `*.test.*`, `conftest.py`) describes the current/legacy suite — it is migrated by this feature, never extended.
+All tests in this feature follow `context/architecture.md` → **Test structure**: each deployable's own `test/` (`gateway/test/`, `services/<name>-service/test/`, `packages/shared-contracts/test/`) — `main.spec.ts`, `app.spec.ts`, `setup.ts`, `helpers.ts`, folders mirroring that app's `src/` (`*.spec.ts`), `contract/`; e2e only in `gateway/test/e2e/`.
 
 ### Test layers
 
@@ -93,8 +88,8 @@ All tests in this feature follow `context/architecture.md` → **Test structure*
 
 ### Scope
 
-1. **Keep every service suite green** — identity, message, notification, payment,
-   audit, analytic each ship a passing unit + integration suite against real infra.
+1. **Every service suite green** — identity, message, notification, payment,
+   audit, analytic each get a passing unit + integration suite against real infra.
 2. **Cover net-new code** — every public route (its gateway path) gets a happy path +
    ≥1 error path; every subscriber gets a dedupe (`processed_events`) test.
 3. **Contract tests at each boundary** — producer/consumer schema compatibility +

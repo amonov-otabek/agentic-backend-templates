@@ -5,11 +5,7 @@
 - Depends on: FEAT-01 (setup + shared-contracts), FEAT-02 (api-gateway), FEAT-03 (identity-service). Runtime: consumes payment events once FEAT-06 (payment-service) exists — dormant until then.
 - App: `express-microservices-api`
 
-> Standalone Express service `services/analytic-service/` with its **own** Postgres
-> database (`analytic_db`), its own transactional outbox (`domain_events`) and
-> idempotency table (`processed_events`). Reachable by clients **only through the
-> gateway** at `/api/v1/analytics/*`. It reacts to identity and payment domain
-> events via Kafka; it never queries another service's database.
+> Build it with "build FEAT-04"; `/review 04` records what works.
 
 ## Goal
 
@@ -54,8 +50,8 @@ behind the gateway, with DB-per-service isolation.
     `PasswordChanged`, `AccountDeleted`.
   - From `payment.events` (publisher: payment-service): `PaymentConfirmed`,
     `PaymentRefunded`.
-- Published: none. (No outbox publishers in this service yet; the `domain_events` +
-  outbox sweeper plumbing still ships so future analytic events can be emitted.)
+- Published: none. (No outbox publishers in this service; build the `domain_events` +
+  outbox sweeper plumbing anyway so future analytic events can be emitted.)
 
 ### Database tables (this service owns — `analytic_db` only)
 

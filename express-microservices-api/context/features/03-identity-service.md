@@ -5,16 +5,7 @@
 - Depends on: FEAT-01, FEAT-02
 - App: `express-microservices-api`
 
-> Identity is a **standalone Express service** (`services/identity-service/`, DB
-> `identity_db`, workspace package `@app/identity-service`) carved out of the
-> monolith identity module. It owns the entire authn/authz surface and is the
-> system's **JWT authority** — it mints the access + refresh tokens that the
-> **gateway** verifies. No other service performs auth checks; they trust the
-> `x-user-id` / `x-roles` headers the gateway injects after verifying an
-> identity-minted token. All endpoints are reached by clients **through the
-> gateway** under `/api/v1/*`; identity is never exposed publicly (boundary
-> rule 4). It is an **event producer** (publishes via its own outbox) and
-> consumes no cross-service events.
+> Build it with "build FEAT-03"; `/review 03` records what works.
 
 ## Goal
 
@@ -93,7 +84,7 @@ Infrastructure tables (per-service, this DB):
 - `domain_events` — transactional outbox; identity publishers write events here in
   the caller's transaction, the sweeper publishes them to Kafka.
 - `processed_events` — consumer idempotency ledger (present for parity; identity
-  consumes no cross-service events today).
+  consumes no cross-service events).
 - `migrations` — applied-migration ledger (numbered, forward-only, idempotent).
 
 ### Events emitted / consumed

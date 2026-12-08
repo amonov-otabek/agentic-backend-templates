@@ -5,8 +5,7 @@
 - Depends on: FEAT-02 (identity)
 - App: `fastapi-monolith-api`
 
-> TO BUILD on the FastAPI foundation. Owns the immutable audit trail and
-> security alerts — the compliance backbone.
+> Build it with "build FEAT-04"; `/review 04` records what works.
 
 ## Goal
 

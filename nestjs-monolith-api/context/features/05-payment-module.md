@@ -4,14 +4,8 @@
 - Status: todo
 - Depends on: FEAT-02 (identity)
 - App: `nestjs-monolith-api`
-- Reference implementation (not shipped — this template contains docs only, so every
-  capability starts unbuilt): IMPLEMENTED — all 9 payment + invoice routes work, the Stripe
-  webhook verifies signatures against the raw body, payments publish
-  `PaymentConfirmed` / `PaymentRefunded`, and the payment subscriber is wired at boot
-  in `main.ts`. KNOWN GAPS: there are **no tests** (`tests/` is empty), there is **no
-  `PaymentGatewayPort` abstraction** (the service calls Stripe directly), and there is
-  **no per-charge idempotency key** (the idempotency util only dedupes events). Build
-  those out.
+
+> Build it with "build FEAT-05"; `/review 05` records what works.
 
 ## Goal
 
@@ -23,14 +17,14 @@ signed webhooks against the raw request body, and issue PDF invoices.
 
 `[x]` = available in this app (checked by `/review`). `[ ]` = not available yet.
 
-- [ ] BUILD-OUT: a `PaymentGatewayPort` interface exists with Stripe as the reference adapter; new gateways can implement the same port without changing the service. (Not present today — Stripe is called directly.)
-- [ ] `POST /payments` creates a payment intent through the Stripe provider. (BUILD-OUT: add a per-charge idempotency key so duplicate submissions do not double-charge — the current idempotency util only dedupes events, not charges.)
+- [ ] A `PaymentGatewayPort` interface exists with Stripe as the reference adapter; new gateways can implement the same port without changing the service.
+- [ ] `POST /payments` creates a payment intent through the gateway port with a per-charge idempotency key (a duplicate submission never double-charges).
 - [ ] `POST /payments/webhook` verifies the Stripe signature against the **raw** request body (or matches the manual `x-webhook-secret`) and is idempotent; valid events settle payments and emit `PaymentConfirmed`.
 - [ ] `POST /payments/:id/refund` refunds and emits `PaymentRefunded`; refunded amount tracked.
 - [ ] Invoices: create / list / detail / mark-paid / PDF render via PDFKit.
 - [ ] No raw card data is stored; all secrets come from env only.
 - [ ] Mutating routes are RBAC-gated (`PAYMENTS_MANAGE`); the webhook is `@Public()`.
-- [ ] BUILD-OUT: tests. The payment module currently has **no tests** (`tests/` is empty) — add them at `test/modules/payment-module/**` (`*.spec.ts`, mirroring `src/modules/payment-module/`). Lint, typecheck, and native build pass.
+- [ ] Tests at `test/modules/payment-module/**` (`*.spec.ts`, mirroring `src/modules/payment-module/`) cover create / refund / webhook. Lint, typecheck, and native build pass.
 
 ## Contract
 
@@ -62,11 +56,11 @@ Published directly via `eventService.publish()` → `producer.send()` → Kafka 
 - `GET /invoices/:id/pdf` — render the invoice PDF (PDFKit util).
 - `PATCH /invoices/:id/pay` — mark invoice paid (`PAYMENTS_MANAGE`).
 
-Build-out work (NOT in the template today):
+Design notes:
 
 - Wrap the Stripe provider behind a `PaymentGatewayPort` interface so additional
-  gateways can implement the same port; Stripe is the reference adapter. (No such port
-  exists yet — `shared/providers/stripe.provider.ts` is called directly.)
+  gateways can implement the same port; Stripe is the reference adapter. The service never calls
+  `shared/providers/stripe.provider.ts` directly.
 - Per-charge idempotency keys. Note `shared/utils/idempotency.ts` only dedupes consumed
   *events* (`processed_events` table) — it does NOT provide charge idempotency.
 

@@ -4,8 +4,8 @@
 - Status: todo
 - Depends on: FEAT-02 (identity)
 - App: `fastify-monolith-api`
-- Reference implementation (not shipped — this template contains docs only, so every
-  capability starts unbuilt): IMPLEMENTED + tested (`src/modules/notification-module/` — routes mounted, subscriber live, `tests/notification.test.ts` — legacy location; moves to `test/modules/notification-module/` per FEAT-08)
+
+> Build it with "build FEAT-06"; `/review 06` records what works.
 
 ## Goal
 
@@ -60,9 +60,7 @@ subscriber are all wired.
 
 #### Delivery (synchronous — NO BullMQ queue)
 
-- There is **no** BullMQ/Redis notification queue. `notification.queue.ts` is an empty
-  placeholder (`export {}`), and `QueueName.NOTIFICATION = 'notification.jobs'` is
-  defined but unused. Delivery happens synchronously in `notification.service.ts`:
+- There is **no** BullMQ/Redis notification queue in this design. Delivery happens synchronously in `notification.service.ts`:
   in-app rows persist to `notifications`, push is sent over WebSocket
   (`@fastify/websocket`), and `email`/`sms` are delegated to the **message module**
   (`messageService.queueMessage`) which uses RabbitMQ. Channels are gated by the

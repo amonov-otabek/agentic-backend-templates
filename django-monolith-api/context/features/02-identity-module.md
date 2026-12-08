@@ -5,9 +5,7 @@
 - Depends on: FEAT-01 (setup)
 - App: `django-monolith-api`
 
-> TO BUILD — empty project. This spec describes the planned `apps/identity`
-> Django app. Every other domain module depends on it. All authentication is
-> owned exclusively by this app — no other app performs auth checks.
+> Build it with "build FEAT-02"; `/review 02` records what works.
 
 ## Goal
 

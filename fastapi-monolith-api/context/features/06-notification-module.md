@@ -5,8 +5,7 @@
 - Depends on: FEAT-02 (identity)
 - App: `fastapi-monolith-api`
 
-> TO BUILD on the FastAPI foundation. Owns push + in-app notifications and
-> per-user notification preferences.
+> Build it with "build FEAT-06"; `/review 06` records what works.
 
 ## Goal
 

@@ -4,11 +4,8 @@
 - Status: todo
 - Depends on: FEAT-02 (identity)
 - App: `nestjs-monolith-api`
-- Reference implementation (not shipped — this template contains docs only, so every
-  capability starts unbuilt): IMPLEMENTED — entities, repositories, services, read routes, and a
-  Kafka subscriber (wired in `main.ts`, idempotent via `processed_events`) all exist,
-  with a real test (`tests/analytic.spec.ts` — legacy location; moves to `test/modules/analytic-module/` per FEAT-08). KNOWN GAP: the daily rollup cron never
-  runs (see below) — build that out.
+
+> Build it with "build FEAT-03"; `/review 03` records what works.
 
 ## Goal
 
@@ -21,7 +18,7 @@ via a scheduled job, and serve the admin dashboard and DAU/MAU reports.
 
 - [ ] `POST /analytics/events` ingests and persists to `analytics_events`; read routes (`/events`, `/metrics`, `/dashboard`, `/reports/dau`, `/reports/mau`) return correctly-shaped envelopes.
 - [ ] The ingestion subscriber consumes `user.events` and is idempotent (duplicate Kafka deliveries dropped via `processed_events`).
-- [ ] BUILD-OUT: wire the rollup cron — `registerAnalyticJobs()` is defined but never called, so `analytics_metrics` is never populated by the schedule. Call it at boot (before `cronProvider.start()`) and confirm the rollup is safe to re-run.
+- [ ] The rollup cron is wired: `registerAnalyticJobs()` is called at boot (before `cronProvider.start()`) and confirm the rollup is safe to re-run.
 - [ ] DAU/MAU + dashboard return correct numbers for the data that exists.
 - [ ] Read routes are RBAC-gated (`ANALYTICS_READ`); ingestion requires auth (`@CurrentUser`), NOT `@Public()`.
 - [ ] Lint, typecheck, native build, and tests pass.
@@ -53,8 +50,8 @@ on the Kafka consumer group; idempotent via the `processed_events` table.
 - Event-ingestion subscriber (`analytic.subscriber`, wired at boot in `main.ts`) +
   a daily rollup job (`rollup.service`). The rollup is registered via
   `jobs/analytic.jobs.ts → registerAnalyticJobs()` onto the custom
-  `shared/providers/cron.provider` (croner), NOT `@nestjs/schedule`. KNOWN GAP:
-  `registerAnalyticJobs()` is never called, so the daily rollup never actually runs.
+  `shared/providers/cron.provider` (croner), NOT `@nestjs/schedule`.
+  `registerAnalyticJobs()` must be called at boot, before `cronProvider.start()`.
 
 Out of scope: any domain-specific funnels, financial/revenue reports, or
 fraud-pattern reports (those belong to consuming projects, not the template).

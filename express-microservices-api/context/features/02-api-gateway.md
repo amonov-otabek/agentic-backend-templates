@@ -5,10 +5,7 @@
 - Depends on: 01 (the monorepo, shared-contracts, the 6 services, and the gateway skeleton must build and boot green first)
 - App: `express-microservices-api`
 
-> Build it with "build FEAT-02"; `/review 02` records what works. Kit-only: the pipeline builds the
-> gateway's routing, central auth, and cross-cutting layer on top of the FEAT-01
-> skeleton. No domain-service feature may rely on the public surface until this
-> builds and boots green.
+> Build it with "build FEAT-02"; `/review 02` records what works.
 
 ## Goal
 

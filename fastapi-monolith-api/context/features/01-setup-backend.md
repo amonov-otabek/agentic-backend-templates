@@ -5,10 +5,7 @@
 - Depends on: none (this is the foundation — every other feature depends on it)
 - App: `fastapi-monolith-api`
 
-> This project is EMPTY. This spec describes the FastAPI application to BUILD
-> from scratch: the ASGI app, the per-domain module layout, settings, the
-> database/cache/event/queue wiring, health endpoints, the response envelope,
-> and a clean `uvicorn` boot. No feature module may start until this is done.
+> Build it with "build FEAT-01"; `/review 01` records what works.
 
 ## Goal
 

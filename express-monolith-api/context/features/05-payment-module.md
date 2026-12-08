@@ -5,14 +5,7 @@
 - Depends on: FEAT-02 (identity)
 - App: `express-monolith-api`
 
-> Reference implementation (not shipped — this template contains docs only, so every
-> capability starts unbuilt): **implemented + tested** (`src/modules/payment-module/`).
-> `payment.service` is fully implemented (create/list/detail/refund, invoices,
-> on-demand PDF), the Stripe webhook handler verifies signatures against the raw
-> body, invoice PDFs render via PDFKit (`shared/utils/invoice-pdf`), `payment.subscriber`
-> is a working Kafka consumer, and integration tests ship (`tests/payment.test.ts` — legacy location; moves to `test/modules/payment-module/` per FEAT-08).
-> Stripe is the reference gateway; add others per project via their own provider
-> + webhook.
+> Build it with "build FEAT-05"; `/review 05` records what works.
 
 ## Goal
 
@@ -75,9 +68,8 @@ callers.
   is selected per payment via the `provider` column (`manual`/`stripe`/`paypal`).
 - Idempotency helper (`shared/utils/idempotency.ts`) guards repeated operations;
   refunds serialize access with `SELECT … FOR UPDATE` to prevent double-refunds.
-- Not yet implemented / build-out note: there is **no** `PaymentGatewayPort`
-  interface in the codebase today. If a project wants a formal port abstraction
-  to add non-Stripe gateways, that is net-new work — do not assume it exists.
+- A formal `PaymentGatewayPort` interface for non-Stripe gateways is out of scope here;
+  adding one is a developer decision.
 
 ## Implementation home
 

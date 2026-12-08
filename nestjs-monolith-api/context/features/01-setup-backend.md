@@ -5,8 +5,7 @@
 - Depends on: none (this is the foundation — every other feature depends on it)
 - App: `nestjs-monolith-api`
 
-> Source of truth for the project scaffold. Build it with "build FEAT-01"; `/review 01` records what works. No feature module may
-> start until this feature is built and the app boots clean.
+> Build it with "build FEAT-01"; `/review 01` records what works.
 
 ## Goal
 
@@ -38,16 +37,16 @@ six domain modules registered.
 
 ### Modules registered at boot (all six)
 
-The template ships six domain modules, all registered in `app.module.ts`:
+The app has six domain modules, all registered in `app.module.ts`:
 
-| Module       | Status in template          | This feature's action |
-| ------------ | --------------------------- | --------------------- |
-| identity     | implemented + tested        | register; built in FEAT-02 |
-| message      | implemented + tested        | register; built in FEAT-07 |
-| audit        | implemented + tested        | register; built in FEAT-04 |
-| analytic     | scaffold (code, no full wiring) | register; built out in FEAT-03 |
-| notification | scaffold                    | register; built out in FEAT-06 |
-| payment      | scaffold (no tests)         | register; built out in FEAT-05 |
+| Module | This feature's action | Built by |
+| --- | --- | --- |
+| identity | register (empty module) | FEAT-02 |
+| message | register (empty module) | FEAT-07 |
+| audit | register (empty module) | FEAT-04 |
+| analytic | register (empty module) | FEAT-03 |
+| notification | register (empty module) | FEAT-06 |
+| payment | register (empty module) | FEAT-05 |
 
 ### Environment variables (canonical keys)
 

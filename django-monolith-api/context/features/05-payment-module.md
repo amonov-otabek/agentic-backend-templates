@@ -5,8 +5,7 @@
 - Depends on: FEAT-02 (identity)
 - App: `django-monolith-api`
 
-> TO BUILD — empty project. This spec describes the planned `apps/payment`
-> Django app. Stripe is the reference gateway behind a gateway abstraction.
+> Build it with "build FEAT-05"; `/review 05` records what works.
 
 ## Goal
 

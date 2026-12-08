@@ -5,8 +5,7 @@
 - Depends on: FEAT-02 (identity)
 - App: `django-monolith-api`
 
-> TO BUILD — empty project. This spec describes the planned `apps/message`
-> Django app. Async transactional messaging (email + SMS) via Celery.
+> Build it with "build FEAT-07"; `/review 07` records what works.
 
 ## Goal
 

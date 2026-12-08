@@ -4,10 +4,8 @@
 - Status: todo
 - Depends on: FEAT-02 (identity)
 - App: `nestjs-monolith-api`
-- Reference implementation (not shipped — this template contains docs only, so every
-  capability starts unbuilt): IMPLEMENTED — async email/SMS delivery via RabbitMQ workers +
-  a Kafka `UserSignedUp` → welcome-email subscriber. Worker + subscriber start
-  at boot (disabled under `NODE_ENV=test`).
+
+> Build it with "build FEAT-07"; `/review 07` records what works.
 
 ## Goal
 

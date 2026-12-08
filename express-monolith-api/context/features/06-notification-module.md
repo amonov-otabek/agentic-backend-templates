@@ -5,14 +5,7 @@
 - Depends on: FEAT-02 (identity)
 - App: `express-monolith-api`
 
-> Reference implementation (not shipped — this template contains docs only, so every
-> capability starts unbuilt): **implemented + tested** (`src/modules/notification-module/`).
-> `notification.controller` + `notification.service` are real, in-app + real-time
-> WebSocket push works (Socket.IO via `shared/providers/realtime.provider.ts`),
-> `notification.subscriber` is a working Kafka consumer, and integration tests
-> ship (`tests/notification.test.ts` — legacy location; moves to `test/modules/notification-module/` per FEAT-08). Note: `queue/notification.queue.ts` is a
-> stub (`export {}`) — async email/SMS delivery goes through the **message
-> module's** RabbitMQ queues, not a notification.jobs worker.
+> Build it with "build FEAT-06"; `/review 06` records what works.
 
 ## Goal
 

@@ -5,8 +5,7 @@
 - Depends on: FEAT-01 (setup)
 - App: `nestjs-monolith-api`
 
-> Source of truth for this feature. Build it with "build FEAT-02"; `/review 02` records what works. Identity exists in the reference
-> implementation only (not shipped — this template contains docs only); this spec is the contract to build.
+> Build it with "build FEAT-02"; `/review 02` records what works.
 
 ## Goal
 

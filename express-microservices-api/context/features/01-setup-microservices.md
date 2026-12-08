@@ -5,13 +5,7 @@
 - Depends on: none (this is the foundation — every other feature depends on it)
 - App: `express-microservices-api`
 
-> Source of truth for the monorepo scaffold. Build it with "build FEAT-01"; `/review 01` records what works.
-> No domain service may start until this feature builds and boots green.
->
-> Kit note: this is a kit-only template — the pipeline BUILDS this scaffold from
-> the spec. This document defines the pnpm-workspace monorepo (shared-contracts +
-> 6 services + gateway), the per-service skeleton, and the dev infra so the whole
-> fleet stands up and proves it boots clean before any domain logic is written.
+> Build it with "build FEAT-01"; `/review 01` records what works.
 
 ## Goal
 

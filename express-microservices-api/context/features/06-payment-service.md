@@ -5,6 +5,8 @@
 - Depends on: FEAT-01, FEAT-02, FEAT-03
 - App: `express-microservices-api`
 
+> Build it with "build FEAT-06"; `/review 06` records what works.
+
 ## Goal
 
 Stand up `payment-service` as a fully standalone Express + TS microservice that owns

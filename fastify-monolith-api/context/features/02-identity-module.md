@@ -5,7 +5,7 @@
 - Depends on: FEAT-01 (setup)
 - App: `fastify-monolith-api`
 
-> Source of truth for this feature. Build it with "build FEAT-02"; `/review 02` records what works.
+> Build it with "build FEAT-02"; `/review 02` records what works.
 
 ## Goal
 
@@ -62,7 +62,7 @@ PascalCase names, published via `user.publisher.ts` to the `user.events` topic.
 writes into `domain_events` in the sign-up tx); the rest publish directly via
 `eventService.publish(...)`.
 
-Actually emitted by the identity services today:
+Emitted by the identity services:
 
 - `UserSignedUp` — emitted on sign-up; consumed by message (welcome email) + analytics. (Outbox-routed.)
 - `UserLoggedIn` — emitted on sign-in; consumed by analytics.
@@ -70,10 +70,10 @@ Actually emitted by the identity services today:
 - `PasswordChanged` — emitted on change-password; consumed by analytics.
 - `RoleAssigned` — emitted by the admin assign-role flow.
 
-`user.publisher.ts` also defines payloads/methods for `LoginRateLimited`,
+Optional publisher payloads (defined only when a flow needs them, not emitted by default):
+`LoginRateLimited`,
 `RolePromoted`, `RoleRevoked`, `StaffAccountCreated`, `InitialPasswordSet`,
-`AccountClosureRequested`, `AccountClosureCancelled`, and `AccountDeleted`, but no
-identity service calls them yet — they are publisher build-out, not emitted events.
+`AccountClosureRequested`, `AccountClosureCancelled`, and `AccountDeleted`.
 
 ### Events consumed
 

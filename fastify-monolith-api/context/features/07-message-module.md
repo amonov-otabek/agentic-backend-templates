@@ -4,8 +4,8 @@
 - Status: todo
 - Depends on: FEAT-02 (identity)
 - App: `fastify-monolith-api`
-- Reference implementation (not shipped — this template contains docs only, so every
-  capability starts unbuilt): IMPLEMENTED (`src/modules/message-module/`)
+
+> Build it with "build FEAT-07"; `/review 07` records what works.
 
 ## Goal
 

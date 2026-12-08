@@ -5,12 +5,7 @@
 - Depends on: FEAT-01, FEAT-02, FEAT-03
 - App: `express-microservices-api`
 
-> Reference implementation (not shipped — this template contains docs only, so every
-> capability starts unbuilt): kit-only spec. `services/message-service/` is a standalone Express
-> app with its **own** Postgres database (`message_db`), its own outbox
-> (`domain_events`) and idempotency (`processed_events`) tables, and its own RabbitMQ
-> work queues + worker + providers. The gateway routes `/api/v1/messages/*` here. The
-> worker + subscribers start at boot and stay off under `NODE_ENV=test`.
+> Build it with "build FEAT-08"; `/review 08` records what works.
 
 ## Goal
 
@@ -39,8 +34,8 @@ service's own `messages` table. No other service touches `message_db`.
 
 - Consumed: Kafka `UserSignedUp` (`user.events`) → welcome email, deduped via this
   service's `processed_events`.
-- Emitted: none in this feature. (The standard `domain_events` outbox + sweeper still
-  ship so future emitted events commit atomically with state changes.)
+- Emitted: none in this feature. (Build the standard `domain_events` outbox + sweeper anyway
+  so future emitted events commit atomically with state changes.)
 
 ### Database tables (this service owns — `message_db`)
 

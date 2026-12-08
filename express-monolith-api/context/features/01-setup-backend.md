@@ -5,12 +5,7 @@
 - Depends on: none (this is the foundation — every other feature depends on it)
 - App: `express-monolith-api`
 
-> Source of truth for the project scaffold. Build it with "build FEAT-01"; `/review 01` records what works.
-> No feature module may start until this feature builds and boots green.
->
-> Reference implementation (not shipped — this template contains docs only): the foundation
-> this spec describes (`src/server.ts`, `src/configs/*`, `src/database/*`,
-> brokers wired, health endpoints live) is what the build creates.
+> Build it with "build FEAT-01"; `/review 01` records what works.
 
 ## Goal
 

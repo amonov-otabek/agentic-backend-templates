@@ -5,8 +5,7 @@
 - Depends on: FEAT-02 (identity)
 - App: `fastapi-monolith-api`
 
-> TO BUILD on the FastAPI foundation. Owns the analytics event pipeline, daily
-> metric rollups, and the admin dashboard/report data.
+> Build it with "build FEAT-03"; `/review 03` records what works.
 
 ## Goal
 
