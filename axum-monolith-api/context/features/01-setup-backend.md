@@ -4,6 +4,7 @@
 - Status: todo
 - Depends on: none (the foundation — every other feature depends on it)
 - App: `axum-monolith-api`
+- Contract: not needed (project scaffold — health endpoints only)
 
 > Source of truth for the project scaffold. Build it with "build FEAT-01"; `/review 01` records what works.
 > No module feature may start until this feature builds and boots green.

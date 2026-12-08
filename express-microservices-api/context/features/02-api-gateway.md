@@ -4,6 +4,7 @@
 - Status: todo
 - Depends on: 01 (the monorepo, shared-contracts, the 6 services, and the gateway skeleton must build and boot green first)
 - App: `express-microservices-api`
+- Contract: pending
 
 > Build it with "build FEAT-02"; `/review 02` records what works.
 

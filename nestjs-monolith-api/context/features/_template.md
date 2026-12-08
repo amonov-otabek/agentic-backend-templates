@@ -7,6 +7,7 @@
 - Status: todo
 - Depends on: FEAT-MM | none
 - App: `nestjs-monolith-api`
+- Contract: pending
 - Out of scope: anything ambiguous you explicitly do NOT want built (and which feature owns it)
 
 ## Goal

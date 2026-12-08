@@ -4,6 +4,7 @@
 - Status: todo
 - Depends on: FEAT-02..FEAT-07 (the modules under test) + FEAT-01 (infra)
 - App: `django-monolith-api`
+- Contract: not needed (test suite)
 
 > Build it with "build FEAT-08"; `/review 08` records what works.
 

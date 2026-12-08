@@ -4,6 +4,7 @@
 - Status: todo
 - Depends on: none (this is the foundation — every other feature depends on it)
 - App: `django-monolith-api`
+- Contract: not needed (project scaffold — health endpoints only)
 
 > Build it with "build FEAT-01"; `/review 01` records what works.
 

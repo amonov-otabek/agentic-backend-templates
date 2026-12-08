@@ -68,11 +68,13 @@ say which). Write the answers; leave `TBD` only where the developer says "decide
 1. Map the in-scope list to features. For each existing template feature, ask: keep,
    adapt, or archive. Archive = move to `context/features/_archive/` (never delete).
 2. New features: copy `context/features/_template.md` to `NN-<module>.md` (next free
-   number), fill the header, Goal and 4–10 testable Capabilities, all `[ ]`, Status `todo`.
+   number), fill the header, Goal and 4–10 testable Capabilities, all `[ ]`, Status `todo`; set
+   `- Prototype:` / `- Contract:` to `pending` (or `not needed (<reason>)`) where the template has them.
    Show the capability lists for confirmation before writing.
 3. Rebuild the Features table in `context/progress-tracker.md` (one row per active feature,
    `todo`, `0/<total>`, `0` open bugs, today's date) and set `## Next` to
-   `/prototype 01` for a UI project (then lock, then build), otherwise `build FEAT-01` (or the first feature with no unmet dependency).
+   `/prototype 01` for a UI project (then lock, then build), otherwise `build FEAT-01`; say that
+   backend features with endpoints go `/contract NN` → lock → build (or the first feature with no unmet dependency).
 
 ## 5. Check and report
 

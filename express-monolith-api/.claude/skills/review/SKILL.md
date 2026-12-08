@@ -67,6 +67,15 @@ the endpoint, render the screen):
 - Never untick a developer's `[x]` without saying why in the Check log.
 - A capability with an `open` bug stays `[ ]`; name the bug.
 
+**2a. Contract pass (features with a locked `## Contract`).** For every row of the Endpoints
+table: the route exists with that method and path, requires that auth / role, and returns the
+listed success status and each listed error (drive it through the project's HTTP test client
+or the running app). Compare the real response fields with the Examples — a missing, renamed
+or extra field, a different status or error code, or an endpoint not in the contract is a bug
+(`important`; `critical` when a client following the contract would break). If the stack
+generates OpenAPI, diff the generated document against the table too. Tables and columns are
+checked against `### Data` / `database.md`.
+
 **2b. Browser pass (UI features with a locked `## Screens & flows`).** Code that looks right can
 still behave wrong, so walk it once: start the app with the dev command from `architecture.md`
 (in the background, if it is not already running; stop it when done), and with Playwright open
@@ -127,5 +136,5 @@ In `context/progress-tracker.md` (re-read before writing): the FEAT-NN row with 
 
 Run `python3 .claude/skills/build/scripts/kit_check.py --feature NN` and fix any error this review caused.
 
-Report: the gates line, the browser pass result (flows walked / failed / not run), `x/total available`, the kit-check result, the not-built list, the bug list with
+Report: the gates line, the contract pass result (endpoints checked / mismatches), the browser pass result (flows walked / failed / not run), `x/total available`, the kit-check result, the not-built list, the bug list with
 severities, and warnings. Then stop. Do not build, do not fix.

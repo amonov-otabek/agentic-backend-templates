@@ -4,6 +4,7 @@
 - Status: todo
 - Depends on: FEAT-01 (setup + shared-contracts), FEAT-02 (api-gateway), FEAT-03 (identity-service). Runtime: also consumes payment events once FEAT-06 (payment-service) exists — dormant until then.
 - App: `express-microservices-api`
+- Contract: pending
 
 > Build it with "build FEAT-05"; `/review 05` records what works.
 

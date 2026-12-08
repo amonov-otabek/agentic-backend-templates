@@ -4,6 +4,7 @@
 - Status: todo
 - Depends on: FEAT-01, FEAT-02
 - App: `express-microservices-api`
+- Contract: pending
 
 > Build it with "build FEAT-03"; `/review 03` records what works.
 

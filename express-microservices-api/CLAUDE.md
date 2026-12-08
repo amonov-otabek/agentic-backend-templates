@@ -20,17 +20,21 @@ backend work; `context/project-standards.md` for all code.
 | Command | What it does |
 | --- | --- |
 | `/setup` | once per project: asks you questions and fills the context files, design direction and feature list |
+| `/contract NN` → `/contract NN lock` | backend features, before build: drafts endpoints with request / response examples, errors, data and events; you decide; lock makes it the contract |
 | _"build FEAT-NN"_ | builds the unticked capabilities, ticks each one when its gates pass |
 | `/review NN` | checks every capability of FEAT-NN (ticks `[x]` only what really works) and writes each bug into `context/bugs.md` |
 | `/solve BUG-NN-x` · `NN` · `all` | fixes open bugs one by one, asks the developer on decisions, marks them `solved` |
 
 The skills live in `.claude/skills/` (synced from `agentic-features` — edit them there and run
-its `scripts/sync_skills.py`; never edit these copies): `setup`, `build`, `review` and `solve`.
+its `scripts/sync_skills.py`; never edit these copies): `setup`, `contract`, `build`, `review` and `solve`.
 
 ## Hard rules
 
 - Fill `context/project-overview.md` and `context/architecture.md` before the first build
   (`/setup` walks you through it). Agents never guess the stack.
+- Backend: decide before code. Every feature with endpoints is drafted and locked
+  (`/contract NN` → `/contract NN lock`) before it is built. Agents never invent an endpoint, a
+  field or an error code.
 - Keep the developer on the path: when a request skips or reorders a step, say which step is
   skipped, what it risks and the next step on the path, then let them choose. Every report ends
   with where we are and the next step.

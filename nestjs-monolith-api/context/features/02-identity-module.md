@@ -4,6 +4,7 @@
 - Status: todo
 - Depends on: FEAT-01 (setup)
 - App: `nestjs-monolith-api`
+- Contract: pending
 
 > Build it with "build FEAT-02"; `/review 02` records what works.
 

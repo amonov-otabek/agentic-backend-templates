@@ -4,6 +4,7 @@
 - Status: todo
 - Depends on: FEAT-02 (identity)
 - App: `axum-monolith-api`
+- Contract: pending
 
 > Build it with "build FEAT-06"; `/review 06` records what works. Code in `src/modules/notification/`, specs in `test/modules/notification/`.
 

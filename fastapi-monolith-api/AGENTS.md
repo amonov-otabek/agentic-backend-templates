@@ -9,7 +9,7 @@ summary; this file is the law. When they disagree, this file wins.
 project-root/
 ├── CLAUDE.md                       ← bootstrap + reading order
 ├── AGENTS.md                       ← this contract
-├── .claude/skills/                 ← setup, build, review, solve (synced copies; edit in agentic-features)
+├── .claude/skills/                 ← setup, contract, build, review, solve (synced copies; edit in agentic-features)
 └── context/
     ├── project-overview.md         ← what we're building (developer-owned)
     ├── architecture.md             ← stack + folder structure + boundaries (HARD CONTRACT)
@@ -31,6 +31,7 @@ folder structure.
 | Stage | Trigger | Reads | Writes |
 | --- | --- | --- | --- |
 | **Setup** | `/setup` (once per project) | the template's context files | project-overview, architecture, database conventions, feature files, tracker |
+| **Contract** | `/contract NN` · `/contract NN lock` (backend features, before build) | feature file + API and database files | the feature's `## Contract` (endpoints, examples, data, events) + the `Contract` header line; on lock, approved rows in `api-context.md` and `database.md` |
 | **Build** | developer asks: "build FEAT-NN" or one capability (the `build` skill) | feature file + context files | code + tests; ticks each capability once it passes the gates |
 | **Review** | `/review NN` | feature file + the code | ticks `[x]` every capability that works, `[ ]` what is missing or broken; new bugs in `bugs.md`; sets `Status`; adds the `## Check log` |
 | **Solve** | `/solve BUG-NN-x` · `/solve NN` · `/solve all` | `bugs.md` + the code | the fix + a regression test; bug `Status` → `solved`; re-ticks the capability |
@@ -38,6 +39,16 @@ folder structure.
 Every stage ends by updating the feature `Status`, `context/progress-tracker.md` and its
 `## Next` line, running the free consistency check `python3 .claude/skills/build/scripts/kit_check.py` (zero errors),
 then stops.
+
+### Contract (backend work — before build)
+
+A backend feature's API is decided before any code: `/contract NN` drafts its endpoints with
+request and response examples, error codes, data changes and events, and lists every open
+question with options; the developer reviews and changes it; `/contract NN lock` marks the
+feature's `## Contract` as `Locked <date>` and sets `- Contract: locked <date>`. Build
+implements exactly that — anything it does not cover is a question, never an invention — and
+`/review` checks the real responses against it. A feature with no endpoints, events or schema
+of its own carries `- Contract: not needed (<reason>)`.
 
 ### Feature status (derived, never guessed)
 
@@ -81,6 +92,7 @@ Bug IDs are `BUG-<NN>-<n>`, never reused.
 | --- | --- |
 | Feature header, Goal, Capability wording, Contract, Notes, Implementation home | developer; agents propose edits, never apply them silently |
 | Capability checkboxes, `Status`, `## Check log` | build, review, solve |
+| The `Contract` header line; drafting `## Contract` | `/contract` (the developer's decisions, locked by them) |
 | `context/bugs.md` | `/review` (new bugs); `/solve` (Status, Decision, Fix); developer (`wont-fix`) |
 | `context/progress-tracker.md` | every stage that changes state |
 | `context/memory/*.md` | after a build or a solve, new knowledge only |
@@ -104,7 +116,8 @@ changed since you read it, re-read and re-apply.
    enveloped, auth-guarded APIs; no unlinked TODO/FIXME;
    duplicated operational mechanics (the same external call, SDK usage or data transformation
    in two places) fail: extract one shared service and call it from both
-7. Schema: migrations, models and queries match `context/database.md`
+7. Contract: endpoints, fields, status and error codes match the feature's locked `## Contract`;
+   migrations, models and queries match `context/database.md`
 
 ## 6. Decisions belong to the developer
 
@@ -128,7 +141,7 @@ continue only after approval. Code never drifts from docs silently.
 
 - Stop at stage boundaries; the developer starts the next stage.
 - **Keep the developer on the path.** The path is in `CLAUDE.md` → The pipeline. When a request
-  skips or reorders a step (build before `/setup`, `/solve`
+  skips or reorders a step (build before `/setup`, build before a locked contract, `/solve`
   before `/review`, a code change that belongs to no feature, a new idea mid-build), do not
   silently follow and do not refuse: say in one or two lines **which step is being skipped, what
   that risks, and the next step on the path**, then ask "follow the path, or continue anyway?".

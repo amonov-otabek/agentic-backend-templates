@@ -4,6 +4,7 @@
 - Status: todo
 - Depends on: FEAT-02 (identity)
 - App: `fastapi-monolith-api`
+- Contract: pending
 
 > Build it with "build FEAT-05"; `/review 05` records what works.
 
