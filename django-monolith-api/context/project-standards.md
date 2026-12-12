@@ -14,6 +14,30 @@ Treat as locked.
 6. **Failures are expected** — handle errors as first-class flow.
 7. **Fix root causes** — never patch symptoms or wrap broken code.
 
+## Write the smallest complete change
+
+Adapted from Ponytail by DietrichGebert (MIT) — https://github.com/DietrichGebert/ponytail.
+
+Before writing, list every place the change must reach (callers, tests, fixtures, config,
+exports). Then take the first option that fully works:
+
+1. Does it need to exist? Skip features, options and flexibility nobody asked for — and name
+   what you skipped in one line.
+2. Already in this codebase (a helper, component, service, pattern)? Use it the way the
+   surrounding code does.
+3. The standard library or a platform feature? Use it — unless the project has its own.
+4. An installed dependency? Use it. Never add a dependency for a few lines.
+5. Otherwise: the minimum code that works — no wrapper, abstraction, config or "for later"
+   code nobody asked for. Deleting beats adding.
+
+Be lazy about the solution, never about the change itself. **Never cut:** validation at trust
+boundaries, error handling that prevents data loss, security, accessibility, tests for
+non-trivial logic, anything the developer asked for.
+
+A known limit taken on purpose gets one comment where it lives:
+`shortcut: <the limit>, <when to upgrade>` (e.g. `// shortcut: no rate limit, add before public
+launch`). `kit_check.py --debt` lists them all.
+
 ## Python / Django
 
 - **PEP 8** enforced by `ruff` + `black`; `mypy` runs clean (no `# type: ignore`

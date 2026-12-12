@@ -1,7 +1,7 @@
 ---
 name: solve
-description: Fix bugs recorded in context/bugs.md. Use when the developer runs /solve BUG-NN-x | NN | all or asks to fix/solve a bug found by /review. Diagnoses each open bug, asks the developer whenever the fix needs a decision, fixes it with a regression test, runs the gates, marks the bug solved and re-ticks the feature capability.
-argument-hint: BUG-NN-x | NN | all
+description: Fix bugs. Use when the developer runs /solve BUG-NN-x | NN | all, asks to fix a bug found by /review, or describes a bug themselves (/solve "refund button does nothing on mobile") — a described bug is first assessed and recorded in context/bugs.md, then fixed. Diagnoses each open bug, asks the developer whenever the fix needs a decision, fixes it with a regression test, runs the gates, marks the bug solved and re-ticks the feature capability.
+argument-hint: BUG-NN-x | NN | all | "<what is wrong>"
 ---
 
 # /solve <BUG-NN-x | NN | all>
@@ -14,6 +14,11 @@ options on its own.
 
 - `BUG-NN-x`: that bug. `NN`: every `open` bug of FEAT-NN. `all`: every `open` bug in the
   app, `critical` first, then `important`, then `minor`.
+- **A bug described in words** (no ID): assess it first. Find the feature and capability it
+  belongs to, reproduce it, and write a bug block in `context/bugs.md` (next free `BUG-NN-x`,
+  `Found: <date> by developer`, Where / Expected / Actual, severity). If it is not a defect
+  but a change to what was decided (a different flow, field or rule), say so and point to the
+  path (`/prototype NN` or `/contract NN`) instead of fixing. Belongs to no feature → ask.
 - Skip bugs that are `solved`, `wont-fix` or `needs-decision` (unless the developer has just
   answered that decision). Nothing open: say so and stop.
 
@@ -38,7 +43,8 @@ While waiting, set `Status: needs-decision` and continue with the next bug. When
 developer answers, write `Decision: <question> → <answer> (<date>)` on the bug, set it back
 to `open`, and fix it. A plain one-way fix inside the feature's own code needs no question.
 
-**d. Fix.** Smallest change that removes the root cause. Keep the failing test from step a
+**d. Fix.** Before editing, find every caller of the code you will touch; fix the cause once, in
+the shared code, not in each caller. Smallest change that removes the root cause. Keep the failing test from step a
 as the regression test, at its mirrored path in `test/`.
 
 **e. Verify.** Run the gates (`AGENTS.md` §5) on changed files and related tests. For a
@@ -61,5 +67,5 @@ Set `## Next` in `context/progress-tracker.md`: `Run /review NN to confirm` afte
 
 Run `python3 .claude/skills/feature-build/scripts/kit_check.py` and fix any error this run caused.
 
-Report per bug: solved / needs-decision (with the question) / not reproduced / stuck (with
+Report per bug (and end with a "Skipped / not checked" line): solved / needs-decision (with the question) / not reproduced / stuck (with
 the diagnosis). Then stop.

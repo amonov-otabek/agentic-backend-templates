@@ -10,7 +10,8 @@ Catches the drift agents cause between features, bugs, the tracker and the test 
     (TS .spec.ts · Python _spec.py · Rust _spec.rs · Go _test.go · Dart _test.dart)
   - context files still holding TBD / template text (warnings)
 
-Usage (from the project root):  python3 kit_check.py [--feature NN]
+Usage (from the project root):  python3 kit_check.py [--feature NN] [--debt]
+  --debt  also list every `shortcut:` comment in the code (known limits to revisit)
 Exit code 1 when any `error` is found; `warn` never fails. Python 3.8+ stdlib only.
 """
 import argparse
@@ -242,10 +243,32 @@ def check_templates_filled():
             add("warn", str(d), "§1 Design direction still has TBD — UI builds are blocked until it is filled")
 
 
+CODE_EXT = {".ts", ".tsx", ".js", ".jsx", ".vue", ".svelte", ".py", ".go", ".rs", ".dart", ".css", ".scss", ".sql"}
+
+
+def list_shortcuts():
+    out = []
+    for root, dirs, files in os.walk("."):
+        dirs[:] = [d for d in dirs if d not in SKIP_DIRS and not d.startswith(".") and d != "context"]
+        for name in files:
+            p = Path(root) / name
+            if p.suffix not in CODE_EXT:
+                continue
+            try:
+                for n, line in enumerate(p.read_text(encoding="utf-8").split("\n"), 1):
+                    m = re.search(r"shortcut:\s*(.+)", line)
+                    if m:
+                        out.append((str(p.relative_to(".")), n, m.group(1).strip()[:160]))
+            except (UnicodeDecodeError, OSError):
+                pass
+    return out
+
+
 def main():
     global ONLY
     ap = argparse.ArgumentParser(description="Kit consistency check")
     ap.add_argument("--feature", help="limit feature/tracker checks to one feature number, e.g. 02")
+    ap.add_argument("--debt", action="store_true", help="list `shortcut:` comments (known limits)")
     a = ap.parse_args()
     ONLY = a.feature.zfill(2) if a.feature else None
     if not CTX.is_dir():
@@ -257,6 +280,11 @@ def main():
     check_tracker(feats)
     check_tests()
     check_templates_filled()
+    if a.debt:
+        debt = list_shortcuts()
+        for path, n, text in debt:
+            print(f"{path}:{n}: shortcut — {text}")
+        print(f"kit-check: {len(debt)} shortcut comment(s)")
     for sev, where, msg in findings:
         print(f"{where}: {sev} — {msg}")
     errors = sum(1 for f in findings if f[0] == "error")

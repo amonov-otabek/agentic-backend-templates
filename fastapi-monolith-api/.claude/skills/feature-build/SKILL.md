@@ -10,7 +10,18 @@ allowed-tools: Bash(python3 "${CLAUDE_SKILL_DIR}/scripts/kit_check.py" *), Bash(
 You build what a feature file says is missing, and nothing else. `AGENTS.md` is the law;
 this skill is the order of work so no step is skipped. Arguments: `$ARGUMENTS`.
 
-## 0. Preflight — stop and ask if any fails
+## 0a. Pick the lane (say it in your first line, with the reason)
+
+`AGENTS.md` §2 → Lanes. **Small** (one small change: no new screen, endpoint, table or
+dependency, no open decision): do it now — change, test if it is logic, gates on the changed
+files, `kit_check`, one Session notes line; skip the rest of this skill except §4's report.
+**Medium** (one capability of a feature that is already locked): steps 1–4 for that
+capability. **Large** (a whole feature, or anything touching schema, money or security): the
+full skill, and before any code show the plan — files to create or change, the order, risks,
+what you will not do — and wait for the developer's "go". If the work outgrows its lane (a
+small fix needs a new field or screen), stop and say so.
+
+## 0. Preflight — stop and ask if any fails (Medium and Large)
 
 1. `context/features/NN-*.md` exists and has a Goal and Capabilities. One capability named
    → build only that one.
@@ -42,7 +53,9 @@ work: `ui-rules.md` + `ui-context.md` + `design.md`, or `api-rules.md` + `api-co
 1. **Plan** — files to touch per `architecture.md`; anything the docs don't settle that
    changes behaviour, contract, schema, security or money → ask (options + recommendation),
    then continue with the next capability while you wait.
-2. **Code** — smallest change that delivers the capability; screens, modals, states and clicks
+2. **Code** — the smallest complete change (`project-standards.md` → Write the smallest
+   complete change: reuse before writing, no code nobody asked for, never cut validation,
+   error handling, security or accessibility; a known limit gets a `shortcut:` comment); screens, modals, states and clicks
    exactly as `## Screens & flows` and its artboards say — anything they do not cover is a
    question for the developer, never an invention; endpoints, fields, status codes, error codes and tables exactly as the
    locked `## Contract` says, with the same rule for anything it does not cover; reuse existing services
@@ -75,6 +88,7 @@ Not built: [ ] <capability> — <failed gate / question>
 Gates:     lint ✓ · typecheck ✓ · build ✓ · tests ✓ · design lint ✓ (UI) · evals ✓ <scores vs baseline> (AI)
 kit-check: 0 errors
 Questions: <decisions waiting for the developer>
+Skipped / not checked: <what you left out or could not verify, and any risk — or "nothing">
 Next: /review NN
 ```
 

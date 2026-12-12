@@ -87,27 +87,25 @@ hierarchy — not pixel equality. Every mismatch is a bug with the flow number
 is no Playwright, say so in the report as "Browser pass: not run — <reason>" — never claim it.
 Skip with `/review NN --no-browser`. Run it once per review, not per capability.
 
-**Design judgement (same pass, same screenshots — UI features).** While the screens are open,
-judge them against `context/design.md`: §1 Design direction (fonts, accent use, density,
-radius, icons, motion), §2 Banned patterns (each one present is a finding), the recipe for
-that kind of screen, and hierarchy (one primary action per view, a clear title, spacing on
-the scale; loading / empty / error states present). Never judge against your own taste: if
-§1 is still TBD, report "design not judged — no direction set". At most 10 design findings,
-most visible first; skip what the design lint already reported. Write each as a bug:
-- **Safe fix** — restores what the docs already decide (raw value → existing token, off-scale
-  spacing → scale step, missing state per the recipe, emoji → icon): `minor`, `open`, with the
-  exact change, so `/solve` can apply it without a question.
-- **Decision** — changes the look or content (layout, colour or font choice, hierarchy,
-  adding or removing an element, copy): `needs-decision`, with two options and a
-  recommendation. Never settle these alone.
-Without screenshots (browser pass not run, or a mobile app): judge from the code and say so.
+**Design judgement (same pass, same screenshots — UI features).** Judge each screen against
+`context/design.md` (§1 direction, §2 banned patterns, the screen recipes) using the audit
+order in `.claude/skills/prototype/references/craft.md` when that file exists. Never judge
+against your own taste: §1 still TBD → report "design not judged — no direction set". At most
+10 findings, most visible first, skipping what the design lint reported. Each is a bug:
+**safe fix** (restores what the docs already decide — token, scale step, missing state, icon
+for emoji) → `minor`, `open`, with the exact change; **decision** (changes the look or
+content) → `needs-decision` with two options and a recommendation. No screenshots (browser
+pass not run, mobile app) → judge from the code and say so.
 
 **3. Standards.** `AGENTS.md` §5 gates 6–7: placement and test structure per
 `architecture.md`; file naming; input validation; the response envelope; auth on
 protected routes and ownership checks; error codes from the shared constants; schema per
 `database.md` (API); tokens only, `design.md` §1 Design direction, §2 Banned patterns and the screen recipes,
 loading/empty/error states, a11y basics (UI). Duplicated operational mechanics (`AGENTS.md` §5 gate 6) are an
-`important` bug.
+`important` bug. So is over-built code (`project-standards.md` → Write the smallest complete
+change): options, wrappers or abstractions nothing uses, a new dependency for a few lines, code
+for a need the feature does not have — `minor` unless it hides a real defect. List `shortcut:`
+comments the feature added (`kit_check.py --debt`) in the report.
 
 ## 5. Write bugs
 
@@ -151,4 +149,6 @@ In `context/progress-tracker.md` (re-read before writing): the FEAT-NN row with 
 Run `python3 .claude/skills/feature-build/scripts/kit_check.py --feature NN` and fix any error this review caused.
 
 Report: the gates line, the contract pass result (endpoints checked / mismatches), the browser pass result (flows walked / failed / not run), `x/total available`, the kit-check result, the not-built list, the bug list with
-severities, and warnings. Then stop. Do not build, do not fix.
+severities, warnings, a "Skipped / not checked" line, and the **verdict**: `Converged` (every
+capability `[x]`, no open bug, all gates and passes green) or `Not converged — <n> open, next:
+/solve NN`. Then stop. Do not build, do not fix.

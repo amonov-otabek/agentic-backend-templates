@@ -23,7 +23,7 @@ backend work; `context/project-standards.md` for all code.
 | `/contract NN` → `/contract NN lock` | backend features, before build: drafts endpoints with request / response examples, errors, data and events; you decide; lock makes it the contract |
 | _"build FEAT-NN"_ | builds the unticked capabilities, ticks each one when its gates pass |
 | `/review NN` | checks every capability of FEAT-NN (ticks `[x]` only what really works) and writes each bug into `context/bugs.md` |
-| `/solve BUG-NN-x` · `NN` · `all` | fixes open bugs one by one, asks the developer on decisions, marks them `solved` |
+| `/solve BUG-NN-x` · `NN` · `all` · `"<what is wrong>"` | fixes open bugs one by one (a bug you describe is recorded first), asks the developer on decisions, marks them `solved` |
 
 The skills live in `.claude/skills/` (synced from `agentic-features` — edit them there and run
 its `scripts/sync_skills.py`; never edit these copies): `setup`, `contract`, `build`, `review` and `solve`.
@@ -35,6 +35,11 @@ its `scripts/sync_skills.py`; never edit these copies): `setup`, `contract`, `bu
 - Backend: decide before code. Every feature with endpoints is drafted and locked
   (`/contract NN` → `/contract NN lock`) before it is built. Agents never invent an endpoint, a
   field or an error code.
+- Right-size the process: say the lane first — Small (just do it), Medium (build → review) or
+  Large (full path, plan approved before code) — `AGENTS.md` → Lanes.
+- Write the smallest complete change: reuse before writing, no code nobody asked for, never
+  cut validation, error handling, security or accessibility. End every report with what was
+  skipped or not checked.
 - Keep the developer on the path: when a request skips or reorders a step, say which step is
   skipped, what it risks and the next step on the path, then let them choose. Every report ends
   with where we are and the next step.
