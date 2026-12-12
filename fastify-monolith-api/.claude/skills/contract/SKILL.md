@@ -88,7 +88,7 @@ and keep their edits.
      error code;
    - `## Capabilities`: added, changed or removed lines so the checklist matches the contract
      (then fix the tracker count).
-5. Run `python3 .claude/skills/build/scripts/kit_check.py --feature NN`, update
+5. Run `python3 .claude/skills/feature-build/scripts/kit_check.py --feature NN`, update
    `context/progress-tracker.md` (`## Next`: `build FEAT-NN`), report, stop.
 
 ## Rules

@@ -22,10 +22,13 @@ jobs:
       - name: kit_check in every template
         run: |
           status=0
+          found=0
           for t in */; do
-            [ -f "$t/.claude/skills/build/scripts/kit_check.py" ] || continue
+            [ -f "$t/.claude/skills/feature-build/scripts/kit_check.py" ] || continue
+            found=1
             echo "::group::$t"
-            (cd "$t" && python3 .claude/skills/build/scripts/kit_check.py) || status=1
+            (cd "$t" && python3 .claude/skills/feature-build/scripts/kit_check.py) || status=1
             echo "::endgroup::"
           done
+          [ "$found" = 1 ] || { echo "no template contains kit_check.py — is the skill folder git-ignored?"; exit 1; }
           exit $status

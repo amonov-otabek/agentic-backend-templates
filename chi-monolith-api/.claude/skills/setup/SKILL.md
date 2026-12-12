@@ -3,7 +3,7 @@ name: setup
 description: Set up a new project from a template — interview the developer and fill context/project-overview.md, confirm context/architecture.md, fill context/design.md §1 Design direction (UI), context/database.md conventions (backend) and context/ai-rules.md decisions (AI), and turn the in-scope list into feature files. Use only when the developer runs /setup or asks to set up / initialise the project. Never writes application code.
 argument-hint: "[overview | architecture | design | database | features]"
 disable-model-invocation: true
-allowed-tools: Bash(python3 .claude/skills/build/scripts/kit_check.py *)
+allowed-tools: Bash(python3 .claude/skills/feature-build/scripts/kit_check.py *)
 ---
 
 # Setup
@@ -78,6 +78,6 @@ say which). Write the answers; leave `TBD` only where the developer says "decide
 
 ## 5. Check and report
 
-Run `python3 .claude/skills/build/scripts/kit_check.py` → zero errors; list remaining
+Run `python3 .claude/skills/feature-build/scripts/kit_check.py` → zero errors; list remaining
 `TBD` warnings as open questions in the tracker. Report: files changed, features kept /
 archived / added, open questions, and the next command. Stop.

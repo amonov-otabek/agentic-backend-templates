@@ -46,9 +46,8 @@ numbering and avoid duplicates).
 Scope: changed files and the tests related to this feature; one heavy check at a time.
 Install dependencies first if they are missing. A failing gate is a `critical` bug.
 UI features: run the design-lint gate on the feature's UI files —
-`python3 .claude/skills/design-check/scripts/design_lint.py <paths>`. Each error is an
-`important` bug. `/review` never runs the `design-check` skill itself (cost); suggest
-`/design-check NN` in the report when the screens look generic.
+`python3 .claude/skills/feature-build/scripts/design_lint.py <paths>`. Each error is an
+`important` bug. The design judgement itself happens in the browser pass (2b).
 AI features (`context/ai-rules.md` exists): run the eval smoke suite (the evals gate) and quote
 the scores against the baseline; a regression beyond the tolerance is an `important` bug. Never
 run the full suite without the developer's go-ahead — it costs money.
@@ -87,6 +86,21 @@ hierarchy — not pixel equality. Every mismatch is a bug with the flow number
 (`important`; `critical` when a flow cannot be completed). If the app cannot start or there
 is no Playwright, say so in the report as "Browser pass: not run — <reason>" — never claim it.
 Skip with `/review NN --no-browser`. Run it once per review, not per capability.
+
+**Design judgement (same pass, same screenshots — UI features).** While the screens are open,
+judge them against `context/design.md`: §1 Design direction (fonts, accent use, density,
+radius, icons, motion), §2 Banned patterns (each one present is a finding), the recipe for
+that kind of screen, and hierarchy (one primary action per view, a clear title, spacing on
+the scale; loading / empty / error states present). Never judge against your own taste: if
+§1 is still TBD, report "design not judged — no direction set". At most 10 design findings,
+most visible first; skip what the design lint already reported. Write each as a bug:
+- **Safe fix** — restores what the docs already decide (raw value → existing token, off-scale
+  spacing → scale step, missing state per the recipe, emoji → icon): `minor`, `open`, with the
+  exact change, so `/solve` can apply it without a question.
+- **Decision** — changes the look or content (layout, colour or font choice, hierarchy,
+  adding or removing an element, copy): `needs-decision`, with two options and a
+  recommendation. Never settle these alone.
+Without screenshots (browser pass not run, or a mobile app): judge from the code and say so.
 
 **3. Standards.** `AGENTS.md` §5 gates 6–7: placement and test structure per
 `architecture.md`; file naming; input validation; the response envelope; auth on
@@ -134,7 +148,7 @@ In `context/progress-tracker.md` (re-read before writing): the FEAT-NN row with 
 `Run /solve NN` when bugs are open, otherwise `Build the [ ] capabilities of FEAT-NN`, or
 `FEAT-NN is done` when everything is `[x]` with no open bug.
 
-Run `python3 .claude/skills/build/scripts/kit_check.py --feature NN` and fix any error this review caused.
+Run `python3 .claude/skills/feature-build/scripts/kit_check.py --feature NN` and fix any error this review caused.
 
 Report: the gates line, the contract pass result (endpoints checked / mismatches), the browser pass result (flows walked / failed / not run), `x/total available`, the kit-check result, the not-built list, the bug list with
 severities, and warnings. Then stop. Do not build, do not fix.

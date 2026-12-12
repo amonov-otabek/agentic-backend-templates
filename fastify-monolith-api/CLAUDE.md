@@ -46,7 +46,7 @@ its `scripts/sync_skills.py`; never edit these copies): `setup`, `contract`, `bu
 - Manual edits by the developer are a feature, not an error. If files contradict tracked
   state, surface the drift and ask. Never silently overwrite.
 - Same problem after one corrective attempt: stop and diagnose before touching code again.
-- Every stage ends with `python3 .claude/skills/build/scripts/kit_check.py` at zero errors — it catches
+- Every stage ends with `python3 .claude/skills/feature-build/scripts/kit_check.py` at zero errors — it catches
   status, tracker, bug and test-placement drift for free.
 - Verification scope: run checks on changed files and directly related tests only; one heavy
   check at a time (lint, typecheck, tests); full suite only when shared config changes or

@@ -42,7 +42,7 @@ to `open`, and fix it. A plain one-way fix inside the feature's own code needs n
 as the regression test, at its mirrored path in `test/`.
 
 **e. Verify.** Run the gates (`AGENTS.md` §5) on changed files and related tests. For a
-bug found by `design-check`, the design gate means the design lint only — do not re-run the skill. Failing
+design bug from `/review`, re-run the design lint on the changed files and re-check that one screen. Failing
 after one corrective attempt: stop, report the diagnosis, leave the bug `open`. No third
 identical attempt.
 
@@ -59,7 +59,7 @@ identical attempt.
 Set `## Next` in `context/progress-tracker.md`: `Run /review NN to confirm` after fixes, or
 `Answer the decision on BUG-NN-x` if any is `needs-decision`.
 
-Run `python3 .claude/skills/build/scripts/kit_check.py` and fix any error this run caused.
+Run `python3 .claude/skills/feature-build/scripts/kit_check.py` and fix any error this run caused.
 
 Report per bug: solved / needs-decision (with the question) / not reproduced / stuck (with
 the diagnosis). Then stop.

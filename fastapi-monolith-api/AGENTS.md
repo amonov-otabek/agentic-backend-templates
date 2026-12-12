@@ -37,7 +37,7 @@ folder structure.
 | **Solve** | `/solve BUG-NN-x` · `/solve NN` · `/solve all` | `bugs.md` + the code | the fix + a regression test; bug `Status` → `solved`; re-ticks the capability |
 
 Every stage ends by updating the feature `Status`, `context/progress-tracker.md` and its
-`## Next` line, running the free consistency check `python3 .claude/skills/build/scripts/kit_check.py` (zero errors),
+`## Next` line, running the free consistency check `python3 .claude/skills/feature-build/scripts/kit_check.py` (zero errors),
 then stops.
 
 ### Contract (backend work — before build)
@@ -93,7 +93,7 @@ Bug IDs are `BUG-<NN>-<n>`, never reused.
 | Feature header, Goal, Capability wording, Contract, Notes, Implementation home | developer; agents propose edits, never apply them silently |
 | Capability checkboxes, `Status`, `## Check log` | build, review, solve |
 | The `Contract` header line; drafting `## Contract` | `/contract` (the developer's decisions, locked by them) |
-| `context/bugs.md` | `/review` (new bugs); `/solve` (Status, Decision, Fix); developer (`wont-fix`) |
+| `context/bugs.md` | `/review` (new bugs, design findings included); `/solve` (Status, Decision, Fix); developer (`wont-fix`) |
 | `context/progress-tracker.md` | every stage that changes state |
 | `context/memory/*.md` | after a build or a solve, new knowledge only |
 | `architecture.md`, `*-rules.md`, `project-*.md`, `database.md` | developer; agents only with explicit approval |
