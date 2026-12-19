@@ -94,6 +94,26 @@ and keep their edits.
    `context/progress-tracker.md` (`## Next`: `build FEAT-NN`), run the forge sync
    (`python3 .claude/skills/feature-build/scripts/forge_sync.py`), report, stop.
 
+## Other contract kinds
+
+The steps are the same; only what the `## Contract` section lists changes. The template's
+`context/architecture.md` says which kind it is.
+
+- **MCP server** — the contract is the tool surface, because a model reads it instead of a
+  developer. Replace `### Endpoints` with `### Tools` (name, one-line purpose, description text
+  exactly as the model will see it, input schema with every field described, output shape,
+  read-only or write, which backend endpoint it calls, who may call it), plus `### Resources`
+  and `### Prompts` when the feature has them. Every write tool states its confirmation step
+  and its audit entry. Every tool states how the tenant is taken from the token — never from
+  an argument. Registry: the tool registry in `context/api-context.md`.
+- **Smart contract** — the contract is the on-chain interface. Replace `### Endpoints` with
+  `### Functions` (signature, who may call it, state it changes, events emitted, custom errors
+  it reverts with), and add `### Roles`, `### Invariants` (statements that must hold after
+  every call — each one becomes an invariant test) and `### Storage` (a diff against
+  `context/storage.md`; for an upgradeable contract, append-only). Value flows (who can move
+  funds, under which condition) are listed explicitly. After a mainnet deploy the lock is
+  final: a change is a new version or an upgrade the developer approves, never an edit.
+
 ## Rules
 
 - A feature with no endpoints, events or schema of its own (project setup, test suite) gets

@@ -35,7 +35,7 @@ SKIP_DIRS = {"node_modules", ".git", "dist", "build", "out", ".next", ".nuxt", "
              "android", ".gradle", "Pods", "vendor", ".claude"}
 TEST_ROOTS = {"test", "integration_test"}
 SOURCE_ROOTS = {"src", "app", "lib", "internal", "cmd"}
-SPEC_RE = re.compile(r"(\.spec\.[cm]?[jt]sx?|\.e2e-spec\.[jt]s|\.test\.[cm]?[jt]sx?|_spec\.py|_test\.py|_test\.dart|_spec\.rs|_test\.go|(?:Spec|Test)\.kt|(?:Spec|Tests)\.swift)$|^test_.*\.py$")
+SPEC_RE = re.compile(r"(\.spec\.[cm]?[jt]sx?|\.e2e-spec\.[jt]s|\.test\.[cm]?[jt]sx?|_spec\.py|_test\.py|_test\.dart|_spec\.rs|_test\.go|(?:Spec|Test)\.kt|(?:Spec|Tests)\.swift|\.t\.sol)$|^test_.*\.py$")
 
 findings = []
 BASELINE = set()  # legacy test paths recorded by --baseline (adopted projects)
@@ -263,7 +263,7 @@ def check_templates_filled():
             add("warn", str(d), "§1 Design direction still has TBD — UI builds are blocked until it is filled")
 
 
-CODE_EXT = {".ts", ".tsx", ".js", ".jsx", ".vue", ".svelte", ".py", ".go", ".rs", ".dart", ".kt", ".swift", ".qss", ".css", ".scss", ".sql"}
+CODE_EXT = {".ts", ".tsx", ".js", ".jsx", ".vue", ".svelte", ".py", ".go", ".rs", ".dart", ".kt", ".swift", ".qss", ".sol", ".css", ".scss", ".sql"}
 
 
 def list_shortcuts():
@@ -285,7 +285,7 @@ def list_shortcuts():
 
 
 TRACKING = ("context/progress-tracker.md", "context/bugs.md", "context/api-context.md",
-            "context/database.md", "context/ui-context.md")
+            "context/database.md", "context/storage.md", "context/ui-context.md")
 
 
 def performer_touched_tracking():
