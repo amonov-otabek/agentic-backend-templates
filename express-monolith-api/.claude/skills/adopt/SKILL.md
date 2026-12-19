@@ -100,7 +100,8 @@ the developer changes what they want changed, then locks.
 Add one last feature whose capabilities are the migration map, grouped into steps that can each
 be done and verified alone, for example:
 
-- `[ ]` Every test lives under `test/` at its mirrored path (`kit_check` reports none outside).
+- `[ ]` Every test lives under `test/` at its mirrored path (`context/.kit-baseline.json` lists no
+  legacy test and `kit_check` reports none outside).
 - `[ ]` No SQL outside repository files (grep for the query API returns only repository paths).
 - `[ ]` No hardcoded URLs, ports, keys or limits outside the config module.
 - `[ ]` No source file over 400 lines; `<the five named ones>` are split.
@@ -116,7 +117,9 @@ where a moved area has none.
    notes line "adopted from <source> on <date>", `## Next`: `/review 01`.
 2. `context/bugs.md` stays empty — `/review` fills it. `context/memory/decisions.md` gets the
    structure decision from step 1.
-3. `python3 .claude/skills/feature-build/scripts/kit_check.py` → zero errors, then
+3. `python3 .claude/skills/feature-build/scripts/kit_check.py --baseline` — records today's
+   misplaced test files in `context/.kit-baseline.json` as known legacy, so they warn instead of
+   blocking every stage; new misplaced tests still fail. Then `kit_check.py` → zero errors, then
    `kit_check.py --status`, then the forge sync (it skips itself when not configured).
 4. Report: what was imported from where; features created; rules kept / dropped / changed;
    what is `TBD`; the health numbers from step 1; and the path from here:

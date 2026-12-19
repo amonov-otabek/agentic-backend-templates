@@ -11,6 +11,8 @@ Catches the drift agents cause between features, bugs, the tracker and the test 
   - context files still holding TBD / template text (warnings)
 
 Usage (from the project root):  python3 kit_check.py [--feature NN] [--status] [--debt] [--performer]
+  --baseline  record today's misplaced test files as known legacy, so an adopted project is
+              not blocked on day one; they become warnings until moved
   --status  print where every feature is on the path and its single next step
   --debt  also list every `shortcut:` comment in the code (known limits to revisit)
   --performer  for the performer subagent: fail if a tracking or feature file was changed
@@ -18,6 +20,7 @@ Usage (from the project root):  python3 kit_check.py [--feature NN] [--status] [
 Exit code 1 when any `error` is found; `warn` never fails. Python 3.8+ stdlib only.
 """
 import argparse
+import json
 import os
 import re
 import sys
@@ -35,6 +38,7 @@ SOURCE_ROOTS = {"src", "app", "lib", "internal", "cmd"}
 SPEC_RE = re.compile(r"(\.spec\.[cm]?[jt]sx?|\.e2e-spec\.[jt]s|\.test\.[cm]?[jt]sx?|_spec\.py|_test\.py|_test\.dart|_spec\.rs|_test\.go)$|^test_.*\.py$")
 
 findings = []
+BASELINE = set()  # legacy test paths recorded by --baseline (adopted projects)
 
 
 def add(sev, where, msg):
@@ -216,7 +220,10 @@ def check_tests():
             if not SPEC_RE.search(name):
                 continue
             p = str(rel / name)
-            if not in_test_root(rel.parts):
+            if not in_test_root(rel.parts) and p in BASELINE:
+                add("warn", p, "legacy test location (in context/.kit-baseline.json) — move it as part "
+                               "of the structure-alignment feature")
+            elif not in_test_root(rel.parts):
                 add("error", p, "test file outside test/ — move it to the mirrored path in test/ "
                                 "(architecture.md → Test structure)")
             if re.search(r"\.test\.[cm]?[jt]sx?$", name):
@@ -330,6 +337,8 @@ def main():
     global ONLY
     ap = argparse.ArgumentParser(description="Kit consistency check")
     ap.add_argument("--feature", help="limit feature/tracker checks to one feature number, e.g. 02")
+    ap.add_argument("--baseline", action="store_true",
+                    help="record today's misplaced test files as known legacy (used by /adopt)")
     ap.add_argument("--status", action="store_true", help="show each feature's place on the path and its next step")
     ap.add_argument("--debt", action="store_true", help="list `shortcut:` comments (known limits)")
     ap.add_argument("--performer", action="store_true",
@@ -346,6 +355,15 @@ def main():
                   "(registry_updates / questions_for_developer) and revert this change")
         print(f"kit-check --performer: {len(bad)} tracking file(s) changed")
         return 1 if bad else 0
+    bfile = CTX / ".kit-baseline.json"
+    if a.baseline:
+        check_tests()
+        legacy = sorted(w for s, w, m in findings if s == "error" and "test file outside test/" in m)
+        bfile.write_text(json.dumps({"legacy_tests": legacy}, indent=2) + "\n", encoding="utf-8")
+        print(f"kit-check: baseline written — {len(legacy)} legacy test file(s) in {bfile}")
+        return 0
+    if bfile.exists():
+        BASELINE.update(json.loads(bfile.read_text(encoding="utf-8")).get("legacy_tests", []))
     feats = parse_features(ONLY)
     bugs, _ = parse_bugs()
     check_features(feats, bugs)
