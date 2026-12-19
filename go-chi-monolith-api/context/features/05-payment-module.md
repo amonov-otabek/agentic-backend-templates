@@ -3,7 +3,7 @@
 - Feature ID: FEAT-05
 - Status: todo
 - Depends on: FEAT-02 (identity)
-- App: `chi-monolith-api`
+- App: `go-chi-monolith-api`
 - Contract: pending
 
 > Build it with "build FEAT-05"; `/review 05` records what works. Code in `internal/modules/payment/`, specs in `test/modules/payment/`.

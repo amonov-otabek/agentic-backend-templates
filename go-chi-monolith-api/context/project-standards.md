@@ -1,6 +1,6 @@
 # Project Standards
 
-Implementation rules for all code in `chi-monolith-api`. Backend-only project — UI rules
+Implementation rules for all code in `go-chi-monolith-api`. Backend-only project — UI rules
 do not apply. Treat as locked.
 
 ## Engineering mindset

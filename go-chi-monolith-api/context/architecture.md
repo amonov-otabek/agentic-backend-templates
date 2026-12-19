@@ -2,7 +2,7 @@
 
 HARD CONTRACT: file placement, stack choices, and boundary rules here are
 non-negotiable for agents — the gates reject violations. This is the planned
-foundation for the `chi-monolith-api` template; keep it locked.
+foundation for the `go-chi-monolith-api` template; keep it locked.
 
 ## Stack
 

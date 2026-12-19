@@ -6,7 +6,7 @@
 - Feature ID: FEAT-NN
 - Status: todo
 - Depends on: FEAT-MM | none
-- App: `chi-monolith-api`
+- App: `go-chi-monolith-api`
 - Contract: pending
 - Out of scope: anything ambiguous you explicitly do NOT want built (and which feature owns it)
 

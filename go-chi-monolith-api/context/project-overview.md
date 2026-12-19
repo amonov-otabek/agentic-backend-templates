@@ -1,7 +1,7 @@
 # Project Overview
 
 A concise, high-level summary of this project. Every agent reads this before any
-feature work. Planned foundation of the `chi-monolith-api` template.
+feature work. Planned foundation of the `go-chi-monolith-api` template.
 
 ## What we are building
 

@@ -3,7 +3,7 @@
 - Feature ID: FEAT-08
 - Status: todo
 - Depends on: FEAT-01 … FEAT-07 (every module that gets tested)
-- App: `chi-monolith-api`
+- App: `go-chi-monolith-api`
 - Contract: not needed (test suite)
 
 > Source of truth for the test suite. Build it with "build FEAT-08"; `/review 08` records what works.
