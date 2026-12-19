@@ -35,7 +35,7 @@ SKIP_DIRS = {"node_modules", ".git", "dist", "build", "out", ".next", ".nuxt", "
              "android", ".gradle", "Pods", "vendor", ".claude"}
 TEST_ROOTS = {"test", "integration_test"}
 SOURCE_ROOTS = {"src", "app", "lib", "internal", "cmd"}
-SPEC_RE = re.compile(r"(\.spec\.[cm]?[jt]sx?|\.e2e-spec\.[jt]s|\.test\.[cm]?[jt]sx?|_spec\.py|_test\.py|_test\.dart|_spec\.rs|_test\.go)$|^test_.*\.py$")
+SPEC_RE = re.compile(r"(\.spec\.[cm]?[jt]sx?|\.e2e-spec\.[jt]s|\.test\.[cm]?[jt]sx?|_spec\.py|_test\.py|_test\.dart|_spec\.rs|_test\.go|(?:Spec|Test)\.kt|(?:Spec|Tests)\.swift)$|^test_.*\.py$")
 
 findings = []
 BASELINE = set()  # legacy test paths recorded by --baseline (adopted projects)
@@ -211,6 +211,12 @@ def in_test_root(parts):
     return False
 
 
+def gradle_test_set(parts, name):
+    """Kotlin on Gradle: src/test and src/androidTest are the tool's fixed test source sets."""
+    return name.endswith(".kt") and any(
+        a == "src" and b in ("test", "androidTest") for a, b in zip(parts, parts[1:]))
+
+
 def check_tests():
     for root, dirs, files in os.walk("."):
         dirs[:] = [d for d in dirs if d not in SKIP_DIRS and not d.startswith(".")]
@@ -220,6 +226,10 @@ def check_tests():
             if not SPEC_RE.search(name):
                 continue
             p = str(rel / name)
+            if re.search(r"Test\.kt$|Tests\.swift$", name):
+                add("warn", p, "use the Spec suffix (FooSpec.kt / FooSpec.swift)")
+            if gradle_test_set(rel.parts, name):
+                continue
             if not in_test_root(rel.parts) and p in BASELINE:
                 add("warn", p, "legacy test location (in context/.kit-baseline.json) — move it as part "
                                "of the structure-alignment feature")
@@ -253,7 +263,7 @@ def check_templates_filled():
             add("warn", str(d), "§1 Design direction still has TBD — UI builds are blocked until it is filled")
 
 
-CODE_EXT = {".ts", ".tsx", ".js", ".jsx", ".vue", ".svelte", ".py", ".go", ".rs", ".dart", ".css", ".scss", ".sql"}
+CODE_EXT = {".ts", ".tsx", ".js", ".jsx", ".vue", ".svelte", ".py", ".go", ".rs", ".dart", ".kt", ".swift", ".qss", ".css", ".scss", ".sql"}
 
 
 def list_shortcuts():

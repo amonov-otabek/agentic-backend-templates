@@ -26,23 +26,26 @@ from pathlib import Path
 
 WEB = {".tsx", ".jsx", ".ts", ".js", ".vue", ".svelte", ".html", ".css", ".scss", ".sass", ".less", ".rs"}
 DART = {".dart"}
-UI_EXT = WEB | DART
+KIND = {".dart": "dart", ".kt": "kotlin", ".swift": "swift", ".py": "py"}  # anything else: "web"
+UI_EXT = WEB | set(KIND) | {".qss"}
 SKIP_DIRS = {"node_modules", "target", ".git", "dist", "build", "out", ".next", ".nuxt", ".dart_tool",
-             "coverage", "prototype", ".expo", "ios", "android", "test", "tests", "integration_test", "e2e"}
-SKIP_FILE = re.compile(r"(\.spec\.|\.test\.|_spec\.|_test\.|\.stories\.|\.d\.ts$|\.min\.|\.g\.dart$|\.freezed\.dart$)")
+             "coverage", "prototype", ".expo", "ios", "android", "test", "tests", "integration_test", "androidTest", "e2e"}
+SKIP_FILE = re.compile(r"(\.spec\.|\.test\.|_spec\.|_test\.|\.stories\.|\.d\.ts$|\.min\.|\.g\.dart$|\.freezed\.dart$|(?:Spec|Tests?)\.(?:kt|swift)$)")
 TOKEN_FILES = ["**/globals.css", "**/global.css", "**/styles.css", "**/tokens.*", "**/*tokens*",
                "**/theme.*", "**/*theme*", "**/tailwind.config.*", "**/app_colors.dart",
-               "**/colors.*", "**/palette.*", "**/components/ui/*", "**/shared/components/ui/*"]
+               "**/colors.*", "**/palette.*", "**/ui/theme/*", "**/Theme/*", "**/theme/*", "**/*Theme*", "**/*Tokens*", "**/components/ui/*", "**/shared/components/ui/*"]
 BANNED_FONTS = ["Inter", "Roboto", "Arial", "Helvetica", "Open Sans", "Poppins", "Montserrat"]
 TW_PALETTE = ("slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|"
               "cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose")
 TW_PREFIX = r"(?:bg|text|border|from|via|to|ring|fill|stroke|shadow|outline|decoration|divide|placeholder|caret|accent)"
 EMOJI = re.compile("[\U0001F300-\U0001FAFF\U00002600-\U000027BF\U0001F000-\U0001F2FF]")
 
-# (rule id, severity, regex, message, applies to: "web" | "dart" | "all", value rule?)
+NAMED = "red|orange|yellow|green|mint|teal|cyan|blue|indigo|purple|pink|brown|gray|black|white|magenta"
+
+# (rule id, severity, regex, message, applies to: "all" or kinds joined with "|" — web, dart, kotlin, swift, py; value rule?)
 RULES = [
     ("hex-color", "error", re.compile(r"(?:(?<=[:\"'`\[(,=])|(?<=[:,=(]\s))#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})\b(?![\w-]|\s*[=(])"),
-     "raw hex colour — use a token", "web", True),
+     "raw hex colour — use a token", "web|kotlin|swift|py", True),
     ("raw-color-fn", "error", re.compile(r"\b(?:rgba?|hsla?|oklch)\((?![^)]*var\()"),
      "raw colour function — use a token", "web", True),
     ("tw-palette", "error", re.compile(rf"\b{TW_PREFIX}-(?:{TW_PALETTE})-\d{{2,3}}\b"),
@@ -67,6 +70,20 @@ RULES = [
      "emoji in UI — use the icon set from design.md", "all", False),
     ("dart-raw-color", "error", re.compile(r"\bColor\(0x[0-9A-Fa-f]{6,8}\)|\bColor\.fromARGB\(|\bColor\.fromRGBO\("),
      "raw Color — use the theme (Theme.of(context).colorScheme / app tokens)", "dart", True),
+    ("kotlin-raw-color", "error", re.compile(r"\bColor\(\s*(?:0x[0-9A-Fa-f]{6,8}|red\s*=|\d)|\bColor\.(?!Transparent\b|Unspecified\b)[A-Z]\w*\b(?!\s*\()|\bparseColor\("),
+     "raw Color — use MaterialTheme.colorScheme / the app tokens", "kotlin", True),
+    ("kotlin-raw-size", "warn", re.compile(r"\b\d+(?:\.\d+)?\.sp\b|RoundedCornerShape\(\s*\d"),
+     "raw font size / radius — use MaterialTheme.typography / shapes", "kotlin", True),
+    ("swift-raw-color", "error", re.compile(rf"\b(?:UI|NS)?Color\(\s*(?:red|hue|white|hex|displayP3Red|\.sRGB)\b|\bColor\.(?:{NAMED})\b|\((?:\.({NAMED}))\)|\bUIColor\.system\w+"),
+     "raw colour — use the asset-catalog / theme tokens (Color.appPrimary…)", "swift", True),
+    ("swift-raw-size", "warn", re.compile(r"\.system\(size:\s*\d|\bcornerRadius(?:\(|:)\s*\d"),
+     "raw font size / radius — use the type and radius tokens", "swift", True),
+    ("qt-raw-color", "error", re.compile(r"\bQColor\(\s*(?:[\"']|\d)|\bQt\.(?:GlobalColor\.)?(?:red|green|blue|cyan|magenta|yellow|gray|darkGray|lightGray|black|white)\b"),
+     "raw QColor — read the colour from the theme tokens", "py", True),
+    ("qt-inline-style", "warn", re.compile(r"\.setStyleSheet\(\s*[f\"']"),
+     "inline stylesheet — put the rule in the theme .qss and set an objectName / property", "py", True),
+    ("qt-raw-size", "warn", re.compile(r"\bsetPointSize(?:F)?\(\s*\d|\bsetPixelSize\(\s*\d|\bQFont\(\s*[\"']"),
+     "raw font — use the theme typography", "py", True),
     ("dart-material-color", "error", re.compile(r"\bColors\.(?!transparent\b)[a-z]\w*"),
      "Material default colour — use the theme colour scheme", "dart", True),
     ("dart-raw-fontsize", "warn", re.compile(r"\bfontSize:\s*\d"),
@@ -122,19 +139,20 @@ def allowed_fonts(cfg):
 def lint(path, token_globs, fonts_ok):
     findings = []
     ext = Path(path).suffix
-    kind = "dart" if ext in DART else "web"
+    kind = KIND.get(ext, "web")
     token_file = any(fnmatch.fnmatch(path, g) or fnmatch.fnmatch("/" + path, g) for g in token_globs)
     try:
         lines = Path(path).read_text(encoding="utf-8").split("\n")
     except (UnicodeDecodeError, OSError):
         return findings
     for n, line in enumerate(lines, 1):
-        if "design-lint-ignore:" in line or re.match(r"\s*(//|/\*|\*\s|<!--)", line):
+        if ("design-lint-ignore:" in line or re.match(r"\s*(//|/\*|\*\s|<!--)", line)
+                or (ext == ".py" and re.match(r"\s*#", line))):
             continue
         for rid, sev, rx, msg, scope, value_rule in RULES:
-            if scope not in ("all", kind) or (value_rule and token_file):
+            if (scope != "all" and kind not in scope.split("|")) or (value_rule and token_file):
                 continue
-            if rid == "hex-color" and ext in (".ts", ".js", ".rs") and not QUOTED_HEX.search(line):
+            if rid == "hex-color" and ext in (".ts", ".js", ".rs", ".kt", ".swift", ".py") and not QUOTED_HEX.search(line):
                 continue  # plain .ts/.js: only quoted hex strings, not `#private` fields
             probe = ANCHOR_RE.sub("", line) if rid == "hex-color" else line
             if rx.search(probe):
