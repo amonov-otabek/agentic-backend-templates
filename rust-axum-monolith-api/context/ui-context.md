@@ -1,6 +1,6 @@
 # UI Context — Design System
 
-**Inert for this project.** `axum-monolith-api` is a **backend-only** service: it
+**Inert for this project.** `rust-axum-monolith-api` is a **backend-only** service: it
 exposes an HTTP/JSON API, WebSocket push, and Swagger docs — there is no frontend,
 no rendered views, and no design system.
 

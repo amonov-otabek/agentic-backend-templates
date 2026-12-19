@@ -1,6 +1,6 @@
 # Project Standards
 
-Implementation rules for all code in `axum-monolith-api`. Backend-only project — UI rules
+Implementation rules for all code in `rust-axum-monolith-api`. Backend-only project — UI rules
 do not apply. Treat as locked.
 
 ## Engineering mindset

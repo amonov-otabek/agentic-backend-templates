@@ -24,10 +24,10 @@ import subprocess
 import sys
 from pathlib import Path
 
-WEB = {".tsx", ".jsx", ".ts", ".js", ".vue", ".svelte", ".html", ".css", ".scss", ".sass", ".less"}
+WEB = {".tsx", ".jsx", ".ts", ".js", ".vue", ".svelte", ".html", ".css", ".scss", ".sass", ".less", ".rs"}
 DART = {".dart"}
 UI_EXT = WEB | DART
-SKIP_DIRS = {"node_modules", ".git", "dist", "build", "out", ".next", ".nuxt", ".dart_tool",
+SKIP_DIRS = {"node_modules", "target", ".git", "dist", "build", "out", ".next", ".nuxt", ".dart_tool",
              "coverage", "prototype", ".expo", "ios", "android", "test", "tests", "integration_test", "e2e"}
 SKIP_FILE = re.compile(r"(\.spec\.|\.test\.|_spec\.|_test\.|\.stories\.|\.d\.ts$|\.min\.|\.g\.dart$|\.freezed\.dart$)")
 TOKEN_FILES = ["**/globals.css", "**/global.css", "**/styles.css", "**/tokens.*", "**/*tokens*",
@@ -57,7 +57,7 @@ RULES = [
      "gradient text is a banned AI pattern (design.md → Banned patterns)", "web", False),
     ("glass", "warn", re.compile(r"\bbackdrop-blur\b|backdrop-filter:|\bBackdropFilter\b"),
      "glassmorphism — allowed only if design.md → Design direction asks for it", "all", False),
-    ("inline-style", "warn", re.compile(r"\bstyle=\{\{|\bstyle=\"(?!\s*\")|:style=\""),
+    ("inline-style", "warn", re.compile(r"\bstyle=\{\{|\bstyle=\"(?!\s*\")|:style=\"|\bstyle:\s*\"(?!\s*\")"),
      "inline style — use classes/tokens", "web", False),
     ("important", "warn", re.compile(r"!important\b"),
      "!important — fix specificity instead", "web", False),
@@ -134,7 +134,7 @@ def lint(path, token_globs, fonts_ok):
         for rid, sev, rx, msg, scope, value_rule in RULES:
             if scope not in ("all", kind) or (value_rule and token_file):
                 continue
-            if rid == "hex-color" and ext in (".ts", ".js") and not QUOTED_HEX.search(line):
+            if rid == "hex-color" and ext in (".ts", ".js", ".rs") and not QUOTED_HEX.search(line):
                 continue  # plain .ts/.js: only quoted hex strings, not `#private` fields
             probe = ANCHOR_RE.sub("", line) if rid == "hex-color" else line
             if rx.search(probe):

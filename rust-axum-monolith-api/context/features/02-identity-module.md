@@ -3,7 +3,7 @@
 - Feature ID: FEAT-02
 - Status: todo
 - Depends on: FEAT-01 (setup)
-- App: `axum-monolith-api`
+- App: `rust-axum-monolith-api`
 - Contract: pending
 
 > Build it with "build FEAT-02"; `/review 02` records what works. Code in `src/modules/identity/`, specs in `test/modules/identity/`.

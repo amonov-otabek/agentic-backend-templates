@@ -1,4 +1,4 @@
-# axum-monolith-api — Build Kit
+# rust-axum-monolith-api — Build Kit
 
 Feature-based, supervised build workflow. Each feature has one file with a capability
 checklist; agents build what's missing, review what exists, and solve bugs. The developer

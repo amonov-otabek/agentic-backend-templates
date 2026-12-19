@@ -2,7 +2,7 @@
 
 HARD CONTRACT: file placement, stack choices, and boundary rules here are
 non-negotiable for agents — the gates reject violations. This is the planned
-foundation for the `axum-monolith-api` template; keep it locked.
+foundation for the `rust-axum-monolith-api` template; keep it locked.
 
 ## Stack
 
@@ -164,7 +164,7 @@ src/shared/outbox/sweeper.rs              → test/shared/outbox/sweeper_spec.rs
    in the same change.
 5. **No catch-all spec.** Logic shared across the app is tested at the mirrored path of the
    file that owns it.
-6. **Specs test the public API of the `axum_monolith_api` library crate** and import only
+6. **Specs test the public API of the `rust_axum_monolith_api` library crate** and import only
    that crate plus `crate::helpers` — never another spec. A private function is tested
    through its public caller; never make something `pub` only for a test without saying
    so in the build report.
