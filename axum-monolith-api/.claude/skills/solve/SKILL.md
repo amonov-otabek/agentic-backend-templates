@@ -65,7 +65,7 @@ identical attempt.
 Set `## Next` in `context/progress-tracker.md`: `Run /review NN to confirm` after fixes, or
 `Answer the decision on BUG-NN-x` if any is `needs-decision`.
 
-Run `python3 .claude/skills/feature-build/scripts/kit_check.py` and fix any error this run caused.
+Run `python3 .claude/skills/feature-build/scripts/kit_check.py` and fix any error this run caused. Then run `python3 .claude/skills/feature-build/scripts/forge_sync.py` — it publishes features and bugs as Forgejo / Gitea issues and skips itself when not configured.
 
 Report per bug (and end with a "Skipped / not checked" line): solved / needs-decision (with the question) / not reproduced / stuck (with
 the diagnosis). Then stop.

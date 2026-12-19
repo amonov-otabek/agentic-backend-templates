@@ -56,6 +56,10 @@ its `scripts/sync_skills.py`; never edit these copies): `setup`, `contract`, `bu
 - Same problem after one corrective attempt: stop and diagnose before touching code again.
 - Every stage ends with `python3 .claude/skills/feature-build/scripts/kit_check.py` at zero errors — it catches
   status, tracker, bug and test-placement drift for free.
+- See where everything stands: `python3 .claude/skills/feature-build/scripts/kit_check.py --status`
+  lists every feature's place on the path and its next step. With `FORGE_URL`, `FORGE_REPO` and
+  `FORGE_TOKEN` set, `forge_sync.py` mirrors features and bugs to Forgejo / Gitea issues.
+- Ask one question at a time, with options and a recommended answer; record every answer in a file.
 - Verification scope: run checks on changed files and directly related tests only; one heavy
   check at a time (lint, typecheck, tests); full suite only when shared config changes or
   before a release.

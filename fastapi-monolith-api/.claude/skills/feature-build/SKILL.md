@@ -2,7 +2,7 @@
 name: build
 description: Build a feature from its capability checklist (UI features must have a locked prototype first — see the prototype skill). Use when the developer says "build FEAT-NN", "build feature NN", "/build NN" or asks to build one capability of a feature. Builds the unticked capabilities one by one (code → test at the mirrored path → gates → tick with evidence), runs the design lint for UI changes, runs kit_check, updates the tracker, reports and stops. Never starts /review or /solve by itself.
 argument-hint: "FEAT-NN [capability text]"
-allowed-tools: Bash(python3 "${CLAUDE_SKILL_DIR}/scripts/kit_check.py" *), Bash(python3 .claude/skills/feature-build/scripts/design_lint.py *)
+allowed-tools: Bash(python3 "${CLAUDE_SKILL_DIR}/scripts/kit_check.py" *), Bash(python3 "${CLAUDE_SKILL_DIR}/scripts/forge_sync.py" *), Bash(python3 .claude/skills/feature-build/scripts/design_lint.py *)
 ---
 
 # Build
@@ -78,6 +78,8 @@ work: `ui-rules.md` + `ui-context.md` + `design.md`, or `api-rules.md` + `api-co
 2. `memory/patterns.md` / `decisions.md` — only genuinely new knowledge, deduplicated.
 3. `python3 "${CLAUDE_SKILL_DIR}/scripts/kit_check.py" --feature NN` → zero errors. Fix
    what your build caused; report anything older.
+4. `python3 "${CLAUDE_SKILL_DIR}/scripts/forge_sync.py"` — publishes features and bugs as Forgejo /
+   Gitea issues; it skips itself when not configured. A sync failure is reported, never hidden.
 
 ## 4. Report and stop
 

@@ -14,8 +14,9 @@ parts in order when empty.
 
 ## Rules
 
-- Ask in small rounds (at most 4 questions at a time; use the question tool when
-  available). Offer 2–4 concrete options with a recommendation; "Other" is always allowed.
+- Ask the way `AGENTS.md` §6 → How to ask says: one question at a time, concrete options, a
+  recommended one first, a short reply accepted. Setup may ask more than five in total, in
+  rounds — say how many remain.
 - Show what you will write before writing a file that already has real content. Never
   delete content the developer wrote; template demo content may be replaced once confirmed.
 - Unknown answers stay `TBD` — never invent a business rule, price, limit or brand.
@@ -77,6 +78,10 @@ say which). Write the answers; leave `TBD` only where the developer says "decide
    backend features with endpoints go `/contract NN` → lock → build (or the first feature with no unmet dependency).
 
 ## 5. Check and report
+
+Ask once whether work should be visible as issues in Forgejo / Gitea; if yes, tell the developer
+to set `FORGE_URL`, `FORGE_REPO` and `FORGE_TOKEN` in their environment (never in a file that is
+committed) and run `python3 .claude/skills/feature-build/scripts/forge_sync.py --check`, then the sync.
 
 Run `python3 .claude/skills/feature-build/scripts/kit_check.py` → zero errors; list remaining
 `TBD` warnings as open questions in the tracker. Report: files changed, features kept /

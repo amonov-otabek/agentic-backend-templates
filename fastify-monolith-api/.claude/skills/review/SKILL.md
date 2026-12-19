@@ -146,7 +146,7 @@ In `context/progress-tracker.md` (re-read before writing): the FEAT-NN row with 
 `Run /solve NN` when bugs are open, otherwise `Build the [ ] capabilities of FEAT-NN`, or
 `FEAT-NN is done` when everything is `[x]` with no open bug.
 
-Run `python3 .claude/skills/feature-build/scripts/kit_check.py --feature NN` and fix any error this review caused.
+Run `python3 .claude/skills/feature-build/scripts/kit_check.py --feature NN` and fix any error this review caused. Then run `python3 .claude/skills/feature-build/scripts/forge_sync.py` — it publishes features and bugs as Forgejo / Gitea issues and skips itself when not configured.
 
 Report: the gates line, the contract pass result (endpoints checked / mismatches), the browser pass result (flows walked / failed / not run), `x/total available`, the kit-check result, the not-built list, the bug list with
 severities, warnings, a "Skipped / not checked" line, and the **verdict**: `Converged` (every

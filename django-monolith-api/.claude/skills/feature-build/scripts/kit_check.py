@@ -10,7 +10,8 @@ Catches the drift agents cause between features, bugs, the tracker and the test 
     (TS .spec.ts · Python _spec.py · Rust _spec.rs · Go _test.go · Dart _test.dart)
   - context files still holding TBD / template text (warnings)
 
-Usage (from the project root):  python3 kit_check.py [--feature NN] [--debt] [--performer]
+Usage (from the project root):  python3 kit_check.py [--feature NN] [--status] [--debt] [--performer]
+  --status  print where every feature is on the path and its single next step
   --debt  also list every `shortcut:` comment in the code (known limits to revisit)
   --performer  for the performer subagent: fail if a tracking or feature file was changed
                (set KIT_BASE_REF to also check commits since the base)
@@ -287,10 +288,49 @@ def performer_touched_tracking():
                   (f.startswith("context/features/") and f.endswith(".md")))
 
 
+def print_status(feats, bugs):
+    """The full circle, per feature: decide → build → review → solve → done."""
+    done = {nn for nn, f in feats.items() if f.get("derived") == "done"}
+    print(f"{'Feature':<9}{'Status':<13}{'Boxes':<8}{'Bugs':<6}Next step")
+    for nn, f in sorted(feats.items()):
+        text = Path(f["file"]).read_text(encoding="utf-8")
+        h = lambda key: (re.search(rf"^- {key}:\s*(.+?)\s*$", text, re.M) or [None, ""])[1]
+        deps = [d for d in re.findall(r"FEAT-(\d{2})", h("Depends on")) if d != nn and d in feats and d not in done]
+        log = re.sub(r"<!--.*?-->", "", section(text, "Check log") or "", flags=re.S).strip()
+        mine = [b for b in bugs if b["feat"] == nn]
+        waiting = [b["id"] for b in mine if b["status"] == "needs-decision"]
+        opened = [b["id"] for b in mine if b["status"] == "open"]
+        proto, contract = h("Prototype"), h("Contract")
+        if f.get("derived") == "done":
+            nxt = "done"
+        elif deps:
+            nxt = "waits for " + ", ".join("FEAT-" + d for d in deps)
+        elif proto.startswith("pending"):
+            nxt = f"/prototype {nn}"
+        elif proto.startswith("in review"):
+            nxt = f"review the canvas, then /prototype {nn} lock"
+        elif contract.startswith("pending"):
+            nxt = f"/contract {nn}"
+        elif contract.startswith("in review"):
+            nxt = f"review the contract, then /contract {nn} lock"
+        elif waiting:
+            nxt = "answer the decision on " + ", ".join(waiting)
+        elif opened:
+            nxt = f"/solve {nn}"
+        elif f.get("ticked", 0) and not log:
+            nxt = f"/review {nn}"
+        elif f.get("ticked", 0) < f.get("total", 0):
+            nxt = f"build FEAT-{nn}"
+        else:
+            nxt = f"/review {nn}"
+        print(f"FEAT-{nn:<4}{f.get('derived', '?'):<13}{str(f.get('ticked', 0)) + '/' + str(f.get('total', 0)):<8}{f.get('open', 0):<6}{nxt}")
+
+
 def main():
     global ONLY
     ap = argparse.ArgumentParser(description="Kit consistency check")
     ap.add_argument("--feature", help="limit feature/tracker checks to one feature number, e.g. 02")
+    ap.add_argument("--status", action="store_true", help="show each feature's place on the path and its next step")
     ap.add_argument("--debt", action="store_true", help="list `shortcut:` comments (known limits)")
     ap.add_argument("--performer", action="store_true",
                     help="performer subagent check: fail if this work changed a tracking file")
@@ -312,6 +352,8 @@ def main():
     check_tracker(feats)
     check_tests()
     check_templates_filled()
+    if a.status:
+        print_status(feats, bugs)
     if a.debt:
         debt = list_shortcuts()
         for path, n, text in debt:

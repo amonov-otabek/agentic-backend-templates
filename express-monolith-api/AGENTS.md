@@ -39,7 +39,8 @@ folder structure.
 
 Every stage ends by updating the feature `Status`, `context/progress-tracker.md` and its
 `## Next` line, running the free consistency check `python3 .claude/skills/feature-build/scripts/kit_check.py` (zero errors),
-then stops.
+then `python3 .claude/skills/feature-build/scripts/forge_sync.py` (publishes features and bugs as Forgejo / Gitea
+issues — one-way, the files stay the source of truth; it skips itself when not configured), then stops.
 
 ### Contract (backend work — before build)
 
@@ -211,6 +212,20 @@ changed since you read it, re-read and re-apply.
 Agents never decide alone when a choice changes behaviour, the API contract, the DB schema,
 security, money, or a spec's meaning, or when there is more than one reasonable fix. Ask
 with options and a recommendation, record the answer, then act.
+
+### How to ask
+
+Adapted from Spec Kit's clarify step (MIT).
+
+- **Only ask what changes the result.** If the docs or the code already answer it, do not ask.
+- **One question at a time**, at most **five per step**. More than five open points means the
+  feature is not ready: say so and list them instead of asking ten.
+- **Every question comes with 2–4 concrete options and one marked Recommended, with the reason
+  in a few words.** A short answer is enough: a letter, "yes" / "recommended", or their own words.
+- **Record each answer the moment it is given**, where it belongs — the feature file's
+  `### Decisions` (`<question> → <answer> (date)`), or `context/memory/decisions.md` for
+  project-wide ones — and apply it to the text it changes. Never keep answers only in chat.
+- Never ask the same question twice: read the recorded decisions first.
 
 ## 7. Context discipline
 

@@ -69,7 +69,9 @@ idempotency and ordering rules.
      not hand-write a separate spec file: this section is the contract until the code exists,
      and `/review` compares the generated document with it afterwards.
 4. Set the header to `- Contract: in review`. In chat, show the endpoint table, two or three
-   of the most telling examples, and the open questions. End with: "change anything here or
+   of the most telling examples, and the open questions — asked as `AGENTS.md` §6 → How to ask
+   says (one at a time, at most five, recommended option first), each answer written into the
+   section as it is given. End with: "change anything here or
    in the file, answer the questions, then run `/contract NN lock`". Stop.
 
 Revisions: the developer may edit the section by hand — re-read it before changing anything
@@ -89,7 +91,8 @@ and keep their edits.
    - `## Capabilities`: added, changed or removed lines so the checklist matches the contract
      (then fix the tracker count).
 5. Run `python3 .claude/skills/feature-build/scripts/kit_check.py --feature NN`, update
-   `context/progress-tracker.md` (`## Next`: `build FEAT-NN`), report, stop.
+   `context/progress-tracker.md` (`## Next`: `build FEAT-NN`), run the forge sync
+   (`python3 .claude/skills/feature-build/scripts/forge_sync.py`), report, stop.
 
 ## Rules
 
