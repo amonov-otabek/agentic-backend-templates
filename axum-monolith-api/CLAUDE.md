@@ -20,13 +20,14 @@ backend work; `context/project-standards.md` for all code.
 | Command | What it does |
 | --- | --- |
 | `/setup` | once per project: asks you questions and fills the context files, design direction and feature list |
+| `/adopt` | once, instead of `/setup`, for code that already exists (also a Spec Kit project): imports its specs into feature files, records the structure you want, and turns the gap into reviewable work — never touches the code |
 | `/contract NN` → `/contract NN lock` | backend features, before build: drafts endpoints with request / response examples, errors, data and events; you decide; lock makes it the contract |
 | _"build FEAT-NN"_ | builds the unticked capabilities, ticks each one when its gates pass |
 | `/review NN` | checks every capability of FEAT-NN (ticks `[x]` only what really works) and writes each bug into `context/bugs.md` |
 | `/solve BUG-NN-x` · `NN` · `all` · `"<what is wrong>"` | fixes open bugs one by one (a bug you describe is recorded first), asks the developer on decisions, marks them `solved` |
 
 The skills live in `.claude/skills/` (synced from `agentic-features` — edit them there and run
-its `scripts/sync_skills.py`; never edit these copies): `setup`, `contract`, `build`, `review` and `solve`.
+its `scripts/sync_skills.py`; never edit these copies): `setup`, `adopt`, `contract`, `build`, `review` and `solve`.
 
 ## Hard rules
 

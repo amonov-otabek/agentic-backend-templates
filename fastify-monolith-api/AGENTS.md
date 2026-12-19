@@ -9,7 +9,7 @@ summary; this file is the law. When they disagree, this file wins.
 project-root/
 ├── CLAUDE.md                       ← bootstrap + reading order
 ├── AGENTS.md                       ← this contract
-├── .claude/skills/                 ← setup, contract, build, review, solve (synced copies; edit in agentic-features)
+├── .claude/skills/                 ← setup, adopt, contract, build, review, solve (synced copies; edit in agentic-features)
 ├── .claude/agents/                 ← searcher, performer, lead (subagents for multi-agent mode; synced)
 └── context/
     ├── project-overview.md         ← what we're building (developer-owned)
@@ -32,6 +32,7 @@ folder structure.
 | Stage | Trigger | Reads | Writes |
 | --- | --- | --- | --- |
 | **Setup** | `/setup` (once per project) | the template's context files | project-overview, architecture, database conventions, feature files, tracker |
+| **Adopt** | `/adopt` (once, for a codebase that already exists — including a Spec Kit project) | the code, its specs and docs | the context files, one feature file per existing feature (all `[ ]`), a migration map and a structure-alignment feature; never application code |
 | **Contract** | `/contract NN` · `/contract NN lock` (backend features, before build) | feature file + API and database files | the feature's `## Contract` (endpoints, examples, data, events) + the `Contract` header line; on lock, approved rows in `api-context.md` and `database.md` |
 | **Build** | developer asks: "build FEAT-NN" or one capability (the `build` skill) | feature file + context files | code + tests; ticks each capability once it passes the gates |
 | **Review** | `/review NN` | feature file + the code | ticks `[x]` every capability that works, `[ ]` what is missing or broken; new bugs in `bugs.md`; sets `Status`; adds the `## Check log` |

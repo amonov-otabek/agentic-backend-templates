@@ -23,6 +23,10 @@ parts in order when empty.
 
 ## 0. Detect
 
+If the project already has application code (source folders, a manifest with dependencies, an
+old `specs/` folder), stop and say: `/setup` is for a project starting from a template — for
+existing code the path is `/adopt`. Continue only if the developer confirms a fresh start.
+
 Read `CLAUDE.md`, `context/project-overview.md`, `context/architecture.md`,
 `context/features/`, and `context/design.md`, `context/database.md` and `context/ai-rules.md` where they exist. Tell the developer
 in 3 lines: the stack, whether the overview is a placeholder or the template's demo
