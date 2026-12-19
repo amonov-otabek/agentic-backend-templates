@@ -10,6 +10,7 @@ project-root/
 ├── CLAUDE.md                       ← bootstrap + reading order
 ├── AGENTS.md                       ← this contract
 ├── .claude/skills/                 ← setup, contract, build, review, solve (synced copies; edit in agentic-features)
+├── .claude/agents/                 ← searcher, performer, lead (subagents for multi-agent mode; synced)
 └── context/
     ├── project-overview.md         ← what we're building (developer-owned)
     ├── architecture.md             ← stack + folder structure + boundaries (HARD CONTRACT)
@@ -64,6 +65,76 @@ it up or down.
 If a change outgrows its lane (a "small" fix turns out to need a new field or screen), stop,
 say so, and continue in the right lane.
 
+### Multi-agent mode (optional — the subagents in `.claude/agents/`)
+
+The main session is the **orchestrator**. It may delegate to three subagents; their model is
+set in each file's `model:` line and nowhere else.
+
+| Subagent | Default model | Does | Cannot |
+| --- | --- | --- | --- |
+| `searcher` | haiku | read-only discovery for one feature: files, symbols, what to reuse, whether it is locked | edit, run commands, decide |
+| `performer` | sonnet | builds one capability: code, mirrored tests, gates | tick boxes, edit tracking or feature files, decide |
+| `lead` | opus | batch only: runs searcher + performer for one group of features and verifies their handoffs | write tracked state, answer the developer's questions |
+
+Routing follows the lane:
+
+| Lane | Orchestrator (main session) | Agents |
+| --- | --- | --- |
+| Small | any | none — the main session does it; a subagent costs more than the change |
+| Medium | opus | `performer` for the capability; `searcher` first when the code is unfamiliar |
+| Large (one feature) | opus | `searcher` → `performer` per capability → the orchestrator verifies each handoff |
+| Batch (several features at once) | fable | groups → one `lead` per group → `searcher` + `performer` per feature → the orchestrator reconciles |
+
+Rules (HARD):
+
+1. **Plan first.** Before spawning anything for a Large or Batch run, show the plan — features,
+   groups, order, what runs in parallel — and wait for the developer's "go".
+2. **No blind coding.** A performer starts only from a `search_handoff` with `status: ready`,
+   unless the orchestrator waives it and says why.
+3. **Only locked work.** A feature whose `Prototype` / `Contract` line is not `locked` (or
+   `not needed`), or whose `Depends on` features are not `done`, is not built — in a batch it
+   is reported `blocked`, never guessed.
+4. **Single writer.** Only the orchestrator ticks capabilities and edits feature files,
+   `progress-tracker.md`, `bugs.md` and the registries — from the handoffs, after verifying
+   them. Subagents report; `kit_check.py --performer` fails a performer that edited them.
+5. **Conflict gate.** Two pieces of work that touch the same file, registry, migration,
+   endpoint or table never run in parallel: serialize them, or resolve in the orchestrator's
+   integration pass. Group features so that groups do not share these.
+6. **Parallel work is isolated.** Performers running at the same time each use their own git
+   worktree. Worktrees start from the default branch, so commit the locked specs there first
+   and start a batch from a clean working tree.
+7. **Batch size follows the dependencies,** not a number: build the dependency graph from the
+   `Depends on` lines; only features with no unmet dependency and no shared touchpoint run
+   together. Say how many that is.
+8. **Completion gate.** Work is "delivered" only after the orchestrator has checked scope,
+   re-run the tests, read the gates and confirmed the handoff against the locked contract or
+   flows. Delivered is not reviewed: `/review NN` stays a separate stage the developer starts.
+9. **Decisions go up, never sideways.** `questions_for_developer` from any handoff reach the
+   developer unanswered; no agent settles them.
+
+Batch report (orchestrator → developer), after its own `kit_check`:
+
+```yaml
+batch_delivery:
+  total_features: <n>
+  ran_in_parallel: <n>
+  groups: ["GROUP-A", "GROUP-B"]
+  features:
+    - id: "FEAT-NN"
+      group: "GROUP-A"
+      status: "delivered | partial | blocked"
+      summary: "<one line>"
+      capabilities: "<ticked>/<total>"
+      files_changed: ["<path>"]
+      checks: "pass | fail"
+  cross_feature_conflicts_resolved: ["<note>"]
+  questions_for_developer: ["<decision needed, with options>"]
+  shortcuts: ["<path:line — limit>"]
+  remaining_risks: ["<note>"]
+  skipped_or_not_checked: ["<note>"]
+  next: "/review NN for each delivered feature"
+```
+
 ### Feature status (derived, never guessed)
 
 | Status | Meaning |
@@ -105,7 +176,7 @@ Bug IDs are `BUG-<NN>-<n>`, never reused.
 | File / section | Writer |
 | --- | --- |
 | Feature header, Goal, Capability wording, Contract, Notes, Implementation home | developer; agents propose edits, never apply them silently |
-| Capability checkboxes, `Status`, `## Check log` | build, review, solve |
+| Capability checkboxes, `Status`, `## Check log` | build, review, solve — in multi-agent mode only the orchestrator, never a subagent |
 | The `Contract` header line; drafting `## Contract` | `/contract` (the developer's decisions, locked by them) |
 | `context/bugs.md` | `/review` (new bugs, design findings included); `/solve` (a bug the developer describes); `/solve` (Status, Decision, Fix); developer (`wont-fix`) |
 | `context/progress-tracker.md` | every stage that changes state |

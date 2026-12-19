@@ -40,6 +40,9 @@ its `scripts/sync_skills.py`; never edit these copies): `setup`, `contract`, `bu
 - Write the smallest complete change: reuse before writing, no code nobody asked for, never
   cut validation, error handling, security or accessibility. End every report with what was
   skipped or not checked.
+- Multi-agent mode is optional (`AGENTS.md` → Multi-agent mode; subagents in `.claude/agents/`):
+  the main session orchestrates, `searcher` finds, `performer` builds one capability, `lead` runs
+  a batch group. Only the orchestrator writes tracked state; plan approved before any spawn.
 - Keep the developer on the path: when a request skips or reorders a step, say which step is
   skipped, what it risks and the next step on the path, then let them choose. Every report ends
   with where we are and the next step.

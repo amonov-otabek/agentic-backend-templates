@@ -10,8 +10,10 @@ Catches the drift agents cause between features, bugs, the tracker and the test 
     (TS .spec.ts · Python _spec.py · Rust _spec.rs · Go _test.go · Dart _test.dart)
   - context files still holding TBD / template text (warnings)
 
-Usage (from the project root):  python3 kit_check.py [--feature NN] [--debt]
+Usage (from the project root):  python3 kit_check.py [--feature NN] [--debt] [--performer]
   --debt  also list every `shortcut:` comment in the code (known limits to revisit)
+  --performer  for the performer subagent: fail if a tracking or feature file was changed
+               (set KIT_BASE_REF to also check commits since the base)
 Exit code 1 when any `error` is found; `warn` never fails. Python 3.8+ stdlib only.
 """
 import argparse
@@ -264,16 +266,46 @@ def list_shortcuts():
     return out
 
 
+TRACKING = ("context/progress-tracker.md", "context/bugs.md", "context/api-context.md",
+            "context/database.md", "context/ui-context.md")
+
+
+def performer_touched_tracking():
+    """Tracking files (and feature files) changed in the working tree or since the base commit."""
+    import subprocess
+
+    def git(*args):
+        r = subprocess.run(["git", *args], capture_output=True, text=True)
+        return [x for x in r.stdout.split("\n") if x] if r.returncode == 0 else []
+
+    changed = set(git("diff", "--name-only", "--relative", "HEAD"))
+    changed |= set(git("ls-files", "--others", "--exclude-standard"))
+    base = os.environ.get("KIT_BASE_REF")          # set by the orchestrator / lead for worktrees
+    if base:
+        changed |= set(git("diff", "--name-only", "--relative", f"{base}...HEAD"))
+    return sorted(f for f in changed if f in TRACKING or
+                  (f.startswith("context/features/") and f.endswith(".md")))
+
+
 def main():
     global ONLY
     ap = argparse.ArgumentParser(description="Kit consistency check")
     ap.add_argument("--feature", help="limit feature/tracker checks to one feature number, e.g. 02")
     ap.add_argument("--debt", action="store_true", help="list `shortcut:` comments (known limits)")
+    ap.add_argument("--performer", action="store_true",
+                    help="performer subagent check: fail if this work changed a tracking file")
     a = ap.parse_args()
     ONLY = a.feature.zfill(2) if a.feature else None
     if not CTX.is_dir():
         print("kit-check: no context/ folder here — run from the project root")
         return 1
+    if a.performer:
+        bad = performer_touched_tracking()
+        for f in bad:
+            print(f"{f}: error — a performer must not edit tracking files; report it in the handoff "
+                  "(registry_updates / questions_for_developer) and revert this change")
+        print(f"kit-check --performer: {len(bad)} tracking file(s) changed")
+        return 1 if bad else 0
     feats = parse_features(ONLY)
     bugs, _ = parse_bugs()
     check_features(feats, bugs)
