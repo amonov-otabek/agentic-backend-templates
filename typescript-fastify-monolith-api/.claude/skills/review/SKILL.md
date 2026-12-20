@@ -74,6 +74,13 @@ or extra field, a different status or error code, or an endpoint not in the cont
 (`important`; `critical` when a client following the contract would break). If the stack
 generates OpenAPI, diff the generated document against the table too. Tables and columns are
 checked against `### Data` / `database.md`.
+For the other contract kinds (`/contract` → Other contract kinds) check the same way against
+what was locked — **MCP server:** every tool, resource and prompt exists with exactly the
+locked name, description text and input schema, is read-only or write as locked, takes the
+tenant from the token, and a tenant-isolation test exists for it; **smart contract:** every
+function, event, custom error and role matches the locked signatures (compare with the
+compiler's ABI output), the storage layout matches `context/storage.md`, and every locked
+invariant has an invariant test that ran.
 
 **2b. Browser pass (UI features with a locked `## Screens & flows`).** Code that looks right can
 still behave wrong, so walk it once: start the app with the dev command from `architecture.md`
@@ -86,6 +93,11 @@ hierarchy — not pixel equality. Every mismatch is a bug with the flow number
 (`important`; `critical` when a flow cannot be completed). If the app cannot start or there
 is no Playwright, say so in the report as "Browser pass: not run — <reason>" — never claim it.
 Skip with `/review NN --no-browser`. Run it once per review, not per capability.
+On a stack with no browser (native mobile, desktop widgets) the same pass runs through that
+stack's own UI runner — the end-to-end / UI-test command in `architecture.md` → Commands
+(simulator, emulator or offscreen window), with its screenshot facility. If this machine
+cannot run it (no simulator, no display, wrong OS), report "UI pass: not run — <reason>" and
+list the flows the developer must walk by hand — never claim it.
 
 **Design judgement (same pass, same screenshots — UI features).** Judge each screen against
 `context/design.md` (§1 direction, §2 banned patterns, the screen recipes) using the audit

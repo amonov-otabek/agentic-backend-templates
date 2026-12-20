@@ -29,7 +29,8 @@ DART = {".dart"}
 KIND = {".dart": "dart", ".kt": "kotlin", ".swift": "swift", ".py": "py"}  # anything else: "web"
 UI_EXT = WEB | set(KIND) | {".qss"}
 SKIP_DIRS = {"node_modules", "target", ".git", "dist", "build", "out", ".next", ".nuxt", ".dart_tool",
-             "coverage", "prototype", ".expo", "ios", "android", "test", "tests", "integration_test", "androidTest", "e2e"}
+             "coverage", "prototype", ".expo", "test", "tests", "integration_test", "androidTest", "e2e"}
+ROOT_SKIP = {"ios", "android"}  # generated platform folders (Flutter / React Native) — only at the project root
 SKIP_FILE = re.compile(r"(\.spec\.|\.test\.|_spec\.|_test\.|\.stories\.|\.d\.ts$|\.min\.|\.g\.dart$|\.freezed\.dart$|(?:Spec|Tests?)\.(?:kt|swift)$)")
 TOKEN_FILES = ["**/globals.css", "**/global.css", "**/styles.css", "**/tokens.*", "**/*tokens*",
                "**/theme.*", "**/*theme*", "**/tailwind.config.*", "**/app_colors.dart",
@@ -123,7 +124,8 @@ def expand(paths):
 def is_ui(path):
     p = Path(path)
     return (p.suffix in UI_EXT and not SKIP_FILE.search(p.name)
-            and not any(part in SKIP_DIRS for part in p.parts[:-1]))
+            and not any(part in SKIP_DIRS for part in p.parts[:-1])
+            and not (len(p.parts) > 1 and p.parts[0] in ROOT_SKIP))
 
 
 def allowed_fonts(cfg):

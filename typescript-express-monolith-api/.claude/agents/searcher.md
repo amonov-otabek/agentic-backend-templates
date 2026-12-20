@@ -18,7 +18,7 @@ you were given; look outside it only to follow a direct dependency.
 2. `context/architecture.md` (folder structure, test structure, commands) and
    `context/project-standards.md` → Write the smallest complete change.
 3. The registries: `context/api-context.md` (endpoints), `context/ui-context.md` (components),
-   `context/database.md` (tables) — whichever exist.
+   `context/database.md` (tables) or `context/storage.md` (contract storage) — whichever exist.
 4. The code: where this feature's files live or will live, what it must call, and what calls
    the code it will change.
 

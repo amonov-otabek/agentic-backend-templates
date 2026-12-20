@@ -46,7 +46,7 @@ small fix needs a new field or screen), stop and say so.
 The feature file (all of it), `architecture.md` (folder + test structure, commands),
 `project-standards.md`, `memory/patterns.md` + `memory/decisions.md`, and for the kind of
 work: `ui-rules.md` + `ui-context.md` + `design.md`, or `api-rules.md` + `api-context.md` +
-`database.md`; plus `ai-rules.md` when it exists. Third-party APIs: check the installed version's types/source before use.
+`database.md` (or `storage.md` + `security-rules.md` in a smart-contract template); plus `ai-rules.md` when it exists. Third-party APIs: check the installed version's types/source before use.
 
 ## 2. For each unticked capability, in order
 

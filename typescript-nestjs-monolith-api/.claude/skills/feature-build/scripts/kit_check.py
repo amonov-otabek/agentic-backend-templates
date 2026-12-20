@@ -54,6 +54,16 @@ def section(text, heading):
     return m.group(1) if m else None
 
 
+def parse_deps(text):
+    """Feature numbers named in a 'Depends on' line: FEAT-01, FEAT-02..07, FEAT-01 … FEAT-07, bare 01."""
+    text = re.sub(r"\([^)]*\)", "", text or "")
+    out = []
+    for a, b in re.findall(r"(?:FEAT-)?(\d{2})\s*(?:…|\.{2,}|–|—|\bto\b)\s*(?:FEAT-)?(\d{2})", text):
+        out += [f"{n:02d}" for n in range(int(a), int(b) + 1)]
+    out += re.findall(r"(?:FEAT-|(?<![\w-]))(\d{2})(?![\w])", text)
+    return sorted(set(out))
+
+
 def parse_features(only):
     feats = {}
     fdir = CTX / "features"
@@ -71,6 +81,9 @@ def parse_features(only):
         for k in ("Feature ID", "Status", "Depends on", "App"):
             if head(k) is None:
                 add("error", where, f"header line '- {k}:' missing")
+        dep = head("Depends on") or ""
+        if re.search(r"\d", re.sub(r"\([^)]*\)", "", dep)) and not parse_deps(dep):
+            add("warn", where, f"'Depends on: {dep}' — name dependencies as FEAT-NN so --status can order the features")
         if fid and fid != f"FEAT-{nn}":
             add("error", where, f"Feature ID {fid} does not match the file number FEAT-{nn}")
         if status and status not in FEATURE_STATUSES:
@@ -312,7 +325,7 @@ def print_status(feats, bugs):
     for nn, f in sorted(feats.items()):
         text = Path(f["file"]).read_text(encoding="utf-8")
         h = lambda key: (re.search(rf"^- {key}:\s*(.+?)\s*$", text, re.M) or [None, ""])[1]
-        deps = [d for d in re.findall(r"FEAT-(\d{2})", h("Depends on")) if d != nn and d in feats and d not in done]
+        deps = [d for d in parse_deps(h("Depends on")) if d != nn and d in feats and d not in done]
         log = re.sub(r"<!--.*?-->", "", section(text, "Check log") or "", flags=re.S).strip()
         mine = [b for b in bugs if b["feat"] == nn]
         waiting = [b["id"] for b in mine if b["status"] == "needs-decision"]

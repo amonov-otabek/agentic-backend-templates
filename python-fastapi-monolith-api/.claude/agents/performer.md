@@ -29,7 +29,7 @@ point to. Read `AGENTS.md` §5 (gates) and `context/project-standards.md` before
 ## Never
 
 - Tick a capability, change a `Status`, or edit `context/progress-tracker.md`,
-  `context/bugs.md`, `context/api-context.md`, `context/database.md`, `context/ui-context.md`
+  `context/bugs.md`, `context/api-context.md`, `context/database.md`, `context/storage.md`, `context/ui-context.md`
   or any feature file. You report; the orchestrator writes. (New endpoints, tables and
   components go in `registry_updates` below.)
 - Touch another feature's files, a shared contract or a schema outside your scope — escalate.
